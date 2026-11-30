@@ -1,13 +1,22 @@
 {
-  "generatedAt": "2026-11-29T04:02:59.894Z",
+  "generatedAt": "2026-11-30T04:31:02.031Z",
   "countries": {
+    "SGP": {
+      "iso3": "SGP",
+      "votes": 4,
+      "origins": 4,
+      "topOriginShare": 0.5,
+      "nEff": 2.704244612180611,
+      "perceived": 8.768666884498437,
+      "status": "insufficient"
+    },
     "CHN": {
       "iso3": "CHN",
       "votes": 124,
       "origins": 15,
-      "topOriginShare": 0.5000000000000002,
-      "nEff": 76.24755832697313,
-      "perceived": 7.97247044247561,
+      "topOriginShare": 0.49999999999999994,
+      "nEff": 76.24755832697309,
+      "perceived": 7.972470442475613,
       "status": "active"
     },
     "YEM": {
@@ -15,7 +24,7 @@
       "votes": 3,
       "origins": 3,
       "topOriginShare": 0.4236232534895855,
-      "nEff": 2.8887672284114316,
+      "nEff": 2.888767228411431,
       "perceived": 3.4271735272102886,
       "status": "insufficient"
     },
@@ -23,9 +32,9 @@
       "iso3": "PRK",
       "votes": 8,
       "origins": 5,
-      "topOriginShare": 0.49999999999999983,
-      "nEff": 6.303148251897077,
-      "perceived": 4.7108564471110626,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 6.303148251897074,
+      "perceived": 4.710856447111064,
       "status": "insufficient"
     },
     "NER": {
@@ -42,8 +51,8 @@
       "votes": 7,
       "origins": 5,
       "topOriginShare": 0.42003729124547606,
-      "nEff": 4.097720130246839,
-      "perceived": 9.028849514826154,
+      "nEff": 4.097720130246836,
+      "perceived": 9.028849514826158,
       "status": "insufficient"
     },
     "USA": {
@@ -51,8 +60,8 @@
       "votes": 44,
       "origins": 13,
       "topOriginShare": 0.5,
-      "nEff": 26.536972807693456,
-      "perceived": 7.152329689573972,
+      "nEff": 26.53697280769344,
+      "perceived": 7.152329689573977,
       "status": "active"
     },
     "AFG": {
@@ -60,17 +69,17 @@
       "votes": 6,
       "origins": 4,
       "topOriginShare": 0.39742526413501444,
-      "nEff": 4.279873456597189,
-      "perceived": 3.0347777740369892,
+      "nEff": 4.279873456597188,
+      "perceived": 3.0347777740369897,
       "status": "insufficient"
     },
     "MMR": {
       "iso3": "MMR",
       "votes": 9,
       "origins": 6,
-      "topOriginShare": 0.40738050964504774,
-      "nEff": 8.150445128629428,
-      "perceived": 3.9091818292477862,
+      "topOriginShare": 0.4073805096450478,
+      "nEff": 8.150445128629425,
+      "perceived": 3.9091818292477867,
       "status": "insufficient"
     },
     "GBR": {
@@ -78,25 +87,25 @@
       "votes": 6,
       "origins": 3,
       "topOriginShare": 0.5,
-      "nEff": 2.9607419697289283,
-      "perceived": 8.36288977134188,
+      "nEff": 2.960741969728929,
+      "perceived": 8.362889771341878,
       "status": "insufficient"
     },
     "ISL": {
       "iso3": "ISL",
       "votes": 8,
       "origins": 3,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 4.8985714803821905,
-      "perceived": 8.344753060205864,
+      "topOriginShare": 0.5,
+      "nEff": 4.898571480382189,
+      "perceived": 8.344753060205866,
       "status": "insufficient"
     },
     "PAK": {
       "iso3": "PAK",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 1.9999999999999998,
+      "topOriginShare": 0.5,
+      "nEff": 2.0000000000000004,
       "perceived": 5.923455577812468,
       "status": "insufficient"
     },
@@ -105,16 +114,16 @@
       "votes": 7,
       "origins": 3,
       "topOriginShare": 0.5,
-      "nEff": 4.841089572838054,
-      "perceived": 7.548261401242149,
+      "nEff": 4.841089572838053,
+      "perceived": 7.54826140124215,
       "status": "insufficient"
     },
     "NLD": {
       "iso3": "NLD",
       "votes": 2,
       "origins": 1,
-      "topOriginShare": 0.5000000000000003,
-      "nEff": 2.0000000000000004,
+      "topOriginShare": 0.5,
+      "nEff": 2,
       "perceived": 8.814557889973827,
       "status": "insufficient"
     },
@@ -123,34 +132,34 @@
       "votes": 6,
       "origins": 4,
       "topOriginShare": 0.28410662490574096,
-      "nEff": 4.995255343972033,
-      "perceived": 2.33421463998042,
+      "nEff": 4.995255343972036,
+      "perceived": 2.3342146399804196,
       "status": "insufficient"
     },
     "SOM": {
       "iso3": "SOM",
       "votes": 3,
       "origins": 3,
-      "topOriginShare": 0.5,
+      "topOriginShare": 0.5000000000000001,
       "nEff": 2.5120811629364925,
-      "perceived": 3.5634151468020834,
+      "perceived": 3.563415146802083,
       "status": "insufficient"
     },
     "IND": {
       "iso3": "IND",
       "votes": 7,
       "origins": 3,
-      "topOriginShare": 0.5,
-      "nEff": 4.870052369248353,
-      "perceived": 5.9735696389191935,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 4.870052369248352,
+      "perceived": 5.973569638919195,
       "status": "insufficient"
     },
     "HKG": {
       "iso3": "HKG",
       "votes": 3,
       "origins": 2,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 2.1789457098399976,
+      "topOriginShare": 0.5,
+      "nEff": 2.1789457098399985,
       "perceived": 7.910933969682616,
       "status": "insufficient"
     },
@@ -158,18 +167,18 @@
       "iso3": "CAN",
       "votes": 12,
       "origins": 6,
-      "topOriginShare": 0.5,
-      "nEff": 6.235060538271751,
-      "perceived": 8.802038112526853,
+      "topOriginShare": 0.49999999999999994,
+      "nEff": 6.235060538271746,
+      "perceived": 8.802038112526855,
       "status": "insufficient"
     },
     "SLV": {
       "iso3": "SLV",
       "votes": 10,
       "origins": 4,
-      "topOriginShare": 0.5000000000000001,
+      "topOriginShare": 0.49999999999999983,
       "nEff": 7.0293826801395065,
-      "perceived": 7.115610755421402,
+      "perceived": 7.1156107554214,
       "status": "insufficient"
     },
     "BRA": {
@@ -177,17 +186,17 @@
       "votes": 3,
       "origins": 3,
       "topOriginShare": 0.5,
-      "nEff": 2.3760073891786218,
-      "perceived": 7.488596846256863,
+      "nEff": 2.3760073891786213,
+      "perceived": 7.488596846256862,
       "status": "insufficient"
     },
     "SAU": {
       "iso3": "SAU",
       "votes": 4,
       "origins": 4,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 2.7866785273344234,
-      "perceived": 5.54966373143936,
+      "topOriginShare": 0.49999999999999994,
+      "nEff": 2.7866785273344243,
+      "perceived": 5.549663731439361,
       "status": "insufficient"
     },
     "BIH": {
@@ -212,27 +221,27 @@
       "iso3": "BHR",
       "votes": 3,
       "origins": 3,
-      "topOriginShare": 0.4999999999999999,
-      "nEff": 2.5545696764059596,
-      "perceived": 6.394336411297331,
+      "topOriginShare": 0.5,
+      "nEff": 2.554569676405959,
+      "perceived": 6.39433641129733,
       "status": "insufficient"
     },
     "CUB": {
       "iso3": "CUB",
       "votes": 4,
       "origins": 3,
-      "topOriginShare": 0.5,
+      "topOriginShare": 0.5000000000000001,
       "nEff": 3.606866278449826,
-      "perceived": 6.033626994890129,
+      "perceived": 6.033626994890128,
       "status": "insufficient"
     },
     "MEX": {
       "iso3": "MEX",
       "votes": 3,
       "origins": 3,
-      "topOriginShare": 0.5,
+      "topOriginShare": 0.5000000000000001,
       "nEff": 2.623288544109066,
-      "perceived": 6.142113900231901,
+      "perceived": 6.142113900231899,
       "status": "insufficient"
     },
     "IRQ": {
@@ -240,8 +249,8 @@
       "votes": 4,
       "origins": 3,
       "topOriginShare": 0.5,
-      "nEff": 2.9836203987591587,
-      "perceived": 4.988170360524373,
+      "nEff": 2.983620398759158,
+      "perceived": 4.988170360524374,
       "status": "insufficient"
     },
     "CYM": {
@@ -257,8 +266,8 @@
       "iso3": "AUS",
       "votes": 8,
       "origins": 3,
-      "topOriginShare": 0.5,
-      "nEff": 4.6958858907817875,
+      "topOriginShare": 0.4999999999999998,
+      "nEff": 4.695885890781786,
       "perceived": 8.543420319063799,
       "status": "insufficient"
     },
@@ -267,16 +276,16 @@
       "votes": 11,
       "origins": 7,
       "topOriginShare": 0.5,
-      "nEff": 7.854194212486306,
-      "perceived": 8.092436146144172,
+      "nEff": 7.854194212486302,
+      "perceived": 8.092436146144173,
       "status": "insufficient"
     },
     "THA": {
       "iso3": "THA",
       "votes": 8,
       "origins": 4,
-      "topOriginShare": 0.4741473156214443,
-      "nEff": 4.842714941014358,
+      "topOriginShare": 0.47414731562144424,
+      "nEff": 4.8427149410143615,
       "perceived": 6.09823522602261,
       "status": "insufficient"
     },
@@ -295,7 +304,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 6.982219733605233,
+      "perceived": 6.982219733605231,
       "status": "insufficient"
     },
     "GTM": {
@@ -303,17 +312,17 @@
       "votes": 2,
       "origins": 2,
       "topOriginShare": 0.5000000000000001,
-      "nEff": 2,
-      "perceived": 5.991676632440084,
+      "nEff": 1.9999999999999996,
+      "perceived": 5.991676632440083,
       "status": "insufficient"
     },
     "VNM": {
       "iso3": "VNM",
       "votes": 4,
       "origins": 2,
-      "topOriginShare": 0.5000000000000002,
-      "nEff": 2.738418745060128,
-      "perceived": 6.600874583519873,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 2.7384187450601303,
+      "perceived": 6.600874583519875,
       "status": "insufficient"
     },
     "MHL": {
@@ -329,8 +338,8 @@
       "iso3": "CHE",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2.0000000000000004,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999998,
       "perceived": 9.835174772478398,
       "status": "insufficient"
     },
@@ -338,9 +347,9 @@
       "iso3": "VEN",
       "votes": 3,
       "origins": 3,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 2.34805851055294,
-      "perceived": 4.909565394380524,
+      "topOriginShare": 0.5,
+      "nEff": 2.3480585105529395,
+      "perceived": 4.909565394380525,
       "status": "insufficient"
     },
     "TZA": {
@@ -356,8 +365,8 @@
       "iso3": "KOR",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 1.9999999999999996,
+      "topOriginShare": 0.5,
+      "nEff": 2,
       "perceived": 8.187445246685144,
       "status": "insufficient"
     },
@@ -367,16 +376,16 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 7.5513183601020115,
+      "perceived": 7.551318360102012,
       "status": "insufficient"
     },
     "ISR": {
       "iso3": "ISR",
       "votes": 3,
       "origins": 3,
-      "topOriginShare": 0.5,
-      "nEff": 2.6004471026211764,
-      "perceived": 5.728173912019088,
+      "topOriginShare": 0.49999999999999994,
+      "nEff": 2.600447102621176,
+      "perceived": 5.728173912019089,
       "status": "insufficient"
     },
     "IDN": {
@@ -385,16 +394,16 @@
       "origins": 2,
       "topOriginShare": 0.5,
       "nEff": 2.1709620798981475,
-      "perceived": 6.601991544104962,
+      "perceived": 6.60199154410496,
       "status": "insufficient"
     },
     "FIN": {
       "iso3": "FIN",
       "votes": 4,
       "origins": 2,
-      "topOriginShare": 0.49999999999999967,
-      "nEff": 3.9268365823621547,
-      "perceived": 9.205696812001342,
+      "topOriginShare": 0.4999999999999995,
+      "nEff": 3.926836582362155,
+      "perceived": 9.205696812001344,
       "status": "insufficient"
     },
     "QAT": {
@@ -403,7 +412,7 @@
       "origins": 3,
       "topOriginShare": 0.4999829215900669,
       "nEff": 2.1558805876721663,
-      "perceived": 6.576165290311584,
+      "perceived": 6.576165290311585,
       "status": "insufficient"
     },
     "DEU": {
@@ -411,8 +420,8 @@
       "votes": 4,
       "origins": 3,
       "topOriginShare": 0.5,
-      "nEff": 2.7046866859975602,
-      "perceived": 7.659294492578337,
+      "nEff": 2.704686685997559,
+      "perceived": 7.659294492578339,
       "status": "insufficient"
     },
     "MAR": {
@@ -420,8 +429,8 @@
       "votes": 4,
       "origins": 4,
       "topOriginShare": 0.5,
-      "nEff": 2.7484492921584143,
-      "perceived": 6.880613560649339,
+      "nEff": 2.748449292158414,
+      "perceived": 6.8806135606493415,
       "status": "insufficient"
     },
     "PHL": {
@@ -429,7 +438,7 @@
       "votes": 3,
       "origins": 3,
       "topOriginShare": 0.5000000000000002,
-      "nEff": 2.6030791525645194,
+      "nEff": 2.6030791525645203,
       "perceived": 5.144482664337463,
       "status": "insufficient"
     },
@@ -437,7 +446,7 @@
       "iso3": "MYS",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
+      "topOriginShare": 0.5000000000000001,
       "nEff": 2,
       "perceived": 7.687499468169004,
       "status": "insufficient"
@@ -466,7 +475,7 @@
       "origins": 2,
       "topOriginShare": 0.5000000000000001,
       "nEff": 1.9999999999999998,
-      "perceived": 6.1867486792785895,
+      "perceived": 6.18674867927859,
       "status": "insufficient"
     },
     "BFA": {
@@ -518,9 +527,9 @@
       "iso3": "ARE",
       "votes": 3,
       "origins": 2,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 2.587887320729599,
-      "perceived": 8.111218766506443,
+      "topOriginShare": 0.5,
+      "nEff": 2.5878873207295996,
+      "perceived": 8.111218766506441,
       "status": "insufficient"
     },
     "MLT": {
@@ -545,9 +554,9 @@
       "iso3": "COD",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 1.9999999999999998,
-      "perceived": 3.446666272351708,
+      "topOriginShare": 0.5,
+      "nEff": 2.0000000000000004,
+      "perceived": 3.4466662723517074,
       "status": "insufficient"
     },
     "NGA": {
@@ -555,8 +564,8 @@
       "votes": 2,
       "origins": 2,
       "topOriginShare": 0.5,
-      "nEff": 2,
-      "perceived": 4.141443944057861,
+      "nEff": 2.0000000000000004,
+      "perceived": 4.14144394405786,
       "status": "insufficient"
     },
     "DNK": {
@@ -582,7 +591,7 @@
       "votes": 2,
       "origins": 2,
       "topOriginShare": 0.5000000000000001,
-      "nEff": 2,
+      "nEff": 2.0000000000000004,
       "perceived": 7.892704526795388,
       "status": "insufficient"
     },
@@ -591,7 +600,7 @@
       "votes": 2,
       "origins": 2,
       "topOriginShare": 0.5000000000000001,
-      "nEff": 1.9999999999999998,
+      "nEff": 2.0000000000000004,
       "perceived": 8.756701223538386,
       "status": "insufficient"
     },
@@ -619,25 +628,16 @@
       "origins": 3,
       "topOriginShare": 0.5,
       "nEff": 2.576301731741552,
-      "perceived": 4.467875982112628,
-      "status": "insufficient"
-    },
-    "SGP": {
-      "iso3": "SGP",
-      "votes": 3,
-      "origins": 3,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 2.613700791038016,
-      "perceived": 8.909691231874008,
+      "perceived": 4.467875982112627,
       "status": "insufficient"
     },
     "RWA": {
       "iso3": "RWA",
       "votes": 3,
       "origins": 3,
-      "topOriginShare": 0.49999999999999994,
-      "nEff": 2.654017248289735,
-      "perceived": 6.876764369547684,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 2.654017248289734,
+      "perceived": 6.876764369547683,
       "status": "insufficient"
     },
     "TUR": {
@@ -645,8 +645,8 @@
       "votes": 5,
       "origins": 4,
       "topOriginShare": 0.3339234182304713,
-      "nEff": 3.8687541286289098,
-      "perceived": 6.151164365367659,
+      "nEff": 3.8687541286289093,
+      "perceived": 6.151164365367661,
       "status": "insufficient"
     },
     "ECU": {
@@ -655,15 +655,15 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 6.854675586173853,
+      "perceived": 6.854675586173852,
       "status": "insufficient"
     },
     "TKM": {
       "iso3": "TKM",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 1.9999999999999996,
+      "topOriginShare": 0.5,
+      "nEff": 2,
       "perceived": 6.530638735330677,
       "status": "insufficient"
     },
@@ -681,7 +681,7 @@
       "votes": 2,
       "origins": 2,
       "topOriginShare": 0.5,
-      "nEff": 2,
+      "nEff": 2.0000000000000004,
       "perceived": 7.88519292236926,
       "status": "insufficient"
     },
@@ -700,7 +700,7 @@
       "origins": 4,
       "topOriginShare": 0.42727665969882267,
       "nEff": 3.294684557188077,
-      "perceived": 7.639442411934472,
+      "perceived": 7.639442411934473,
       "status": "insufficient"
     },
     "MAC": {
@@ -718,16 +718,16 @@
       "origins": 2,
       "topOriginShare": 0.5000000000000001,
       "nEff": 1.9999999999999998,
-      "perceived": 5.808224139086209,
+      "perceived": 5.80822413908621,
       "status": "insufficient"
     },
     "JAM": {
       "iso3": "JAM",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2.0000000000000004,
-      "perceived": 7.194837722211443,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999998,
+      "perceived": 7.194837722211444,
       "status": "insufficient"
     },
     "TTO": {
@@ -752,8 +752,8 @@
       "iso3": "RUS",
       "votes": 10,
       "origins": 7,
-      "topOriginShare": 0.21569221045711062,
-      "nEff": 7.085237983389944,
+      "topOriginShare": 0.21569221045711065,
+      "nEff": 7.085237983389945,
       "perceived": 4.3880003355721175,
       "status": "insufficient"
     },
@@ -770,9 +770,9 @@
       "iso3": "AGO",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2,
-      "perceived": 6.392796469196379,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999998,
+      "perceived": 6.39279646919638,
       "status": "insufficient"
     },
     "KEN": {
@@ -780,17 +780,17 @@
       "votes": 2,
       "origins": 1,
       "topOriginShare": 0.5000000000000001,
-      "nEff": 1.9999999999999993,
-      "perceived": 5.674530716688206,
+      "nEff": 2,
+      "perceived": 5.6745307166882055,
       "status": "insufficient"
     },
     "SSD": {
       "iso3": "SSD",
       "votes": 4,
       "origins": 3,
-      "topOriginShare": 0.39630568600736066,
-      "nEff": 3.256710083871887,
-      "perceived": 2.7279611953424063,
+      "topOriginShare": 0.3963056860073606,
+      "nEff": 3.2567100838718885,
+      "perceived": 2.727961195342405,
       "status": "insufficient"
     },
     "BDI": {
@@ -806,7 +806,7 @@
       "iso3": "ITA",
       "votes": 3,
       "origins": 1,
-      "topOriginShare": 0.5000000000000002,
+      "topOriginShare": 0.5000000000000001,
       "nEff": 2.355946660745898,
       "perceived": 8.246903999888156,
       "status": "insufficient"
@@ -824,8 +824,8 @@
       "iso3": "SVN",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999996,
       "perceived": 8.663042285667915,
       "status": "insufficient"
     },
@@ -835,7 +835,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1.469113967766373,
-      "perceived": 7.629304169909026,
+      "perceived": 7.629304169909025,
       "status": "insufficient"
     },
     "BGD": {
@@ -844,7 +844,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 6.565106526673881,
+      "perceived": 6.56510652667388,
       "status": "insufficient"
     },
     "SWE": {
@@ -860,9 +860,9 @@
       "iso3": "SRB",
       "votes": 3,
       "origins": 3,
-      "topOriginShare": 0.4784023291299994,
-      "nEff": 2.689072225279249,
-      "perceived": 8.284221493887344,
+      "topOriginShare": 0.4784023291299993,
+      "nEff": 2.68907222527925,
+      "perceived": 8.284221493887342,
       "status": "insufficient"
     },
     "CAF": {
@@ -871,7 +871,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 2.9298530232219653,
+      "perceived": 2.929853023221965,
       "status": "insufficient"
     },
     "TCA": {
@@ -898,7 +898,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 6.02004338746257,
+      "perceived": 6.020043387462569,
       "status": "insufficient"
     },
     "NAM": {
@@ -907,7 +907,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 7.44770858305578,
+      "perceived": 7.447708583055781,
       "status": "insufficient"
     },
     "COG": {
@@ -934,16 +934,16 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 7.063400330406695,
+      "perceived": 7.063400330406694,
       "status": "insufficient"
     },
     "ZWE": {
       "iso3": "ZWE",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2,
-      "perceived": 6.26699818731124,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999998,
+      "perceived": 6.266998187311241,
       "status": "insufficient"
     },
     "LAO": {
@@ -970,7 +970,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 7.899225377861276,
+      "perceived": 7.899225377861275,
       "status": "insufficient"
     },
     "ROU": {
@@ -979,7 +979,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 7.941324547141583,
+      "perceived": 7.9413245471415825,
       "status": "insufficient"
     },
     "IRL": {
@@ -996,8 +996,8 @@
       "votes": 2,
       "origins": 2,
       "topOriginShare": 0.5,
-      "nEff": 2,
-      "perceived": 6.650875572205486,
+      "nEff": 2.0000000000000004,
+      "perceived": 6.650875572205485,
       "status": "insufficient"
     },
     "ARG": {
@@ -1031,8 +1031,8 @@
       "iso3": "PNG",
       "votes": 3,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2.637387228511736,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 2.6373872285117357,
       "perceived": 6.905161131400799,
       "status": "insufficient"
     },
@@ -1085,8 +1085,8 @@
       "iso3": "BLR",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999996,
       "perceived": 5.416911814525817,
       "status": "insufficient"
     },
@@ -1094,8 +1094,8 @@
       "iso3": "LTU",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5,
-      "nEff": 2,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999996,
       "perceived": 8.605116917628106,
       "status": "insufficient"
     },
@@ -1103,9 +1103,9 @@
       "iso3": "IRN",
       "votes": 2,
       "origins": 2,
-      "topOriginShare": 0.5000000000000001,
-      "nEff": 1.9999999999999996,
-      "perceived": 3.43272051258135,
+      "topOriginShare": 0.5,
+      "nEff": 2.0000000000000004,
+      "perceived": 3.432720512581349,
       "status": "insufficient"
     },
     "HTI": {
@@ -1113,8 +1113,8 @@
       "votes": 2,
       "origins": 1,
       "topOriginShare": 1,
-      "nEff": 1.9941377818341197,
-      "perceived": 3.829242775683284,
+      "nEff": 1.9941377818341195,
+      "perceived": 3.8292427756832845,
       "status": "insufficient"
     },
     "SYC": {
@@ -1141,7 +1141,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 7.729870671736164,
+      "perceived": 7.729870671736163,
       "status": "insufficient"
     },
     "GUY": {
@@ -1177,7 +1177,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 6.897117505200596,
+      "perceived": 6.897117505200595,
       "status": "insufficient"
     },
     "CPV": {
@@ -1202,9 +1202,9 @@
       "iso3": "MNG",
       "votes": 2,
       "origins": 1,
-      "topOriginShare": 0.5,
-      "nEff": 2,
-      "perceived": 6.958554703374223,
+      "topOriginShare": 0.5000000000000001,
+      "nEff": 1.9999999999999991,
+      "perceived": 6.958554703374225,
       "status": "insufficient"
     },
     "SYR": {
@@ -1222,7 +1222,7 @@
       "origins": 1,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 6.63677715587331,
+      "perceived": 6.636777155873311,
       "status": "insufficient"
     },
     "ZAF": {
@@ -1240,7 +1240,7 @@
       "origins": 0,
       "topOriginShare": 1,
       "nEff": 1,
-      "perceived": 6.626512219952301,
+      "perceived": 6.6265122199523,
       "status": "insufficient"
     },
     "TUN": {
