@@ -1,0 +1,1397 @@
+{
+  "url": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
+  "fetchedAt": "2026-12-03T02:25:06.321Z",
+  "endpoint": "open-data-json",
+  "generated": "2026-12-02 15:40:16",
+  "accepted": true,
+  "problems": [],
+  "countries": 227,
+  "unmatched": [
+    "PT-20 (Azores)",
+    "BM (Bermuda)",
+    "IC (Canary Islands)"
+  ],
+  "mismatches": [],
+  "entries": [
+    {
+      "key": "AF",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "AL",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 04:51:42"
+    },
+    {
+      "key": "DZ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-02 07:04:58"
+    },
+    {
+      "key": "AS",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-25 13:35:03"
+    },
+    {
+      "key": "AD",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 05:04:05"
+    },
+    {
+      "key": "AO",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "AI",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 09:36:10"
+    },
+    {
+      "key": "AQ",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-02 10:33:55"
+    },
+    {
+      "key": "AG",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 05:15:40"
+    },
+    {
+      "key": "AR",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-11-30 13:32:44"
+    },
+    {
+      "key": "AM",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-11-30 06:35:21"
+    },
+    {
+      "key": "AW",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 06:17:00"
+    },
+    {
+      "key": "AU",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 15:06:44"
+    },
+    {
+      "key": "AT",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 06:02:41"
+    },
+    {
+      "key": "AZ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-30 06:08:10"
+    },
+    {
+      "key": "PT-20",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 06:11:42"
+    },
+    {
+      "key": "BS",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-13 15:22:04"
+    },
+    {
+      "key": "BH",
+      "state": 2,
+      "regional": 0,
+      "published": "2026-12-01 06:52:17"
+    },
+    {
+      "key": "BD",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-02 07:03:51"
+    },
+    {
+      "key": "BB",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 16:25:59"
+    },
+    {
+      "key": "BY",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-10-26 08:28:17"
+    },
+    {
+      "key": "BE",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-26 08:48:50"
+    },
+    {
+      "key": "BZ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-04 07:58:02"
+    },
+    {
+      "key": "BJ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "BM",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 14:17:55"
+    },
+    {
+      "key": "BT",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-14 08:24:17"
+    },
+    {
+      "key": "BO",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-14 08:28:20"
+    },
+    {
+      "key": "BQ",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-14 08:31:04"
+    },
+    {
+      "key": "BA",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-26 08:57:39"
+    },
+    {
+      "key": "BW",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-02 09:04:44"
+    },
+    {
+      "key": "BR",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-30 13:32:44"
+    },
+    {
+      "key": "VG",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 16:10:17"
+    },
+    {
+      "key": "BN",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-14 08:37:13"
+    },
+    {
+      "key": "BG",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-02 10:10:13"
+    },
+    {
+      "key": "BF",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-11-26 14:44:16"
+    },
+    {
+      "key": "BI",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 03:55:38"
+    },
+    {
+      "key": "CV",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 03:56:42"
+    },
+    {
+      "key": "KH",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-14 08:53:09"
+    },
+    {
+      "key": "CM",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 10:44:03"
+    },
+    {
+      "key": "IC",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 03:58:09"
+    },
+    {
+      "key": "KY",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 03:59:14"
+    },
+    {
+      "key": "CF",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "TD",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "CL",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-13 10:55:47"
+    },
+    {
+      "key": "CN",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-24 07:20:33"
+    },
+    {
+      "key": "CO",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-02 10:32:45"
+    },
+    {
+      "key": "KM",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 04:01:48"
+    },
+    {
+      "key": "CK",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-14 09:27:54"
+    },
+    {
+      "key": "CR",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-02 15:33:07"
+    },
+    {
+      "key": "CI",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:16:11"
+    },
+    {
+      "key": "HR",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 04:03:19"
+    },
+    {
+      "key": "CU",
+      "state": 2,
+      "regional": 0,
+      "published": "2026-12-01 10:04:42"
+    },
+    {
+      "key": "CW",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-03 16:21:52"
+    },
+    {
+      "key": "CY",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-12-01 04:06:01"
+    },
+    {
+      "key": "CZ",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-02 07:05:35"
+    },
+    {
+      "key": "CD",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "DK",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 05:01:59"
+    },
+    {
+      "key": "DJ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:16:42"
+    },
+    {
+      "key": "DM",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:03:20"
+    },
+    {
+      "key": "DO",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 05:05:00"
+    },
+    {
+      "key": "EC",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-09 14:58:34"
+    },
+    {
+      "key": "EG",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:11:57"
+    },
+    {
+      "key": "SV",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-09 10:38:29"
+    },
+    {
+      "key": "GQ",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 05:08:17"
+    },
+    {
+      "key": "ER",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-10-21 09:25:17"
+    },
+    {
+      "key": "EE",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:10:25"
+    },
+    {
+      "key": "SZ",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-14 15:51:22"
+    },
+    {
+      "key": "ET",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "FK",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:11:55"
+    },
+    {
+      "key": "FJ",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-23 15:04:50"
+    },
+    {
+      "key": "FI",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:13:02"
+    },
+    {
+      "key": "FR",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-02 10:35:50"
+    },
+    {
+      "key": "GF",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 15:12:42"
+    },
+    {
+      "key": "PF",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-15 04:21:36"
+    },
+    {
+      "key": "GA",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-30 13:42:39"
+    },
+    {
+      "key": "GM",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-25 13:47:09"
+    },
+    {
+      "key": "GE",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-12-01 05:16:29"
+    },
+    {
+      "key": "DE",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "GH",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:14:00"
+    },
+    {
+      "key": "GI",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-13 11:40:40"
+    },
+    {
+      "key": "GR",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-09 09:57:10"
+    },
+    {
+      "key": "GL",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-13 13:38:01"
+    },
+    {
+      "key": "GD",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 16:15:31"
+    },
+    {
+      "key": "GP",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:18:37"
+    },
+    {
+      "key": "GU",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 16:07:41"
+    },
+    {
+      "key": "GT",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-15 13:20:52"
+    },
+    {
+      "key": "GN",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "GW",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-30 13:39:45"
+    },
+    {
+      "key": "GY",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-26 16:20:14"
+    },
+    {
+      "key": "HT",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 05:19:49"
+    },
+    {
+      "key": "HN",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-23 11:13:39"
+    },
+    {
+      "key": "HK",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-14 14:57:07"
+    },
+    {
+      "key": "HU",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:20:53"
+    },
+    {
+      "key": "IS",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:22:14"
+    },
+    {
+      "key": "IN",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-19 09:25:14"
+    },
+    {
+      "key": "ID",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:14:41"
+    },
+    {
+      "key": "IR",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-10-13 14:25:08"
+    },
+    {
+      "key": "IQ",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 05:24:33"
+    },
+    {
+      "key": "IE",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:53:02"
+    },
+    {
+      "key": "IL",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 15:18:17"
+    },
+    {
+      "key": "IT",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 05:26:39"
+    },
+    {
+      "key": "JM",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 05:28:05"
+    },
+    {
+      "key": "JP",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-26 10:39:17"
+    },
+    {
+      "key": "JO",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 06:46:25"
+    },
+    {
+      "key": "KZ",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-20 09:56:08"
+    },
+    {
+      "key": "KE",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:22:12"
+    },
+    {
+      "key": "KI",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-15 04:38:21"
+    },
+    {
+      "key": "XK",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-12-01 05:30:02"
+    },
+    {
+      "key": "KW",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 05:31:11"
+    },
+    {
+      "key": "KG",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-20 09:50:17"
+    },
+    {
+      "key": "LA",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "LV",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:32:23"
+    },
+    {
+      "key": "LB",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 06:59:49"
+    },
+    {
+      "key": "LS",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-15 04:59:33"
+    },
+    {
+      "key": "LR",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:15:18"
+    },
+    {
+      "key": "LY",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:23:33"
+    },
+    {
+      "key": "LI",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:36:42"
+    },
+    {
+      "key": "LT",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 10:44:56"
+    },
+    {
+      "key": "LU",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-09 10:08:48"
+    },
+    {
+      "key": "MO",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-09 06:17:58"
+    },
+    {
+      "key": "MG",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:24:14"
+    },
+    {
+      "key": "MW",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:06:44"
+    },
+    {
+      "key": "MY",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-10-09 10:10:36"
+    },
+    {
+      "key": "MV",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-09 06:58:59"
+    },
+    {
+      "key": "ML",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:44"
+    },
+    {
+      "key": "MT",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-18 08:28:58"
+    },
+    {
+      "key": "MH",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-09 07:14:17"
+    },
+    {
+      "key": "MQ",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-09 07:20:54"
+    },
+    {
+      "key": "MR",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-10-20 12:46:46"
+    },
+    {
+      "key": "MU",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-03 10:12:54"
+    },
+    {
+      "key": "YT",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-09 07:38:32"
+    },
+    {
+      "key": "MX",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-02 12:02:47"
+    },
+    {
+      "key": "FM",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-14 15:54:57"
+    },
+    {
+      "key": "MD",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-14 09:05:55"
+    },
+    {
+      "key": "MC",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 14:46:44"
+    },
+    {
+      "key": "MN",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-02 07:04:33"
+    },
+    {
+      "key": "ME",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-09 08:05:15"
+    },
+    {
+      "key": "MS",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 16:19:46"
+    },
+    {
+      "key": "MA",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-30 10:17:36"
+    },
+    {
+      "key": "MZ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:16:12"
+    },
+    {
+      "key": "MM",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-11-06 15:50:08"
+    },
+    {
+      "key": "NA",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "NR",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-09-24 08:53:34"
+    },
+    {
+      "key": "NP",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-03 11:56:03"
+    },
+    {
+      "key": "NL",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 05:38:46"
+    },
+    {
+      "key": "NC",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-15 05:40:57"
+    },
+    {
+      "key": "NZ",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-30 12:14:21"
+    },
+    {
+      "key": "NI",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-23 09:44:04"
+    },
+    {
+      "key": "NE",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "NG",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "NU",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-15 05:53:10"
+    },
+    {
+      "key": "KP",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-10-15 05:56:57"
+    },
+    {
+      "key": "MK",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:39:44"
+    },
+    {
+      "key": "MP",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 16:13:28"
+    },
+    {
+      "key": "NO",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:43:00"
+    },
+    {
+      "key": "OM",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 11:40:25"
+    },
+    {
+      "key": "PK",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "PW",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-15 06:26:22"
+    },
+    {
+      "key": "PA",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-12-02 09:14:51"
+    },
+    {
+      "key": "PG",
+      "state": 2,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "PY",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-24 08:14:24"
+    },
+    {
+      "key": "PE",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-30 13:32:44"
+    },
+    {
+      "key": "PH",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-29 08:29:18"
+    },
+    {
+      "key": "PL",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:47:37"
+    },
+    {
+      "key": "PT",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:48:50"
+    },
+    {
+      "key": "PR",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:50:04"
+    },
+    {
+      "key": "QA",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 05:51:47"
+    },
+    {
+      "key": "CG",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 05:54:04"
+    },
+    {
+      "key": "RE",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:55:29"
+    },
+    {
+      "key": "RO",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 05:56:49"
+    },
+    {
+      "key": "RU",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 05:57:57"
+    },
+    {
+      "key": "RW",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-12-01 05:59:10"
+    },
+    {
+      "key": "BL",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:07:35"
+    },
+    {
+      "key": "KN",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:08:37"
+    },
+    {
+      "key": "LC",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:09:58"
+    },
+    {
+      "key": "MF",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 04:00:49"
+    },
+    {
+      "key": "PM",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:11:08"
+    },
+    {
+      "key": "VC",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:12:13"
+    },
+    {
+      "key": "WS",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:13:53"
+    },
+    {
+      "key": "SM",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:18:25"
+    },
+    {
+      "key": "ST",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:19:49"
+    },
+    {
+      "key": "SA",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 06:51:31"
+    },
+    {
+      "key": "SN",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-15 08:16:43"
+    },
+    {
+      "key": "RS",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-12-01 06:21:25"
+    },
+    {
+      "key": "SC",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:22:45"
+    },
+    {
+      "key": "SL",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:17:02"
+    },
+    {
+      "key": "SG",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 09:27:11"
+    },
+    {
+      "key": "SX",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:23:51"
+    },
+    {
+      "key": "SK",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:24:56"
+    },
+    {
+      "key": "SI",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:26:08"
+    },
+    {
+      "key": "SB",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-15 08:34:41"
+    },
+    {
+      "key": "SO",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "ZA",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-23 10:04:50"
+    },
+    {
+      "key": "KR",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-27 07:45:00"
+    },
+    {
+      "key": "SS",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "ES",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 10:13:15"
+    },
+    {
+      "key": "LK",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-02 09:42:49"
+    },
+    {
+      "key": "SD",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "SR",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-13 15:25:51"
+    },
+    {
+      "key": "SE",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-14 15:26:52"
+    },
+    {
+      "key": "CH",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-05 10:02:31"
+    },
+    {
+      "key": "SY",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-10-14 15:35:49"
+    },
+    {
+      "key": "TW",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-06 08:04:55"
+    },
+    {
+      "key": "TJ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-14 13:38:09"
+    },
+    {
+      "key": "TZ",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "TH",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-13 16:30:41"
+    },
+    {
+      "key": "TL",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-10-13 16:10:19"
+    },
+    {
+      "key": "TG",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 15:06:44"
+    },
+    {
+      "key": "TK",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-13 16:07:13"
+    },
+    {
+      "key": "TO",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-23 15:30:24"
+    },
+    {
+      "key": "TT",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-30 13:32:44"
+    },
+    {
+      "key": "TN",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-11-24 15:52:29"
+    },
+    {
+      "key": "TR",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-28 08:21:49"
+    },
+    {
+      "key": "TM",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-10-14 13:42:48"
+    },
+    {
+      "key": "TC",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-11-13 15:28:28"
+    },
+    {
+      "key": "TV",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-13 16:00:37"
+    },
+    {
+      "key": "UG",
+      "state": 2,
+      "regional": 1,
+      "published": "2026-12-01 15:17:49"
+    },
+    {
+      "key": "UA",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 09:19:42"
+    },
+    {
+      "key": "AE",
+      "state": 1,
+      "regional": 1,
+      "published": "2026-12-01 07:03:07"
+    },
+    {
+      "key": "GB",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "US",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-02 13:37:23"
+    },
+    {
+      "key": "UY",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-10-13 15:28:59"
+    },
+    {
+      "key": "UZ",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-10-14 13:55:55"
+    },
+    {
+      "key": "VU",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-10-13 15:21:04"
+    },
+    {
+      "key": "VE",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-10-13 15:19:40"
+    },
+    {
+      "key": "VN",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-11-18 12:47:40"
+    },
+    {
+      "key": "VI",
+      "state": 0,
+      "regional": 0,
+      "published": "2026-12-01 06:32:01"
+    },
+    {
+      "key": "YE",
+      "state": 3,
+      "regional": 0,
+      "published": "2026-12-01 15:06:43"
+    },
+    {
+      "key": "ZM",
+      "state": 0,
+      "regional": 1,
+      "published": "2026-12-01 15:06:44"
+    },
+    {
+      "key": "ZW",
+      "state": 1,
+      "regional": 0,
+      "published": "2026-12-01 15:18:21"
+    }
+  ]
+}
