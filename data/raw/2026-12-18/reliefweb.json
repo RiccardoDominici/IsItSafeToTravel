@@ -1,14 +1,14 @@
 {
-  "time": 31,
+  "time": 54,
   "href": "https://api.reliefweb.int/v2/disasters?appname=RDominici-isitsafetotravelsafetyscoring-a7x2",
   "links": {
     "self": {
       "href": "https://api.reliefweb.int/v2/disasters?appname=RDominici-isitsafetotravelsafetyscoring-a7x2"
     }
   },
-  "took": 16,
-  "totalCount": 86,
-  "count": 86,
+  "took": 17,
+  "totalCount": 87,
+  "count": 87,
   "data": [
     {
       "id": "43154",
@@ -3253,6 +3253,38 @@
         ]
       },
       "href": "https://api.reliefweb.int/v2/disasters/52756"
+    },
+    {
+      "id": "52738",
+      "score": 1,
+      "fields": {
+        "name": "occupied Palestinian territory: Floods - Nov 2026",
+        "status": "ongoing",
+        "glide": "FL-2026-000220-PSE",
+        "country": [
+          {
+            "href": "https://api.reliefweb.int/v2/countries/180",
+            "id": 180,
+            "name": "occupied Palestinian territory",
+            "shortname": "oPt",
+            "iso3": "pse",
+            "location": {
+              "lat": 31.9522,
+              "lon": 35.2332
+            },
+            "primary": true
+          }
+        ],
+        "type": [
+          {
+            "id": 4611,
+            "name": "Flood",
+            "code": "FL",
+            "primary": true
+          }
+        ]
+      },
+      "href": "https://api.reliefweb.int/v2/disasters/52738"
     }
   ]
 }

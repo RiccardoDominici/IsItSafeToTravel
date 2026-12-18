@@ -1,6 +1,6 @@
 {
   "source": "reliefweb",
-  "fetchedAt": "2026-12-18T02:28:18.621Z",
+  "fetchedAt": "2026-12-18T16:15:22.104Z",
   "indicators": [
     {
       "countryIso3": "CMR",
@@ -480,6 +480,13 @@
     },
     {
       "countryIso3": "ARG",
+      "indicatorName": "reliefweb_active_disasters",
+      "value": 1,
+      "year": 2026,
+      "source": "reliefweb"
+    },
+    {
+      "countryIso3": "PSE",
       "indicatorName": "reliefweb_active_disasters",
       "value": 1,
       "year": 2026,

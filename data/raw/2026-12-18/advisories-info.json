@@ -1,4 +1,33 @@
 {
+  "TTO": {
+    "us": {
+      "level": 2,
+      "text": "Exercise Increased Caution",
+      "source": "US State Department",
+      "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html",
+      "updatedAt": "2026-12-17T00:00:00Z"
+    },
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago",
+      "updatedAt": "2026-12-02T15:35:41Z"
+    },
+    "ca": {
+      "level": 2,
+      "text": "Exercise a high degree of caution (with regional advisories)",
+      "source": "Government of Canada",
+      "url": "https://travel.gc.ca/destinations/trinidad-and-tobago",
+      "updatedAt": "2026-11-30"
+    },
+    "au": {
+      "level": 2,
+      "text": "Exercise a high degree of caution",
+      "source": "Australian Government",
+      "url": "https://www.smartraveller.gov.au/destinations/americas/trinidad-and-tobago"
+    }
+  },
   "OMN": {
     "us": {
       "level": 3,
@@ -712,7 +741,7 @@
       "text": "No advice against travel",
       "source": "UK FCDO",
       "url": "https://www.gov.uk/foreign-travel-advice/france",
-      "updatedAt": "2026-12-01T11:38:59Z"
+      "updatedAt": "2026-12-18T12:13:57Z"
     },
     "ca": {
       "level": 2,
@@ -2099,7 +2128,7 @@
       "text": "No advice against travel",
       "source": "UK FCDO",
       "url": "https://www.gov.uk/foreign-travel-advice/switzerland",
-      "updatedAt": "2026-12-01T11:39:03Z"
+      "updatedAt": "2026-12-18T15:20:48Z"
     },
     "ca": {
       "level": 1,
@@ -3983,35 +4012,6 @@
       "url": "https://www.smartraveller.gov.au/destinations/europe/hungary"
     }
   },
-  "TTO": {
-    "us": {
-      "level": 3,
-      "text": "Reconsider Travel",
-      "source": "US State Department",
-      "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html",
-      "updatedAt": "2026-04-12T00:00:00Z"
-    },
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago",
-      "updatedAt": "2026-12-02T15:35:41Z"
-    },
-    "ca": {
-      "level": 2,
-      "text": "Exercise a high degree of caution (with regional advisories)",
-      "source": "Government of Canada",
-      "url": "https://travel.gc.ca/destinations/trinidad-and-tobago",
-      "updatedAt": "2026-11-30"
-    },
-    "au": {
-      "level": 2,
-      "text": "Exercise a high degree of caution",
-      "source": "Australian Government",
-      "url": "https://www.smartraveller.gov.au/destinations/americas/trinidad-and-tobago"
-    }
-  },
   "LUX": {
     "us": {
       "level": 1,
@@ -5858,6 +5858,15 @@
       "updatedAt": "2026-12-02"
     }
   },
+  "PCN": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/pitcairn-island",
+      "updatedAt": "2025-03-27T16:14:53Z"
+    }
+  },
   "REU": {
     "uk": {
       "level": 1,
@@ -5872,40 +5881,6 @@
       "source": "Government of Canada",
       "url": "https://travel.gc.ca/destinations/reunion",
       "updatedAt": "2026-12-01"
-    }
-  },
-  "GIB": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/gibraltar",
-      "updatedAt": "2026-07-14T08:32:42Z"
-    },
-    "ca": {
-      "level": 1,
-      "text": "Exercise normal security precautions",
-      "source": "Government of Canada",
-      "url": "https://travel.gc.ca/destinations/gibraltar",
-      "updatedAt": "2026-10-13"
-    }
-  },
-  "PCN": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/pitcairn-island",
-      "updatedAt": "2025-03-27T16:14:53Z"
-    }
-  },
-  "ESH": {
-    "uk": {
-      "level": 3,
-      "text": "Advise against all travel to parts of the country",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/western-sahara",
-      "updatedAt": "2026-06-29T13:34:01Z"
     }
   },
   "MYT": {
@@ -5924,6 +5899,22 @@
       "updatedAt": "2026-10-09"
     }
   },
+  "GIB": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/gibraltar",
+      "updatedAt": "2026-07-14T08:32:42Z"
+    },
+    "ca": {
+      "level": 1,
+      "text": "Exercise normal security precautions",
+      "source": "Government of Canada",
+      "url": "https://travel.gc.ca/destinations/gibraltar",
+      "updatedAt": "2026-10-13"
+    }
+  },
   "WLF": {
     "uk": {
       "level": 1,
@@ -5931,47 +5922,6 @@
       "source": "UK FCDO",
       "url": "https://www.gov.uk/foreign-travel-advice/wallis-and-futuna",
       "updatedAt": "2025-12-10T13:02:12Z"
-    }
-  },
-  "SPM": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/st-pierre-and-miquelon",
-      "updatedAt": "2025-12-10T12:39:48Z"
-    },
-    "ca": {
-      "level": 1,
-      "text": "Exercise normal security precautions",
-      "source": "Government of Canada",
-      "url": "https://travel.gc.ca/destinations/saint-pierre-et-miquelon",
-      "updatedAt": "2026-12-01"
-    }
-  },
-  "FLK": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/falkland-islands",
-      "updatedAt": "2026-08-10T08:48:47Z"
-    },
-    "ca": {
-      "level": 1,
-      "text": "Exercise normal security precautions",
-      "source": "Government of Canada",
-      "url": "https://travel.gc.ca/destinations/falkland-islands",
-      "updatedAt": "2026-12-01"
-    }
-  },
-  "IOT": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory",
-      "updatedAt": "2024-04-08T11:56:22Z"
     }
   },
   "MAF": {
@@ -5990,26 +5940,38 @@
       "updatedAt": "2026-12-01"
     }
   },
-  "NIU": {
+  "SPM": {
     "uk": {
       "level": 1,
       "text": "No advice against travel",
       "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue",
-      "updatedAt": "2025-12-10T13:43:48Z"
+      "url": "https://www.gov.uk/foreign-travel-advice/st-pierre-and-miquelon",
+      "updatedAt": "2025-12-10T12:39:48Z"
     },
     "ca": {
       "level": 1,
       "text": "Exercise normal security precautions",
       "source": "Government of Canada",
-      "url": "https://travel.gc.ca/destinations/niue",
-      "updatedAt": "2026-10-15"
-    },
-    "au": {
+      "url": "https://travel.gc.ca/destinations/saint-pierre-et-miquelon",
+      "updatedAt": "2026-12-01"
+    }
+  },
+  "ESH": {
+    "uk": {
+      "level": 3,
+      "text": "Advise against all travel to parts of the country",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/western-sahara",
+      "updatedAt": "2026-06-29T13:34:01Z"
+    }
+  },
+  "SGS": {
+    "uk": {
       "level": 1,
-      "text": "Exercise normal safety precautions",
-      "source": "Australian Government",
-      "url": "https://www.smartraveller.gov.au/destinations/pacific/niue"
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands",
+      "updatedAt": "2025-09-24T10:48:52Z"
     }
   },
   "COK": {
@@ -6050,13 +6012,51 @@
       "updatedAt": "2026-10-13"
     }
   },
-  "SGS": {
+  "NIU": {
     "uk": {
       "level": 1,
       "text": "No advice against travel",
       "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands",
-      "updatedAt": "2025-09-24T10:48:52Z"
+      "url": "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue",
+      "updatedAt": "2025-12-10T13:43:48Z"
+    },
+    "ca": {
+      "level": 1,
+      "text": "Exercise normal security precautions",
+      "source": "Government of Canada",
+      "url": "https://travel.gc.ca/destinations/niue",
+      "updatedAt": "2026-10-15"
+    },
+    "au": {
+      "level": 1,
+      "text": "Exercise normal safety precautions",
+      "source": "Australian Government",
+      "url": "https://www.smartraveller.gov.au/destinations/pacific/niue"
+    }
+  },
+  "IOT": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory",
+      "updatedAt": "2024-04-08T11:56:22Z"
+    }
+  },
+  "FLK": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/falkland-islands",
+      "updatedAt": "2026-08-10T08:48:47Z"
+    },
+    "ca": {
+      "level": 1,
+      "text": "Exercise normal security precautions",
+      "source": "Government of Canada",
+      "url": "https://travel.gc.ca/destinations/falkland-islands",
+      "updatedAt": "2026-12-01"
     }
   },
   "ASM": {
