@@ -19,9 +19,9 @@ import type { Region } from '../lib/regions';
 
 export interface TravelSafetyIndexCopy {
   title: (year: number) => string;
-  description: string; // {year} {countryCount} {date}
+  description: string; // {year} {includedCount} {date}
   h1: (year: number) => string;
-  summary1: string; // {countryCount} {sourceCount} {date}
+  summary1: string; // {includedCount} {sourceCount} {date}
   summary2: string; // {safest} {safestScore} {leastSafe} {leastSafeScore}
   mapHeading: string;
   tableHeading: (year: number) => string;
@@ -55,7 +55,7 @@ export interface TravelSafetyIndexCopy {
   licenseNote: string;
   faqHeading: string;
   faqWhatQ: string;
-  faqWhatA: string; // {countryCount}
+  faqWhatA: string; // {includedCount}
   faqUpdateQ: string;
   faqUpdateA: string; // {sourceCount} {date}
   faqSafestQ: string;
@@ -73,9 +73,9 @@ export interface TravelSafetyIndexCopy {
 export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
   en: {
     title: (year) => `Travel Safety Index ${year}`,
-    description: 'The full Travel Safety Index: {countryCount} countries ranked, 5-pillar scores, free downloadable data. Recalculated daily, most recently {date}.',
+    description: 'The full Travel Safety Index: {includedCount} countries ranked, 5-pillar scores, free downloadable data. Recalculated daily, most recently {date}.',
     h1: (year) => `Travel Safety Index ${year}`,
-    summary1: 'The Travel Safety Index ranks {countryCount} countries by safety, combining government travel advisories with {sourceCount} public data sources across five weighted pillars — recalculated daily, most recently on {date}.',
+    summary1: 'The Travel Safety Index ranks {includedCount} countries by safety, combining government travel advisories with {sourceCount} public data sources across five weighted pillars — recalculated daily, most recently on {date}.',
     summary2: 'Today, {safest} is the safest destination in the index at {safestScore}/10, while {leastSafe} ranks lowest at {leastSafeScore}/10.',
     mapHeading: 'The world, at a glance',
     tableHeading: () => 'The full ranking',
@@ -112,7 +112,7 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
     licenseNote: 'Licensed under Creative Commons BY-NC 4.0 — free to use, share and adapt for non-commercial purposes with attribution.',
     faqHeading: 'Frequently asked questions',
     faqWhatQ: 'What is the Travel Safety Index?',
-    faqWhatA: 'It is a ranking of {countryCount} countries by safety, recalculated every day and scored from 1 to 10 on five weighted pillars (conflict, crime, health, governance and natural hazards) using government travel advisories and public indices. It is free, open data, not a paid or editorial ranking.',
+    faqWhatA: 'It is a ranking of {includedCount} countries by safety, recalculated every day and scored from 1 to 10 on five weighted pillars (conflict, crime, health, governance and natural hazards) using government travel advisories and public indices. It is free, open data, not a paid or editorial ranking.',
     faqUpdateQ: 'How often is the index updated?',
     faqUpdateA: 'The index is recalculated every day from {sourceCount} public sources. Government travel advisories and disaster alerts change daily, while international indices such as the Global Peace Index, the World Bank, INFORM and UCDP conflict data are published once or twice a year. The version you are viewing was generated {date}.',
     faqSafestQ: 'Which is the safest country right now?',
@@ -128,9 +128,9 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
   },
   it: {
     title: (year) => `Indice di sicurezza dei viaggi ${year}`,
-    description: "L'indice di sicurezza dei viaggi completo: {countryCount} paesi classificati, punteggi sui 5 pilastri, dati scaricabili gratis. Ricalcolato ogni giorno, l'ultima volta il {date}.",
+    description: 'L\'indice completo: {includedCount} paesi classificati, punteggi sui 5 pilastri, dati scaricabili gratis. Ricalcolato ogni giorno, l\'ultima volta il {date}.',
     h1: (year) => `Indice di sicurezza dei viaggi ${year}`,
-    summary1: "L'indice di sicurezza dei viaggi classifica {countryCount} paesi in base alla sicurezza, combinando gli avvisi di viaggio governativi con {sourceCount} fonti pubbliche su cinque pilastri ponderati — ricalcolato ogni giorno, l'ultima volta il {date}.",
+    summary1: "L'indice di sicurezza dei viaggi classifica {includedCount} paesi in base alla sicurezza, combinando gli avvisi di viaggio governativi con {sourceCount} fonti pubbliche su cinque pilastri ponderati — ricalcolato ogni giorno, l'ultima volta il {date}.",
     summary2: 'Oggi {safest} è la destinazione più sicura dell\'indice con {safestScore}/10, mentre {leastSafe} è ultimo con {leastSafeScore}/10.',
     mapHeading: "Il mondo, a colpo d'occhio",
     tableHeading: () => 'La classifica completa',
@@ -167,7 +167,7 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
     licenseNote: 'Rilasciato con licenza Creative Commons BY-NC 4.0 — libero da usare, condividere e adattare per scopi non commerciali, con attribuzione.',
     faqHeading: 'Domande frequenti',
     faqWhatQ: "Cos'è l'indice di sicurezza dei viaggi?",
-    faqWhatA: 'È una classifica di {countryCount} paesi in base alla sicurezza, ricalcolata ogni giorno, con punteggio da 1 a 10 su cinque pilastri ponderati (conflitti, criminalità, sanità, governance e rischi naturali), basata su avvisi di viaggio governativi e indici pubblici. È un dato aperto e gratuito, non una classifica editoriale o a pagamento.',
+    faqWhatA: 'È una classifica di {includedCount} paesi in base alla sicurezza, ricalcolata ogni giorno, con punteggio da 1 a 10 su cinque pilastri ponderati (conflitti, criminalità, sanità, governance e rischi naturali), basata su avvisi di viaggio governativi e indici pubblici. È un dato aperto e gratuito, non una classifica editoriale o a pagamento.',
     faqUpdateQ: "Con quale frequenza viene aggiornato l'indice?",
     faqUpdateA: "L'indice viene ricalcolato ogni giorno a partire da {sourceCount} fonti pubbliche. Gli avvisi di viaggio governativi e le allerte per disastri cambiano ogni giorno, mentre gli indici internazionali come il Global Peace Index, la Banca Mondiale, INFORM e i dati sui conflitti UCDP vengono pubblicati una o due volte l'anno. La versione che stai visualizzando è stata generata il {date}.",
     faqSafestQ: 'Qual è il paese più sicuro in questo momento?',
@@ -183,9 +183,9 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
   },
   es: {
     title: (year) => `Índice de seguridad para viajar ${year}`,
-    description: 'El índice de seguridad para viajar completo: {countryCount} países clasificados, puntuaciones de 5 pilares, datos descargables gratis. Recalculado a diario, la última vez el {date}.',
+    description: 'El índice completo: {includedCount} países clasificados, puntuaciones de 5 pilares, datos gratuitos. Recalculado a diario, la última vez el {date}.',
     h1: (year) => `Índice de seguridad para viajar ${year}`,
-    summary1: 'El índice de seguridad para viajar clasifica {countryCount} países según su seguridad, combinando los avisos de viaje gubernamentales con {sourceCount} fuentes públicas en cinco pilares ponderados — recalculado a diario, la última vez el {date}.',
+    summary1: 'El índice de seguridad para viajar clasifica {includedCount} países según su seguridad, combinando los avisos de viaje gubernamentales con {sourceCount} fuentes públicas en cinco pilares ponderados — recalculado a diario, la última vez el {date}.',
     summary2: 'Hoy, {safest} es el destino más seguro del índice con {safestScore}/10, mientras que {leastSafe} ocupa el último lugar con {leastSafeScore}/10.',
     mapHeading: 'El mundo, de un vistazo',
     tableHeading: () => 'La clasificación completa',
@@ -222,7 +222,7 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
     licenseNote: 'Publicado bajo licencia Creative Commons BY-NC 4.0 — libre para usar, compartir y adaptar con fines no comerciales, con atribución.',
     faqHeading: 'Preguntas frecuentes',
     faqWhatQ: '¿Qué es el índice de seguridad para viajar?',
-    faqWhatA: 'Es una clasificación de {countryCount} países según su seguridad, recalculada a diario, con una puntuación de 1 a 10 en cinco pilares ponderados (conflicto, criminalidad, salud, gobernanza y riesgos naturales), basada en avisos de viaje gubernamentales e índices públicos. Son datos abiertos y gratuitos, no una clasificación editorial ni de pago.',
+    faqWhatA: 'Es una clasificación de {includedCount} países según su seguridad, recalculada a diario, con una puntuación de 1 a 10 en cinco pilares ponderados (conflicto, criminalidad, salud, gobernanza y riesgos naturales), basada en avisos de viaje gubernamentales e índices públicos. Son datos abiertos y gratuitos, no una clasificación editorial ni de pago.',
     faqUpdateQ: '¿Con qué frecuencia se actualiza el índice?',
     faqUpdateA: 'El índice se recalcula cada día a partir de {sourceCount} fuentes públicas. Los avisos de viaje gubernamentales y las alertas de desastres cambian a diario, mientras que los índices internacionales, como el Global Peace Index, el Banco Mundial, INFORM y los datos de conflictos de la UCDP, se publican una o dos veces al año. La versión que estás viendo se generó el {date}.',
     faqSafestQ: '¿Cuál es el país más seguro en este momento?',
@@ -238,9 +238,9 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
   },
   fr: {
     title: (year) => `Indice de sécurité des voyages ${year}`,
-    description: "L'indice de sécurité des voyages complet : {countryCount} pays classés, scores sur 5 piliers, données téléchargeables gratuitement. Recalculé chaque jour, la dernière fois le {date}.",
+    description: "L'indice complet : {includedCount} pays classés, scores sur 5 piliers, données téléchargeables gratuitement. Recalculé chaque jour, la dernière fois le {date}.",
     h1: (year) => `Indice de sécurité des voyages ${year}`,
-    summary1: "L'indice de sécurité des voyages classe {countryCount} pays selon leur sécurité, en combinant les avis aux voyageurs gouvernementaux avec {sourceCount} sources publiques sur cinq piliers pondérés — recalculé chaque jour, la dernière fois le {date}.",
+    summary1: "L'indice de sécurité des voyages classe {includedCount} pays selon leur sécurité, en combinant les avis aux voyageurs gouvernementaux avec {sourceCount} sources publiques sur cinq piliers pondérés — recalculé chaque jour, la dernière fois le {date}.",
     summary2: "Aujourd'hui, {safest} est la destination la plus sûre de l'indice avec {safestScore}/10, tandis que {leastSafe} est dernier avec {leastSafeScore}/10.",
     mapHeading: "Le monde, en un coup d'œil",
     tableHeading: () => 'Le classement complet',
@@ -277,7 +277,7 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
     licenseNote: "Publié sous licence Creative Commons BY-NC 4.0 : libre d'utilisation, de partage et d'adaptation à des fins non commerciales, avec attribution.",
     faqHeading: 'Questions fréquentes',
     faqWhatQ: "Qu'est-ce que l'indice de sécurité des voyages ?",
-    faqWhatA: "C'est un classement de {countryCount} pays selon leur sécurité, recalculé chaque jour, noté de 1 à 10 sur cinq piliers pondérés (conflit, criminalité, santé, gouvernance et risques naturels), à partir des avis aux voyageurs gouvernementaux et d'indices publics. Ce sont des données ouvertes et gratuites, pas un classement éditorial ou payant.",
+    faqWhatA: "C'est un classement de {includedCount} pays selon leur sécurité, recalculé chaque jour, noté de 1 à 10 sur cinq piliers pondérés (conflit, criminalité, santé, gouvernance et risques naturels), à partir des avis aux voyageurs gouvernementaux et d'indices publics. Ce sont des données ouvertes et gratuites, pas un classement éditorial ou payant.",
     faqUpdateQ: "À quelle fréquence l'indice est-il mis à jour ?",
     faqUpdateA: "L'indice est recalculé chaque jour à partir de {sourceCount} sources publiques. Les avis aux voyageurs gouvernementaux et les alertes de catastrophe changent chaque jour, tandis que les indices internationaux, comme le Global Peace Index, la Banque mondiale, INFORM et les données de conflits de l'UCDP, ne sont publiés qu'une ou deux fois par an. La version que vous consultez a été générée le {date}.",
     faqSafestQ: "Quel est le pays le plus sûr en ce moment ?",
@@ -293,9 +293,9 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
   },
   pt: {
     title: (year) => `Índice de segurança para viagens ${year}`,
-    description: 'O índice de segurança para viagens completo: {countryCount} países classificados, pontuações de 5 pilares, dados gratuitos para baixar. Recalculado diariamente, pela última vez em {date}.',
+    description: 'O índice completo: {includedCount} países classificados, pontuações de 5 pilares, dados gratuitos. Recalculado diariamente, pela última vez em {date}.',
     h1: (year) => `Índice de segurança para viagens ${year}`,
-    summary1: 'O índice de segurança para viagens classifica {countryCount} países por segurança, combinando avisos de viagem governamentais com {sourceCount} fontes públicas em cinco pilares ponderados — recalculado diariamente, pela última vez em {date}.',
+    summary1: 'O índice de segurança para viagens classifica {includedCount} países por segurança, combinando avisos de viagem governamentais com {sourceCount} fontes públicas em cinco pilares ponderados — recalculado diariamente, pela última vez em {date}.',
     summary2: 'Hoje, {safest} é o destino mais seguro do índice com {safestScore}/10, enquanto {leastSafe} ocupa o último lugar com {leastSafeScore}/10.',
     mapHeading: 'O mundo, em um relance',
     tableHeading: () => 'O ranking completo',
@@ -332,7 +332,7 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
     licenseNote: 'Licenciado sob Creative Commons BY-NC 4.0 — livre para usar, compartilhar e adaptar para fins não comerciais, com atribuição.',
     faqHeading: 'Perguntas frequentes',
     faqWhatQ: 'O que é o índice de segurança para viagens?',
-    faqWhatA: 'É um ranking de {countryCount} países por segurança, recalculado diariamente, com pontuação de 1 a 10 em cinco pilares ponderados (conflito, criminalidade, saúde, governança e riscos naturais), com base em avisos de viagem governamentais e índices públicos. São dados abertos e gratuitos, não um ranking editorial ou pago.',
+    faqWhatA: 'É um ranking de {includedCount} países por segurança, recalculado diariamente, com pontuação de 1 a 10 em cinco pilares ponderados (conflito, criminalidade, saúde, governança e riscos naturais), com base em avisos de viagem governamentais e índices públicos. São dados abertos e gratuitos, não um ranking editorial ou pago.',
     faqUpdateQ: 'Com que frequência o índice é atualizado?',
     faqUpdateA: 'O índice é recalculado todos os dias a partir de {sourceCount} fontes públicas. Os avisos de viagem governamentais e os alertas de desastres mudam diariamente, enquanto os índices internacionais, como o Global Peace Index, o Banco Mundial, o INFORM e os dados de conflito da UCDP, são publicados uma ou duas vezes por ano. A versão que você está vendo foi gerada em {date}.',
     faqSafestQ: 'Qual é o país mais seguro neste momento?',
@@ -348,9 +348,9 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
   },
   zh: {
     title: (year) => `${year} 旅行安全指数`,
-    description: '完整的旅行安全指数：{countryCount} 个国家排名、5 大支柱评分、免费可下载数据。每日重新计算，最近一次计算于 {date}。',
+    description: '完整的旅行安全指数：{includedCount} 个国家排名、5 大支柱评分、免费可下载数据。每日重新计算，最近一次计算于 {date}。',
     h1: (year) => `${year} 旅行安全指数`,
-    summary1: '旅行安全指数结合政府旅行警告与 {sourceCount} 个公开数据源，从五大加权支柱对 {countryCount} 个国家的安全状况进行排名——每日重新计算，最近一次计算于 {date}。',
+    summary1: '旅行安全指数结合政府旅行警告与 {sourceCount} 个公开数据源，从五大加权支柱对 {includedCount} 个国家的安全状况进行排名——每日重新计算，最近一次计算于 {date}。',
     summary2: '目前，{safest} 是指数中最安全的目的地，评分为 {safestScore}/10；而 {leastSafe} 排名最低，评分为 {leastSafeScore}/10。',
     mapHeading: '一览全球',
     tableHeading: () => '完整排名',
@@ -387,7 +387,7 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
     licenseNote: '采用 Creative Commons BY-NC 4.0 许可协议——可自由使用、分享和改编，仅限非商业用途，并需注明出处。',
     faqHeading: '常见问题',
     faqWhatQ: '什么是旅行安全指数？',
-    faqWhatA: '这是一个每日重新计算的 {countryCount} 个国家安全排名，基于政府旅行警告和公开指数，在五大加权支柱（冲突、犯罪、健康、治理和自然灾害）上给出 1 至 10 分的评分。这是免费的开放数据，而非付费或编辑评选的排名。',
+    faqWhatA: '这是一个每日重新计算的 {includedCount} 个国家安全排名，基于政府旅行警告和公开指数，在五大加权支柱（冲突、犯罪、健康、治理和自然灾害）上给出 1 至 10 分的评分。这是免费的开放数据，而非付费或编辑评选的排名。',
     faqUpdateQ: '指数多久更新一次？',
     faqUpdateA: '指数每天重新计算一次，数据来自 {sourceCount} 个公开来源。各国政府旅行警告和灾害预警每天都会变化，而全球和平指数、世界银行、INFORM 和 UCDP 冲突数据等国际指数每年只发布一到两次。您正在查看的版本生成于 {date}。',
     faqSafestQ: '目前哪个国家最安全？',
@@ -403,9 +403,9 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
   },
   de: {
     title: (year) => `Reisesicherheitsindex ${year}`,
-    description: 'Der vollständige Reisesicherheitsindex: {countryCount} Länder im Ranking, Scores zu 5 Säulen, kostenlos herunterladbare Daten. Täglich neu berechnet, zuletzt am {date}.',
+    description: 'Der vollständige Reisesicherheitsindex: {includedCount} Länder, Scores zu 5 Säulen, kostenlos herunterladbare Daten. Täglich neu berechnet, zuletzt am {date}.',
     h1: (year) => `Reisesicherheitsindex ${year}`,
-    summary1: 'Der Reisesicherheitsindex bewertet {countryCount} Länder nach Sicherheit und kombiniert dafür staatliche Reisehinweise mit {sourceCount} öffentlichen Datenquellen über fünf gewichtete Säulen — täglich neu berechnet, zuletzt am {date}.',
+    summary1: 'Der Reisesicherheitsindex bewertet {includedCount} Länder nach Sicherheit und kombiniert dafür staatliche Reisehinweise mit {sourceCount} öffentlichen Datenquellen über fünf gewichtete Säulen — täglich neu berechnet, zuletzt am {date}.',
     summary2: 'Heute ist {safest} mit {safestScore}/10 das sicherste Reiseziel im Index, während {leastSafe} mit {leastSafeScore}/10 den letzten Platz belegt.',
     mapHeading: 'Die Welt auf einen Blick',
     tableHeading: () => 'Das vollständige Ranking',
@@ -442,7 +442,7 @@ export const travelSafetyIndexCopy: Record<Lang, TravelSafetyIndexCopy> = {
     licenseNote: 'Lizenziert unter Creative Commons BY-NC 4.0 — frei nutzbar, teilbar und anpassbar für nicht-kommerzielle Zwecke, mit Namensnennung.',
     faqHeading: 'Häufig gestellte Fragen',
     faqWhatQ: 'Was ist der Reisesicherheitsindex?',
-    faqWhatA: 'Er ist ein täglich neu berechnetes Ranking von {countryCount} Ländern nach Sicherheit, bewertet von 1 bis 10 auf fünf gewichteten Säulen (Konflikt, Kriminalität, Gesundheit, Regierungsführung und Naturgefahren) anhand staatlicher Reisehinweise und öffentlicher Indizes. Es handelt sich um kostenlose, offene Daten — kein redaktionelles oder kostenpflichtiges Ranking.',
+    faqWhatA: 'Er ist ein täglich neu berechnetes Ranking von {includedCount} Ländern nach Sicherheit, bewertet von 1 bis 10 auf fünf gewichteten Säulen (Konflikt, Kriminalität, Gesundheit, Regierungsführung und Naturgefahren) anhand staatlicher Reisehinweise und öffentlicher Indizes. Es handelt sich um kostenlose, offene Daten — kein redaktionelles oder kostenpflichtiges Ranking.',
     faqUpdateQ: 'Wie oft wird der Index aktualisiert?',
     faqUpdateA: 'Der Index wird täglich aus {sourceCount} öffentlichen Quellen neu berechnet. Staatliche Reisehinweise und Katastrophenwarnungen ändern sich täglich, internationale Indizes wie der Global Peace Index, die Weltbank, INFORM und UCDP-Konfliktdaten erscheinen dagegen nur ein- bis zweimal im Jahr. Die Version, die Sie gerade sehen, wurde am {date} erstellt.',
     faqSafestQ: 'Welches Land ist gerade am sichersten?',

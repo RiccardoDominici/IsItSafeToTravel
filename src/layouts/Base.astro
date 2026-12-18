@@ -4,6 +4,7 @@ import { useTranslations, getAlternateLinks, getLocalizedPath } from '../i18n/ut
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import { textWidth, TITLE_MAX_WIDTH } from '../lib/text-width';
 import '../styles/fonts.css';
 import '../styles/global.css';
 import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
@@ -28,11 +29,12 @@ const t = useTranslations(lang);
 // over: appended when it fits, dropped when it doesn't. Country pages opt out
 // entirely via brandSuffix={false} since their title already names the country.
 const BRAND = 'IsItSafeToTravel';
-const TITLE_MAX = 60;
+const TITLE_MAX = TITLE_MAX_WIDTH;
 const withBrand = title ? `${title} | ${BRAND}` : '';
+// Display width, not .length: a CJK character takes two columns in the SERP (text-width.ts).
 const pageTitle = !title
   ? t('site.title')
-  : brandSuffix === false || title.includes(BRAND) || withBrand.length > TITLE_MAX
+  : brandSuffix === false || title.includes(BRAND) || textWidth(withBrand) > TITLE_MAX
     ? title
     : withBrand;
 const pageDescription = description || t('site.description');

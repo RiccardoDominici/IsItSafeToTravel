@@ -20,6 +20,7 @@ import { isScored } from './score-status';
 import { coverageShortfall } from '../pipeline/scoring/coverage';
 import { advisoryLevels, buildAdvisorySentence, nameSlots } from './country-summary';
 import { formatTenths, roundForDisplay } from './display-number';
+import { fitWithin, DESCRIPTION_MAX_WIDTH } from './text-width';
 import { advisoryEntries, getAdvisoryConsensus, type AdvisoryConsensus } from './advisory-consensus';
 import { selectPillarFocus, type PillarFocus, type PillarView } from './pillar-focus';
 import {
@@ -195,17 +196,21 @@ const pillarLabels: Record<Lang, Record<PillarName, string>> = {
 
 /**
  * Meta description of a grey place (formula v10 insufficient_data): no score, band or pillar.
- * The four-source floor is spelled out ("four"): validate-seo reads "<n> sources" as a count claim.
- * "No safety score yet", not "no official score": the site is not an official body (review).
+ * Each variant is a core sentence (the fact: partial data, no score) plus an optional call to
+ * action; the call to action is the first clause dropped when the description runs long
+ * (buildGreyMetaDescription). The four-source floor is spelled out ("four"): validate-seo reads
+ * "<n> sources" as a count claim. "No safety score yet", not "no official score": the site is not
+ * an official body (review).
  */
-const greyMetaDescriptions: Record<Lang, (name: string) => string> = {
-  en: (n) => `${n}: partial data, no safety score yet (fewer than four independent sources). See the government advisories we have and rate how safe your trip felt.`,
-  it: (n) => `${n}: dati parziali, ancora nessun punteggio di sicurezza (meno di quattro fonti indipendenti). Vedi gli avvisi disponibili e valuta quanto ti sei sentito sicuro.`,
-  es: (n) => `${n}: datos parciales, aún sin puntuación de seguridad (menos de cuatro fuentes independientes). Consulta los avisos disponibles y valora lo seguro que te sentiste.`,
-  fr: (n) => `${n} : données partielles, pas encore de score de sécurité (moins de quatre sources indépendantes). Consultez les avis disponibles et dites-nous comment s’est passé votre voyage.`,
-  pt: (n) => `${n}: dados parciais, ainda sem pontuação de segurança (menos de quatro fontes independentes). Veja os alertas disponíveis e conte como foi sua viagem.`,
-  zh: (n) => `${n}数据不完整，暂无安全评分（独立来源不足四个）。查看现有的政府旅行警告，并分享您的旅行感受。`,
-  de: (n) => `${n}: unvollständige Datenlage, noch keine Sicherheitsbewertung (weniger als vier unabhängige Quellen). Sehen Sie die Reisehinweise ein und bewerten Sie Ihre Reise.`,
+interface GreyMeta { core: (n: string) => string; cta: string }
+const greyMetaDescriptions: Record<Lang, GreyMeta> = {
+  en: { core: (n) => `${n}: partial data, no safety score yet (fewer than four independent sources).`, cta: 'See the government advisories we have and rate how safe your trip felt.' },
+  it: { core: (n) => `${n}: dati parziali, ancora nessun punteggio di sicurezza (meno di quattro fonti indipendenti).`, cta: 'Vedi gli avvisi disponibili e valuta quanto ti sei sentito sicuro.' },
+  es: { core: (n) => `${n}: datos parciales, aún sin puntuación de seguridad (menos de cuatro fuentes independientes).`, cta: 'Consulta los avisos disponibles y valora lo seguro que te sentiste.' },
+  fr: { core: (n) => `${n} : données partielles, pas encore de score de sécurité (moins de quatre sources indépendantes).`, cta: 'Consultez les avis disponibles et dites-nous comment s’est passé votre voyage.' },
+  pt: { core: (n) => `${n}: dados parciais, ainda sem pontuação de segurança (menos de quatro fontes independentes).`, cta: 'Veja os alertas disponíveis e conte como foi sua viagem.' },
+  zh: { core: (n) => `${n}数据不完整，暂无安全评分（独立来源不足四个）。`, cta: '查看现有的政府旅行警告，并分享您的旅行感受。' },
+  de: { core: (n) => `${n}: unvollständige Datenlage, noch keine Sicherheitsbewertung (weniger als vier unabhängige Quellen).`, cta: 'Sehen Sie die Reisehinweise ein und bewerten Sie Ihre Reise.' },
 };
 
 /**
@@ -213,26 +218,32 @@ const greyMetaDescriptions: Record<Lang, (name: string) => string> = {
  * coverageShortfall 'crime', owner decision 2026-10-19): "fewer than four" would be false there.
  * Such a place always has advisories (its four sources are advisories, INFORM, UCDP and V-Dem).
  */
-const greyMetaDescriptionsNoCrime: Record<Lang, (name: string) => string> = {
-  en: (n) => `${n}: partial data, no safety score yet (no independent source measures crime there). See the government advisories we have and rate how safe your trip felt.`,
-  it: (n) => `${n}: dati parziali, ancora nessun punteggio di sicurezza (nessuna fonte indipendente misura la criminalità). Vedi gli avvisi disponibili e valuta quanto ti sei sentito sicuro.`,
-  es: (n) => `${n}: datos parciales, aún sin puntuación de seguridad (ninguna fuente independiente mide la delincuencia). Consulta los avisos disponibles y valora lo seguro que te sentiste.`,
-  fr: (n) => `${n} : données partielles, pas encore de score de sécurité (aucune source indépendante ne mesure la criminalité). Consultez les avis disponibles et dites-nous comment s’est passé votre voyage.`,
-  pt: (n) => `${n}: dados parciais, ainda sem pontuação de segurança (nenhuma fonte independente mede a criminalidade). Veja os alertas disponíveis e conte como foi sua viagem.`,
-  zh: (n) => `${n}数据不完整，暂无安全评分（没有独立来源衡量当地犯罪情况）。查看现有的政府旅行警告，并分享您的旅行感受。`,
-  de: (n) => `${n}: unvollständige Datenlage, noch keine Sicherheitsbewertung (keine unabhängige Quelle misst die Kriminalität). Sehen Sie die Reisehinweise ein und bewerten Sie Ihre Reise.`,
+const greyMetaDescriptionsNoCrime: Record<Lang, GreyMeta> = {
+  en: { core: (n) => `${n}: partial data, no safety score yet (no independent source measures crime there).`, cta: 'See the government advisories we have and rate how safe your trip felt.' },
+  it: { core: (n) => `${n}: dati parziali, ancora nessun punteggio di sicurezza (nessuna fonte indipendente misura la criminalità).`, cta: 'Vedi gli avvisi disponibili e valuta quanto ti sei sentito sicuro.' },
+  es: { core: (n) => `${n}: datos parciales, aún sin puntuación de seguridad (ninguna fuente independiente mide la delincuencia).`, cta: 'Consulta los avisos disponibles y valora lo seguro que te sentiste.' },
+  fr: { core: (n) => `${n} : données partielles, pas encore de score de sécurité (aucune source indépendante ne mesure la criminalité).`, cta: 'Consultez les avis disponibles et dites-nous comment s’est passé votre voyage.' },
+  pt: { core: (n) => `${n}: dados parciais, ainda sem pontuação de segurança (nenhuma fonte independente mede a criminalidade).`, cta: 'Veja os alertas disponíveis e conte como foi sua viagem.' },
+  zh: { core: (n) => `${n}数据不完整，暂无安全评分（没有独立来源衡量当地犯罪情况）。`, cta: '查看现有的政府旅行警告，并分享您的旅行感受。' },
+  de: { core: (n) => `${n}: unvollständige Datenlage, noch keine Sicherheitsbewertung (keine unabhängige Quelle misst die Kriminalität).`, cta: 'Sehen Sie die Reisehinweise ein und bewerten Sie Ihre Reise.' },
 };
 
 /** The same for a grey place with no government advisory either: no "advisories we have" to point to. */
-const greyMetaDescriptionsNoAdvisories: Record<Lang, (name: string) => string> = {
-  en: (n) => `${n}: partial data, no safety score yet (fewer than four independent sources) and no government advisory on record. Check your own government's travel advice.`,
-  it: (n) => `${n}: dati parziali, ancora nessun punteggio di sicurezza (meno di quattro fonti indipendenti) e nessun avviso governativo. Controlla le indicazioni del tuo governo.`,
-  es: (n) => `${n}: datos parciales, aún sin puntuación de seguridad (menos de cuatro fuentes independientes) ni avisos gubernamentales. Consulta las recomendaciones de tu gobierno.`,
-  fr: (n) => `${n} : données partielles, pas encore de score de sécurité (moins de quatre sources indépendantes) ni d’avis gouvernemental. Consultez les conseils de votre gouvernement.`,
-  pt: (n) => `${n}: dados parciais, ainda sem pontuação de segurança (menos de quatro fontes independentes) e sem alertas governamentais. Consulte as orientações do seu governo.`,
-  zh: (n) => `${n}数据不完整，暂无安全评分（独立来源不足四个），也没有政府旅行警告。请查看您本国政府的旅行建议。`,
-  de: (n) => `${n}: unvollständige Datenlage, noch keine Sicherheitsbewertung (weniger als vier unabhängige Quellen) und keine staatlichen Reisehinweise. Prüfen Sie die Hinweise Ihrer Regierung.`,
+const greyMetaDescriptionsNoAdvisories: Record<Lang, GreyMeta> = {
+  en: { core: (n) => `${n}: partial data, no safety score yet (fewer than four independent sources) and no government advisory on record.`, cta: "Check your own government's travel advice." },
+  it: { core: (n) => `${n}: dati parziali, ancora nessun punteggio di sicurezza (meno di quattro fonti indipendenti) e nessun avviso governativo.`, cta: 'Controlla le indicazioni del tuo governo.' },
+  es: { core: (n) => `${n}: datos parciales, aún sin puntuación de seguridad (menos de cuatro fuentes independientes) ni avisos gubernamentales.`, cta: 'Consulta las recomendaciones de tu gobierno.' },
+  fr: { core: (n) => `${n} : données partielles, pas encore de score de sécurité (moins de quatre sources indépendantes) ni d’avis gouvernemental.`, cta: 'Consultez les conseils de votre gouvernement.' },
+  pt: { core: (n) => `${n}: dados parciais, sem pontuação de segurança (menos de quatro fontes independentes) e sem alertas governamentais.`, cta: 'Consulte as orientações do seu governo.' },
+  zh: { core: (n) => `${n}数据不完整，暂无安全评分（独立来源不足四个），也没有政府旅行警告。`, cta: '请查看您本国政府的旅行建议。' },
+  de: { core: (n) => `${n}: unvollständige Datenlage, noch keine Sicherheitsbewertung (unter vier unabhängigen Quellen) und keine staatlichen Reisehinweise.`, cta: 'Prüfen Sie die Hinweise Ihrer Regierung.' },
 };
+
+/** Grey place description: core plus the call to action when it fits the description budget. */
+function buildGreyMetaDescription(meta: GreyMeta, name: string, lang: Lang): string {
+  const core = meta.core(name);
+  return fitWithin([lang === 'zh' ? `${core}${meta.cta}` : `${core} ${meta.cta}`, core], META_DESCRIPTION_MAX);
+}
 
 /**
  * The pillar clause of the meta description, by focus frame (src/lib/pillar-focus.ts, the same pillar
@@ -297,10 +308,24 @@ const metaFocusClauses: Record<Lang, Record<MetaFrame, (p: string, s: string, e:
     // (governance 3,9) "Schwächster Bereich: Naturgefahren (6,6)" was false (2026-10-17 re-check, I02).
     concern: (p, s) => `Hauptaugenmerk: ${p} (${s}).`,
     weakest: (p, s) => `Schwächster Bereich: ${p} (${s}).`,
-    allGood: (p, s) => `Alle fünf Bereiche bei 7/10 oder mehr; am niedrigsten: ${p} (${s}).`,
+    allGood: (p, s) => `Alle fünf Bereiche ab 7/10; am niedrigsten: ${p} (${s}).`,
     weakestMeasured: (p, s) => `Schwächster gemessener Bereich: ${p} (${s}).`,
     allGoodMeasured: (p, s, e) => `Gemessene Bereiche alle bei 7/10 oder mehr (am niedrigsten: ${p}, ${s}); zu wenige Daten zu ${e}.`,
   },
+};
+
+/**
+ * The "measured areas all 7/10 or better" clause without its list of unmeasured areas: the shorter
+ * candidate when the full one runs past the budget. It makes no claim about the areas it leaves out.
+ */
+const metaMeasuredShortClauses: Record<Lang, (p: string, s: string) => string> = {
+  en: (p, s) => `Measured areas all 7/10 or better (lowest: ${p}, ${s}).`,
+  it: (p, s) => `Aree misurate tutte almeno a 7/10 (la più bassa: ${p}, ${s}).`,
+  es: (p, s) => `Áreas medidas, todas con 7/10 o más (la más baja: ${p}, ${s}).`,
+  fr: (p, s) => `Domaines mesurés tous à 7/10 ou plus (le plus bas : ${p}, ${s}).`,
+  pt: (p, s) => `Áreas medidas, todas com 7/10 ou mais (a mais baixa: ${p}, ${s}).`,
+  zh: (p, s) => `数据充足的方面均不低于7分（最低为${p}，${s}分）。`,
+  de: (p, s) => `Gemessene Bereiche alle bei 7/10 oder mehr (am niedrigsten: ${p}, ${s}).`,
 };
 
 /**
@@ -338,9 +363,17 @@ function tail(template: string, and: string, ...parts: Array<string | 0>): strin
 }
 
 /**
+ * Meta description budget: display width (text-width.ts), 160 at most. Google cuts the snippet by
+ * pixels; a CJK character is about two Latin ones, so `.length` let zh copy run to 200.
+ */
+const META_DESCRIPTION_MAX = DESCRIPTION_MAX_WIDTH;
+
+/**
  * Generate a unique meta description for a country page based on score data.
  * Each country gets a differentiated description using its score, risk level,
- * and focus pillar, kept within Google's ~155-character display budget.
+ * and focus pillar. The score and the focus clause always survive; the optional parts are dropped
+ * in order when the text runs past the budget: first the provenance counts (metaTails), then the
+ * zh methodology sentence. A grey place drops its call to action first.
  */
 export function buildCountryMetaDescription(country: ScoredCountry, lang: Lang): string {
   // Formula v10 grey place: no score, band or pillar figure in the SERP snippet either.
@@ -351,7 +384,7 @@ export function buildCountryMetaDescription(country: ScoredCountry, lang: Lang):
       : coverageShortfall(country) === 'crime'
         ? greyMetaDescriptionsNoCrime
         : greyMetaDescriptions;
-    return table[lang](getLocalizedCountryName(country, lang));
+    return buildGreyMetaDescription(table[lang], getLocalizedCountryName(country, lang), lang);
   }
   const score = country.score;
 
@@ -392,39 +425,51 @@ export function buildCountryMetaDescription(country: ScoredCountry, lang: Lang):
   const clause = advice
     ? lang === 'zh' ? `${advice}。` : `${adviceSlots(advice).Advice}.`
     : metaFocusClauses[lang][frameKey](pillarName, shownValue, estimated);
+  // Shorter variant of the same claim for the one frame that names unmeasured areas.
+  const clauses = !advice && frameKey === 'allGoodMeasured'
+    ? [clause, metaMeasuredShortClauses[lang](pillarName, shownValue)]
+    : [clause];
 
-  // Google truncates meta descriptions around 155-160 characters. The score +
-  // focus clause is the part that must always survive, so it is the "base";
-  // the provenance/CTA sentence is appended only when it still fits.
-  const DESCRIPTION_MAX = 155;
-  const bases: Record<Lang, string> = focus.isFlat
-    ? {
-        // Near-tie (all pillars within half a point, e.g. prior-only territories): no clause
-        // naming an arbitrary pillar (2026-09-25 audit, I13).
-        en: `${name} safety score: ${roundedScore}/10 (${riskLevel}). All five safety pillars are closely matched.`,
-        it: `${name}: sicurezza ${roundedScore}/10 (${riskLevel}). I cinque pilastri di sicurezza sono molto simili tra loro.`,
-        es: `${name}: seguridad ${roundedScore}/10 (${riskLevel}). Los cinco pilares de seguridad están muy igualados.`,
-        fr: `${name} : sécurité ${roundedScore}/10 (${riskLevel}). Les cinq piliers de sécurité sont très proches les uns des autres.`,
-        pt: `${name}: segurança ${roundedScore}/10 (${riskLevel}). Os cinco pilares de segurança estão muito equilibrados entre si.`,
-        zh: `${name}当前安全评分为${roundedScore}/10（${riskLevel}），五大安全支柱得分非常接近，没有明显的强项或弱项。`,
-        de: `${name}: Sicherheit ${roundedScore}/10 (${riskLevel}). Die fünf Sicherheitssäulen liegen sehr nah beieinander.`,
-      }
-    : {
-        en: `${name} safety score: ${roundedScore}/10 (${riskLevel}). ${clause}`,
-        it: `${name}: sicurezza ${roundedScore}/10 (${riskLevel}). ${clause}`,
-        es: `${name}: seguridad ${roundedScore}/10 (${riskLevel}). ${clause}`,
-        fr: `${name} : sécurité ${roundedScore}/10 (${riskLevel}). ${clause}`,
-        pt: `${name}: segurança ${roundedScore}/10 (${riskLevel}). ${clause}`,
-        zh: `${name}当前安全评分为${roundedScore}/10（${riskLevel}），综合评估冲突、犯罪、健康、治理和自然灾害五大安全类别。${clause}`,
-        de: `${name}: Sicherheit ${roundedScore}/10 (${riskLevel}). ${clause}`,
-      };
   // Honest cadence (formula v10, SPEC §7): the SCORE is recalculated daily; most of the data
   // behind it is not ("updated daily" claimed the opposite).
   const { advisoryCount, publishedAdvisoryCount, otherSourceCount } = getProvenanceCounts(country);
-  const base = bases[lang];
   const advisories = advisoryCount > 0 ? metaAdvisories[lang](advisoryCount, publishedAdvisoryCount) : 0;
-  const withTail = base + metaTails[lang](advisories, otherSourceCount);
-  return withTail.length <= DESCRIPTION_MAX ? withTail : base;
+  const tail = metaTails[lang](advisories, otherSourceCount);
+
+  if (focus.isFlat) {
+    // Near-tie (all pillars within half a point, e.g. prior-only territories): no clause
+    // naming an arbitrary pillar (2026-09-25 audit, I13).
+    const flat = {
+      en: `${name} safety score: ${roundedScore}/10 (${riskLevel}). All five safety pillars are closely matched.`,
+      it: `${name}: sicurezza ${roundedScore}/10 (${riskLevel}). I cinque pilastri di sicurezza sono molto simili tra loro.`,
+      es: `${name}: seguridad ${roundedScore}/10 (${riskLevel}). Los cinco pilares de seguridad están muy igualados.`,
+      fr: `${name} : sécurité ${roundedScore}/10 (${riskLevel}). Les cinq piliers de sécurité sont très proches les uns des autres.`,
+      pt: `${name}: segurança ${roundedScore}/10 (${riskLevel}). Os cinco pilares de segurança estão muito equilibrados entre si.`,
+      zh: `${name}当前安全评分为${roundedScore}/10（${riskLevel}），五大安全支柱得分非常接近，没有明显的强项或弱项。`,
+      de: `${name}: Sicherheit ${roundedScore}/10 (${riskLevel}). Die fünf Sicherheitssäulen liegen sehr nah beieinander.`,
+    }[lang];
+    return fitWithin([`${flat}${tail}`, flat], META_DESCRIPTION_MAX);
+  }
+
+  // Candidates, most complete first. Each keeps the name, the score, the band and the focus clause;
+  // the optional parts go in this order: the provenance tail, the zh methodology sentence, then the
+  // long form of the clause.
+  const leads: string[] = lang === 'zh'
+    ? [
+        `${name}当前安全评分为${roundedScore}/10（${riskLevel}），综合评估冲突、犯罪、健康、治理和自然灾害五大安全类别。`,
+        `${name}当前安全评分为${roundedScore}/10（${riskLevel}）。`,
+      ]
+    : [{
+        en: `${name} safety score: ${roundedScore}/10 (${riskLevel}).`,
+        it: `${name}: sicurezza ${roundedScore}/10 (${riskLevel}).`,
+        es: `${name}: seguridad ${roundedScore}/10 (${riskLevel}).`,
+        fr: `${name} : sécurité ${roundedScore}/10 (${riskLevel}).`,
+        pt: `${name}: segurança ${roundedScore}/10 (${riskLevel}).`,
+        de: `${name}: Sicherheit ${roundedScore}/10 (${riskLevel}).`,
+      }[lang]];
+  const sep = lang === 'zh' ? '' : ' ';
+  const candidates = clauses.flatMap((c) => leads.flatMap((lead) => [`${lead}${sep}${c}${tail}`, `${lead}${sep}${c}`]));
+  return fitWithin(candidates, META_DESCRIPTION_MAX);
 }
 
 /** "crime and health" in the meta description's tie case. */

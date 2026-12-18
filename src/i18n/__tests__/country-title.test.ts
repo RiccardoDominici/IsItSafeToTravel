@@ -19,6 +19,14 @@ import { getCountryPageTitle } from '../country-title.js';
 import { getComparisonSubject, getH1CountryPhrase, getEnglishPossessive, isEnglishPlural, isGermanPlural } from '../country-grammar.js';
 import { greyTitleSuffix } from '../grey-copy.js';
 import { ui, type Lang } from '../ui.js';
+import { textWidth, TITLE_MAX_WIDTH } from '../../lib/text-width.js';
+
+/**
+ * The first candidate that fits the 60-column title budget (country-title.ts drops the year first,
+ * then the label; a long official name can leave only the bare question and score).
+ */
+const fitTitle = (...candidates: string[]): string =>
+  candidates.find((c) => textWidth(c) <= TITLE_MAX_WIDTH) ?? candidates[candidates.length - 1];
 
 const LANGS: Lang[] = ['en', 'it', 'es', 'fr', 'pt', 'zh', 'de'];
 
@@ -67,7 +75,7 @@ describe('de titles: article, verb number and weak adjective endings (I11, I62)'
   ];
   for (const [iso3, question, dir] of golden) {
     it(`${iso3}: "${question}" / "${dir} zu reisen"`, () => {
-      assert.equal(title('de', iso3), `${question} Sicherheitswert 6,0/10 (2026)`);
+      assert.equal(title('de', iso3), fitTitle(`${question} Sicherheitswert 6,0/10 (2026)`, `${question} Sicherheitswert 6,0/10`, `${question} 6,0/10`));
       assert.equal(h1('de', iso3), `Ist es aktuell sicher, ${dir} zu reisen?`);
     });
   }
@@ -78,7 +86,7 @@ describe('de titles: article, verb number and weak adjective endings (I11, I62)'
     const nothing = greyTitleSuffix('de', { advisories: {}, sources: [] });
     assert.equal(getCountryPageTitle('de', 'NFK', bare('NFK', 'de'), null, nothing), 'Ist die Norfolkinsel sicher? Noch keine Daten (2026)');
     assert.equal(getCountryPageTitle('en', 'CCK', bare('CCK', 'en'), null, greyTitleSuffix('en', {})), 'Are the Cocos (Keeling) Islands Safe? No Data Yet (2026)');
-    assert.equal(getCountryPageTitle('it', 'CXR', bare('CXR', 'it'), null, greyTitleSuffix('it', {})), "È sicuro viaggiare sull'Isola di Natale? Ancora nessun dato (2026)");
+    assert.equal(getCountryPageTitle('it', 'CXR', bare('CXR', 'it'), null, greyTitleSuffix('it', {})), "È sicuro viaggiare sull'Isola di Natale? Ancora nessun dato");
     assert.equal(getCountryPageTitle('en', 'UMI', bare('UMI', 'en'), null, greyTitleSuffix('en', {})), 'Are the US Minor Outlying Islands Safe? No Data Yet (2026)');
   });
 });
@@ -118,7 +126,7 @@ describe('fr titles: au / en / aux / à (I12, I24, I28)', () => {
   ];
   for (const [iso3, phrase] of golden) {
     it(`${iso3}: "${phrase}"`, () => {
-      assert.equal(title('fr', iso3), `${phrase} : est-ce sûr ? 6,0/10 (2026)`);
+      assert.equal(title('fr', iso3), fitTitle(`${phrase} : est-ce sûr ? 6,0/10 (2026)`, `${phrase} : est-ce sûr ? 6,0/10`));
     });
   }
 });
@@ -168,7 +176,7 @@ describe('en titles: plural island groups take "Are" (I65, I24, I28)', () => {
   ];
   for (const [iso3, question] of golden) {
     it(`${iso3}: "${question}"`, () => {
-      assert.equal(title('en', iso3), `${question} 6.0/10 Safety Score (2026)`);
+      assert.equal(title('en', iso3), fitTitle(`${question} 6.0/10 Safety Score (2026)`, `${question} 6.0/10 Safety Score`, `${question} 6.0/10`));
     });
   }
   it('possessive: bare apostrophe after a final "s"', () => {
@@ -199,7 +207,7 @@ describe('es titles and H1: the article where Spanish always writes one', () => 
   ];
   for (const [iso3, phrase] of golden) {
     it(`${iso3}: "viajar ${phrase}"`, () => {
-      assert.equal(title('es', iso3), `¿Es seguro viajar ${phrase}? 6,0/10 (2026)`);
+      assert.equal(title('es', iso3), fitTitle(`¿Es seguro viajar ${phrase}? 6,0/10 (2026)`, `¿Es seguro viajar ${phrase}? 6,0/10`));
       assert.equal(h1('es', iso3), `¿Es seguro viajar ${phrase} ahora mismo?`);
     });
   }

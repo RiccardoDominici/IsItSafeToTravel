@@ -21,6 +21,7 @@ import { getAllIssuerCoverage, getIssuerIso3, MIN_ISSUER_COVERAGE } from "../src
 import { COMMUNITY_VS_DATA_MIN_RANKED } from "../src/lib/community-vs-data.js";
 import type { ScoredCountry } from "../src/pipeline/types.js";
 import { analyzeRedirects, formatRedirectIssue } from "./lib/cloudflare-redirects.js";
+import { textWidth } from "../src/lib/text-width.js";
 
 const DIST = path.resolve(import.meta.dirname ?? ".", "../dist/client");
 
@@ -1870,6 +1871,90 @@ function validateSitemapNoindex() {
   );
 }
 
+// SERP budgets (audit 2026-12-18, point 6): <title> at most 60 and meta description at most 160,
+// measured in display width, where a CJK character counts 2 (src/lib/text-width.ts). Every built
+// page is checked. The only exceptions are country pages whose localized name alone pushes the
+// title past 60 even with the question and score left (country-title.ts drops the year, then the
+// label, and never cuts a name). Each exception is listed by page and must still exceed the budget,
+// so the list cannot outlive the problem.
+const TITLE_BUDGET_EXCEPTIONS: Record<string, string[]> = {
+  it: ["ATF", "BES", "COD", "IOT", "MNP", "UMI", "VGB", "VIR"],
+  es: ["ATF", "BES", "COD", "IOT", "MNP", "TCA", "UMI", "VGB", "VIR"],
+  fr: ["ASM", "ATF", "BES", "COD", "CXR", "ESH", "GUF", "IOT", "MNP", "NCL", "NFK", "PYF", "SJM", "SPM", "STP", "TCA", "UMI", "VAT", "VCT", "VGB", "VIR"],
+  pt: ["ATF", "BES", "COD", "IOT", "MNP", "UMI", "VGB", "VIR"],
+  de: ["ATF", "BES", "IOT", "MNP", "SGS", "SJM", "TCA", "UMI", "VGB", "VIR"],
+};
+const TITLE_BUDGET_MAX = 60;
+const DESCRIPTION_BUDGET_MAX = 160;
+
+function decodeHtmlText(s: string): string {
+  return s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+/**
+ * Warn-only. Titles and descriptions depend on the day's data (a place turning grey, a longer
+ * date), and this script gates the daily deploy: a snippet that runs long must never hold back
+ * fresh safety data. The templates themselves are covered by the unit tests.
+ */
+function warnUnless(name: string, ok: boolean, detail?: string) {
+  console.log(ok ? `  OK: ${name}` : `::warning::validate-seo: ${name}${detail ? ` — ${detail}` : ""}`);
+}
+
+function validateSerpBudgets() {
+  console.log("\n--- SERP budgets: title <= 60, description <= 160 (display width) on every built page ---");
+  const exceptionPaths = new Set<string>();
+  for (const [lang, isos] of Object.entries(TITLE_BUDGET_EXCEPTIONS)) {
+    for (const iso3 of isos) exceptionPaths.add(`${lang}/${COUNTRY_SEGMENT[lang]}/${iso3.toLowerCase()}/index.html`);
+  }
+  let pages = 0;
+  let excepted = 0;
+  const longTitles: string[] = [];
+  const longDescriptions: string[] = [];
+  const staleExceptions: string[] = [];
+  for (const file of listBuiltHtml()) {
+    const rel = path.relative(DIST, file).split(path.sep).join("/");
+    const html = readHtml(file);
+    // A noindex page never shows a snippet (issuer pages below the coverage floor), so it has no budget.
+    if (/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html)) continue;
+    const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+    const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+    pages++;
+    const title = decodeHtmlText(titleMatch?.[1] ?? "").trim();
+    const description = decodeHtmlText(descMatch?.[1] ?? "").trim();
+    const titleWidth = textWidth(title);
+    const descriptionWidth = textWidth(description);
+    if (exceptionPaths.has(rel)) {
+      excepted++;
+      if (titleWidth <= TITLE_BUDGET_MAX) staleExceptions.push(`${rel} (${titleWidth})`);
+    } else if (titleWidth > TITLE_BUDGET_MAX) {
+      longTitles.push(`${rel} (${titleWidth}): ${title}`);
+    }
+    if (descriptionWidth > DESCRIPTION_BUDGET_MAX) longDescriptions.push(`${rel} (${descriptionWidth})`);
+  }
+  warnUnless(
+    `SERP title width <= ${TITLE_BUDGET_MAX} on ${pages} built pages (${excepted} listed country-name exceptions)`,
+    longTitles.length === 0,
+    longTitles.length ? `${longTitles.length} too long, e.g. ${longTitles.slice(0, 5).join("; ")}` : undefined,
+  );
+  warnUnless(
+    "SERP title exceptions: each listed page still exceeds the budget",
+    staleExceptions.length === 0,
+    staleExceptions.length ? `fits now, remove from the list: ${staleExceptions.join(", ")}` : undefined,
+  );
+  warnUnless(
+    `SERP description width <= ${DESCRIPTION_BUDGET_MAX} on ${pages} built pages`,
+    longDescriptions.length === 0,
+    longDescriptions.length ? `${longDescriptions.length} too long, e.g. ${longDescriptions.slice(0, 5).join("; ")}` : undefined,
+  );
+}
+
 // =====================================================================
 // MAIN
 // =====================================================================
@@ -1907,6 +1992,7 @@ function main() {
   validateAllDatasetDescriptions();
   validateNewsletterLabels();
   validateSitemapNoindex();
+  validateSerpBudgets();
 
   // Summary
   console.log("\n========================================");

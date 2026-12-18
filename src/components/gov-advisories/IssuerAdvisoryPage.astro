@@ -14,6 +14,7 @@ import Breadcrumb from '../Breadcrumb.astro';
 import LevelBadge from './LevelBadge.astro';
 import { getLocalizedCountryName } from '../../lib/scores';
 import { formatNumber } from '../../lib/display-number';
+import { fitWithin, TITLE_MAX_WIDTH, DESCRIPTION_MAX_WIDTH } from '../../lib/text-width';
 import { getLastmodMap } from '../../lib/lastmod';
 import {
   buildWebPageJsonLd,
@@ -57,12 +58,24 @@ const lm = getLastmodMap();
 const snapshotDate = lm.snapshotDate.slice(0, 10);
 const shortDateFormatter = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'short', day: 'numeric' });
 
-const title = isInsufficientData
-  ? copy.issuer.insufficientDataTitle.replaceAll('{agency}', agencyName)
-  : copy.issuer.overrides[code] ?? copy.issuer.genericTitle.replace('{agency}', agencyName);
-const description = isInsufficientData
-  ? copy.issuer.insufficientDataBody.replaceAll('{agency}', agencyName)
-  : copy.issuer.description.replace('{agency}', agencyName).replace('{count}', String(coverage.total));
+// Title and description are fitted to the SERP budget (display width, text-width.ts): the full
+// form first, then the shorter one, then (title only) the issuer's country name in place of the
+// agency's legal name, which can be longer than the whole budget on its own.
+const issuerCountryName = issuerCountry ? getLocalizedCountryName(issuerCountry, lang) : null;
+const titleCandidates = isInsufficientData
+  ? [copy.issuer.insufficientDataTitle.replaceAll('{agency}', agencyName)]
+  : [
+      copy.issuer.overrides[code] ?? copy.issuer.genericTitle.replace('{agency}', agencyName),
+      copy.issuer.genericTitleShort.replace('{agency}', agencyName),
+      ...(issuerCountryName ? [copy.issuer.countryTitle.replace('{country}', issuerCountryName)] : []),
+    ];
+const title = fitWithin(titleCandidates, TITLE_MAX_WIDTH);
+const descriptionCandidates = isInsufficientData
+  ? [copy.issuer.insufficientDataBody.replaceAll('{agency}', agencyName)]
+  : [copy.issuer.description, copy.issuer.descriptionShort].map((d) =>
+      d.replace('{agency}', agencyName).replace('{count}', String(coverage.total)),
+    );
+const description = fitWithin(descriptionCandidates, DESCRIPTION_MAX_WIDTH);
 const iso3 = issuerCountry?.iso3.toLowerCase() ?? code;
 const canonicalUrl = `https://isitsafetotravel.org/${lang}/${r['government-advisories']}/${iso3}/`;
 const hubUrl = `/${lang}/${r['government-advisories']}/`;

@@ -209,11 +209,11 @@ const linkClass = 'text-terracotta-500 hover:text-terracotta-600 dark:text-terra
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
         <a href="/scores.json" class={downloadLinkClass}>
           <span>{c.downloadJsonLabel}</span>
-          <span class="text-xs text-sand-400 font-mono" aria-hidden="true">.json</span>
+          <span class="text-xs text-sand-600 dark:text-sand-400 font-mono" aria-hidden="true">.json</span>
         </a>
         <a href="/scores.csv" class={downloadLinkClass}>
           <span>{c.downloadCsvLabel}</span>
-          <span class="text-xs text-sand-400 font-mono" aria-hidden="true">.csv</span>
+          <span class="text-xs text-sand-600 dark:text-sand-400 font-mono" aria-hidden="true">.csv</span>
         </a>
         <a href={`/${lang}/${r.api}/`} class={downloadLinkClass}>
           <span>{c.downloadApiLabel}</span>

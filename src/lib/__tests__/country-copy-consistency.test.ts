@@ -191,7 +191,7 @@ describe('one focus pillar on every surface (I01 I02 I16 I25 I30)', () => {
       advisories: advisoriesOf({ 1: 16 }),
     });
     const meta = buildCountryMetaDescription(c, 'de');
-    assert.match(meta, /Alle fünf Bereiche bei 7\/10 oder mehr; am niedrigsten: Regierungsführung \(8,0\)/);
+    assert.match(meta, /Alle fünf Bereiche ab 7\/10; am niedrigsten: Regierungsführung \(8,0\)/);
     assert.doesNotMatch(meta, /Hauptrisiko/);
   });
 
@@ -444,8 +444,10 @@ describe('the advisory count in the provenance sentence is the one the score use
     assert.match(meta, /Score based on 10 of 13 advisories and 5 datasets, recalculated daily\./);
     for (const lang of ['it', 'es', 'fr', 'pt', 'zh', 'de'] as const) {
       const m = buildCountryMetaDescription(fsm(), lang);
-      // The tail is dropped only when the description would pass 155 characters.
-      if (/\b10\b|10份/.test(m.replace(/^[^.。]*[.。]/, ''))) assert.match(m, /13/, `${lang}: ${m}`);
+      // The tail is dropped only when the description would pass 160 display columns (CJK = 2), so
+      // when a count of advisories is present it must be the 10-of-13 one.
+      const hasAdvisoryCount = /10份|10 (de|of|su|sur|dos|von)|10 (avvisi|avisos|alertas|avis|advisories|Reise)/.test(m);
+      if (hasAdvisoryCount) assert.match(m, /13/, `${lang}: ${m}`);
     }
   });
 

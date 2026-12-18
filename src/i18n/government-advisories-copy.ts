@@ -72,10 +72,16 @@ export interface GovernmentAdvisoriesCopy {
   issuer: {
     /** {agency} = localized agency name. Used as both <title> and <h1> for every issuer NOT in `overrides`. */
     genericTitle: string;
+    /** {agency}: the title's shorter form, tried when `genericTitle` is wider than the 60-column budget. */
+    genericTitleShort: string;
+    /** {country}: the issuer's country name, the last title candidate (a long legal agency name cannot push it over). */
+    countryTitle: string;
     /** Hand-written per (locale, issuer) headline, used instead of genericTitle. Keys are only the issuers whose official language is this locale. */
     overrides: Partial<Record<AdvisoryCode, string>>;
     /** {agency}, {count} = countries this issuer covers. */
     description: string;
+    /** {agency}, {count}: the description without its comparison clause, tried when `description` runs long. */
+    descriptionShort: string;
     /** {agency}. */
     intro: string;
     /** Index 0 = level 1 .. index 3 = level 4. */
@@ -135,6 +141,8 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
     },
     issuer: {
       genericTitle: '{agency}: Travel Advisories by Country',
+      genericTitleShort: '{agency}: Travel Advisories',
+      countryTitle: '{country}: Travel Advisories',
       overrides: {
         us: 'US Travel Advisory Level 4 List: Do Not Travel Countries',
         uk: 'FCDO Advise Against All Travel: The Full Country List',
@@ -146,6 +154,7 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
         hk: 'Hong Kong Outbound Travel Alerts, Country by Country',
       },
       description: "{agency}'s current travel advisories for {count} countries, grouped by level (1–4) and compared with other governments. Checked daily.",
+      descriptionShort: "{agency}'s current travel advisories for {count} countries, grouped by level (1–4). Checked daily.",
       intro: "Countries below are grouped by {agency}'s current advisory level, mapped onto our shared 1-to-4 scale. Where available, we also show {agency}'s own wording and a link to its official page — always check the source directly before you travel.",
       levelHeadings: [
         'Level 1 — Normal Precautions',
@@ -195,10 +204,13 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
     },
     issuer: {
       genericTitle: '{agency}: avvisi di viaggio per paese',
+      genericTitleShort: '{agency}: avvisi di viaggio',
+      countryTitle: '{country}: avvisi di viaggio',
       overrides: {
         it: 'Paesi sconsigliati dalla Farnesina: elenco aggiornato',
       },
       description: "Gli avvisi di viaggio attuali di {agency} per {count} paesi, raggruppati per livello (1–4) e confrontati con gli altri governi. Controllati ogni giorno.",
+      descriptionShort: 'Gli avvisi di viaggio attuali di {agency} per {count} paesi, raggruppati per livello (1–4). Controllati ogni giorno.',
       intro: "I paesi qui sotto sono raggruppati per livello di avviso attuale di {agency}, convertito sulla nostra scala comune da 1 a 4. Dove disponibile, mostriamo anche la formulazione originale di {agency} e un link alla sua pagina ufficiale: verifica sempre la fonte diretta prima di partire.",
       levelHeadings: [
         'Livello 1 — Normali precauzioni',
@@ -248,10 +260,13 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
     },
     issuer: {
       genericTitle: '{agency}: avisos de viaje por país',
+      genericTitleShort: '{agency}: avisos de viaje',
+      countryTitle: '{country}: avisos de viaje',
       overrides: {
         es: 'Países desaconsejados por Exteriores: lista actualizada',
       },
       description: 'Los avisos de viaje actuales de {agency} para {count} países, agrupados por nivel (1-4) y comparados con otros gobiernos. Revisados a diario.',
+      descriptionShort: 'Los avisos de viaje actuales de {agency} para {count} países, agrupados por nivel (1-4). Revisados a diario.',
       intro: 'Los países de abajo están agrupados por el nivel de aviso actual de {agency}, traducido a nuestra escala común del 1 al 4. Cuando está disponible, también mostramos la redacción original de {agency} y un enlace a su página oficial: comprueba siempre la fuente directa antes de viajar.',
       levelHeadings: [
         'Nivel 1 — Precauciones normales',
@@ -301,11 +316,14 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
     },
     issuer: {
       genericTitle: '{agency} : avis de voyage par pays',
+      genericTitleShort: '{agency} : avis de voyage',
+      countryTitle: '{country} : avis de voyage',
       overrides: {
         fr: 'Pays formellement déconseillés par la France : la liste',
         be: 'Belgique : pays à éviter selon les Affaires étrangères',
       },
       description: "Les conseils aux voyageurs actuels de {agency} pour {count} pays, regroupés par niveau (1-4) et comparés aux autres gouvernements. Vérifiés chaque jour.",
+      descriptionShort: 'Les conseils aux voyageurs de {agency} pour {count} pays, regroupés par niveau (1-4). Vérifiés chaque jour.',
       intro: "Les pays ci-dessous sont regroupés par niveau d'avis actuel de {agency}, converti sur notre échelle commune de 1 à 4. Quand elle est disponible, nous affichons aussi la formulation originale de {agency} et un lien vers sa page officielle : vérifiez toujours la source directe avant de partir.",
       levelHeadings: [
         'Niveau 1 — Précautions normales',
@@ -355,8 +373,11 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
     },
     issuer: {
       genericTitle: '{agency}: alertas de viagem por país',
+      genericTitleShort: '{agency}: alertas de viagem',
+      countryTitle: '{country}: alertas de viagem',
       overrides: {},
       description: 'Os alertas de viagem atuais de {agency} para {count} países, agrupados por nível (1-4) e comparados com outros governos. Verificados todos os dias.',
+      descriptionShort: 'Os alertas de viagem atuais de {agency} para {count} países, agrupados por nível (1-4). Verificados todos os dias.',
       intro: 'Os países abaixo estão agrupados pelo nível de alerta atual de {agency}, convertido para a nossa escala comum de 1 a 4. Quando disponível, também mostramos a redação original de {agency} e um link para a sua página oficial: confirme sempre a fonte direta antes de viajar.',
       levelHeadings: [
         'Nível 1 — Precaução normal',
@@ -406,11 +427,14 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
     },
     issuer: {
       genericTitle: '{agency}旅行警示：各国风险等级一览',
+      genericTitleShort: '{agency}旅行警示',
+      countryTitle: '{country}旅行警示',
       overrides: {
         tw: '台湾外交部旅游警示：各国安全等级一览',
         hk: '香港外游警示：各国旅游安全等级一览',
       },
       description: '{agency}目前对 {count} 个国家发布的旅行警示，按 1-4 级分组，并与其他政府的评估进行对比，每日检查更新。',
+      descriptionShort: '{agency}目前对 {count} 个国家发布的旅行警示，按 1-4 级分组，每日检查更新。',
       intro: '下方国家按{agency}目前的警示等级分组，已换算为本站统一使用的 1 至 4 级评分体系。如有原始资料，我们还会附上{agency}的原文表述及其官方页面链接——出发前请您务必查阅官方原始来源。',
       levelHeadings: [
         '1 级 — 正常防范',
@@ -460,12 +484,15 @@ export const governmentAdvisoriesCopy: Record<Lang, GovernmentAdvisoriesCopy> = 
     },
     issuer: {
       genericTitle: '{agency}: Reisewarnungen nach Ländern',
+      genericTitleShort: '{agency}: Reisewarnungen',
+      countryTitle: '{country}: Reisewarnungen',
       overrides: {
         de: 'Reisewarnungen des Auswärtigen Amts: aktuelle Liste',
         at: 'BMEIA-Reisewarnungen Österreichs: die aktuelle Liste',
         ch: 'Reisehinweise des EDA: Länderliste der Schweiz',
       },
       description: '{agency} listet aktuell Reisewarnungen für {count} Länder, gruppiert nach Stufe (1-4) und verglichen mit anderen Regierungen. Täglich geprüft.',
+      descriptionShort: '{agency} listet aktuell Reisewarnungen für {count} Länder, gruppiert nach Stufe (1-4). Täglich geprüft.',
       intro: '{agency} ordnet die Länder unten nach der aktuellen Warnstufe ein, übertragen auf unsere gemeinsame 1-bis-4-Skala. Wo verfügbar, zeigen wir zusätzlich den amtlichen Wortlaut im Original sowie einen Link zur offiziellen Seite — prüfen Sie vor der Reise stets die Quelle direkt.',
       levelHeadings: [
         'Stufe 1 — Normale Vorsicht',

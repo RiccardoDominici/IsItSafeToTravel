@@ -107,7 +107,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
   },
   it: {
     title: 'Chi siamo - IsItSafeToTravel',
-    description: "Chi c'è dietro il progetto e la sua missione: dati di sicurezza di viaggio gratuiti, indipendenti e trasparenti per 248 paesi. Nessun paywall, punteggi ricalcolati ogni giorno.",
+    description: "Chi c'è dietro il progetto: dati di sicurezza di viaggio gratuiti, indipendenti e trasparenti per 248 paesi. Nessun paywall, punteggi ricalcolati ogni giorno.",
     heading: 'Chi siamo',
     projectTitle: 'Il progetto',
     projectText: `IsItSafeToTravel è una piattaforma gratuita e gestita in modo indipendente per la sicurezza dei viaggi, che fornisce punteggi di sicurezza compositi per 248 paesi nel mondo. I punteggi vengono ricalcolati ogni giorno da ${SOURCE_COUNT_DISPLAY} fonti pubbliche: gli avvisi di viaggio di ${ADVISORY_GOV_COUNT_DISPLAY} governi, più Banca Mondiale, V-Dem Institute, INFORM, Global Peace Index, UCDP, ReliefWeb e GDACS.`,
@@ -134,7 +134,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
   },
   es: {
     title: 'Acerca de IsItSafeToTravel',
-    description: 'Quién hace IsItSafeToTravel y por qué: datos de seguridad de viaje libres, transparentes y de gestión independiente para 248 países. Sin muros de pago, puntuaciones recalculadas a diario.',
+    description: 'Quién hace IsItSafeToTravel: datos de seguridad de viaje libres, transparentes e independientes para 248 países. Sin muros de pago, recalculados a diario.',
     heading: 'Acerca de IsItSafeToTravel',
     projectTitle: 'Sobre el proyecto',
     projectText: `IsItSafeToTravel es una plataforma de seguridad en viajes gratuita y de gestión independiente que proporciona puntuaciones de seguridad compuestas para 248 países en todo el mundo. Las puntuaciones se recalculan cada día a partir de ${SOURCE_COUNT_DISPLAY} fuentes públicas: avisos de viaje de ${ADVISORY_GOV_COUNT_DISPLAY} gobiernos, más Banco Mundial, V-Dem Institute, INFORM, Global Peace Index, UCDP, ReliefWeb y GDACS.`,
@@ -161,7 +161,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
   },
   fr: {
     title: 'À propos de IsItSafeToTravel',
-    description: 'Qui est derrière IsItSafeToTravel : données de sécurité de voyage gratuites, transparentes et gérées de façon indépendante pour 248 pays. Sans paywall, scores recalculés chaque jour.',
+    description: 'Qui est derrière IsItSafeToTravel : données de sécurité gratuites, transparentes et indépendantes pour 248 pays. Sans paywall, scores recalculés chaque jour.',
     heading: 'À propos de IsItSafeToTravel',
     projectTitle: 'Le projet',
     projectText: `IsItSafeToTravel est une plateforme de sécurité des voyages gratuite et gérée de façon indépendante, qui fournit des scores de sécurité composites pour 248 pays dans le monde. Les scores sont recalculés chaque jour à partir de ${SOURCE_COUNT_DISPLAY} sources publiques : les avis de voyage de ${ADVISORY_GOV_COUNT_DISPLAY} gouvernements, plus la Banque Mondiale, le V-Dem Institute, INFORM, le Global Peace Index, UCDP, ReliefWeb et GDACS.`,
@@ -188,7 +188,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
   },
   pt: {
     title: 'Sobre o IsItSafeToTravel',
-    description: 'Quem está por trás do projeto e sua missão: dados de segurança de viagem gratuitos, transparentes e de gestão independente para 248 países. Sem paywall, pontuações recalculadas diariamente.',
+    description: 'Quem está por trás do projeto: dados de segurança gratuitos, transparentes e independentes para 248 países. Sem paywall, pontuações recalculadas diariamente.',
     heading: 'Sobre o IsItSafeToTravel',
     projectTitle: 'O projeto',
     projectText: `IsItSafeToTravel é uma plataforma gratuita e de gestão independente para segurança em viagens, que fornece pontuações de segurança compostas para 248 países no mundo. As pontuações são recalculadas todos os dias a partir de ${SOURCE_COUNT_DISPLAY} fontes públicas: avisos de viagem de ${ADVISORY_GOV_COUNT_DISPLAY} governos, mais Banco Mundial, V-Dem Institute, INFORM, Global Peace Index, UCDP, ReliefWeb e GDACS.`,
@@ -215,7 +215,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
   },
   zh: {
     title: '关于 IsItSafeToTravel',
-    description: '认识 IsItSafeToTravel 背后的团队与使命：这是一个免费、独立运营、透明的旅行安全数据项目，为全球 248 个国家和地区提供每日重新计算的安全评分，无付费墙，所有方法与数据来源公开可查。',
+    description: '认识 IsItSafeToTravel 背后的团队：免费、独立运营、透明的旅行安全数据项目，为 248 个国家和地区提供每日重新计算的安全评分，无付费墙，方法与数据来源公开可查。',
     heading: '关于 IsItSafeToTravel',
     projectTitle: '关于本项目',
     projectText: `IsItSafeToTravel 是一个免费、独立运营的旅行安全平台，为全球 248 个国家提供综合安全评分。评分每日基于 ${SOURCE_COUNT_DISPLAY} 个公开来源重新计算：来自 ${ADVISORY_GOV_COUNT_DISPLAY} 个政府的旅行建议，以及世界银行、V-Dem Institute、INFORM 风险指数、全球和平指数、UCDP、ReliefWeb 和 GDACS。`,
@@ -242,7 +242,7 @@ export const aboutCopy: Record<Lang, AboutCopy> = {
   },
   de: {
     title: 'Über IsItSafeToTravel',
-    description: 'Über das Projekt: wer hinter IsItSafeToTravel steht und warum — kostenlose, unabhängig betriebene, transparente Sicherheitsdaten für 248 Länder. Ohne Paywall, täglich neu berechnete Bewertungen.',
+    description: 'Wer hinter IsItSafeToTravel steht: kostenlose, unabhängig betriebene, transparente Sicherheitsdaten für 248 Länder. Ohne Paywall, täglich neu berechnet.',
     heading: 'Über IsItSafeToTravel',
     projectTitle: 'Über das Projekt',
     projectText: `IsItSafeToTravel ist eine kostenlose, unabhängig betriebene Plattform für Reisesicherheit, die zusammengesetzte Sicherheitsbewertungen für 248 Länder weltweit bereitstellt. Die Bewertungen werden täglich aus ${SOURCE_COUNT_DISPLAY} öffentlichen Quellen neu berechnet: Reisehinweise von ${ADVISORY_GOV_COUNT_DISPLAY} Regierungen sowie Weltbank, V-Dem Institute, INFORM-Risikoindex, Globaler Friedensindex, UCDP, ReliefWeb und GDACS.`,
