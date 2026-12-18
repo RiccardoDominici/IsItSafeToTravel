@@ -15,6 +15,8 @@ import { filterSortCap, cooldownKey } from './news/cooldown.js';
 import { readNewsIndex, writeNewsDay, writeNewsIndex, rebuildRecent, pruneCooldowns } from './news/snapshot.js';
 import { listSnapshotDates, loadSnapshot } from './scoring/snapshot.js';
 import { runStalenessMonitor, worldbankIndicatorsUsedBy } from './staleness.js';
+import { runAdvisoryQuarantine, formatQuarantineLog } from './advisory-quality/quarantine-stage.js';
+import { drainSurgeDrops } from './fetchers/source-surge.js';
 import type { WeightsConfig, RawSourceData } from './types.js';
 import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -74,6 +76,21 @@ export async function runPipeline(dateOverride?: string): Promise<PipelineResult
   if (rawDataMap.size === 0) {
     console.error('ERROR: No raw data available — all fetchers failed and no cached data found');
     return { success: false, countriesScored: 0, sourcesSucceeded: 0, sourcesTotal };
+  }
+
+  // Stage 2b: advisory issuer quarantine (advisory-quality/quarantine-stage.ts). After every
+  // tier is loaded and before anything is scored: an issuer that says "normal precautions"
+  // where the other governments say "reconsider travel" on 10 or more countries (or on most of
+  // the dangerous countries a small issuer covers) is removed for
+  // the day from the files the engine reads, from the day's archive and from rawDataMap.
+  // NOT wrapped in a non-fatal try/catch on purpose: if this check cannot run, the run must
+  // not publish. Too many issuers at once is a hard failure for the same reason.
+  console.log('\n--- Stage 2b: Advisory quarantine ---');
+  const quarantine = runAdvisoryQuarantine({ date, rawDir, rawDataMap, surgeDropped: drainSurgeDrops() });
+  for (const line of formatQuarantineLog(quarantine)) console.log(line);
+  if (quarantine.fatal) {
+    console.error('FATAL: advisory quarantine refused the run (see advisories-quarantine.json) — nothing scored');
+    return { success: false, countriesScored: 0, sourcesSucceeded, sourcesTotal };
   }
 
   // Staleness monitor (formula v10, SPEC §6), non-fatal: it reads the years as published,

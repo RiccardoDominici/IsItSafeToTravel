@@ -3122,15 +3122,21 @@ export function normalizeSeLevel(text: string): UnifiedLevel {
 }
 
 /**
- * Normalize Norway (UD) Norwegian advisory text to unified 1-4 scale.
+ * Normalize Norway (UD) Norwegian advisory text to unified 2-4 scale, or null.
  * Includes both diacritical and ASCII-folded variants for resilience.
+ *
+ * Null when no phrase supports a level. There is no level-1 path: the UD publishes a
+ * reiseråd only to advise against travel, and no affirmative "normal precautions" wording
+ * has been verified on its pages, so "nothing matched" is no evidence, not level 1. Until
+ * 2026-12-18 this returned 1 by default and published Ukraine as level 1 (the matched
+ * element was a bare country link; the other governments' median was 4).
  */
-export function normalizeNoLevel(text: string): UnifiedLevel {
+export function normalizeNoLevel(text: string): UnifiedLevel | null {
   const lower = text.toLowerCase();
   if (lower.includes('fraråder alle reiser') || lower.includes('fraraader alle reiser') || lower.includes('ikke reis')) return 4;
   if (lower.includes('fraråder reiser') || lower.includes('fraraader reiser') || lower.includes('ikke-nødvendige reiser') || lower.includes('ikke-noedvendige reiser')) return 3;
   if (lower.includes('utvise forsiktighet') || lower.includes('økt aktsomhet') || lower.includes('oekt aktsomhet')) return 2;
-  return 1;
+  return null;
 }
 
 /**

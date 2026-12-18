@@ -2,6 +2,7 @@ import type { FetchResult, RawSourceData, RawIndicator, AdvisoryInfo } from '../
 import type { AdvisoryInfoMap } from './advisories.js';
 import { enforcePerSourceFloors } from './source-floor.js';
 import { dropSelfAdvisoriesLogged } from './advisory-self.js';
+import { stripInvalidatedLogged, stripInvalidatedFromCache, cacheDateOfPath } from './advisory-invalidations.js';
 import { writeJson, readJson, getRawDir, findLatestCached } from '../utils/fs.js';
 import { getCountryByName, getCountryByIso2, getCountryByIso3, COUNTRIES, sourceName } from '../config/countries.js';
 import {
@@ -506,6 +507,8 @@ async function fetchNoAdvisories(
 
       const parentText = $(el).closest('li, div, section, tr, article, p').text();
       const level = normalizeNoLevel(parentText);
+      // No phrase, no row: a country name alone says nothing about its level.
+      if (level === null) return;
 
       indicators.push({
         countryIso3: country.iso3,
@@ -1467,6 +1470,12 @@ export async function fetchTier3bAdvisories(date: string): Promise<FetchResult> 
         console.warn(`[ADVISORIES-T3B] Using cached data from ${cached}`);
         // A cache written before the I51 fix can still hold a ministry's page about its own country.
         dropSelfAdvisoriesLogged('[ADVISORIES-T3B]', cachedData.indicators, {});
+        // Known-bad issuer-days must not come back through this wholesale copy
+        // (advisory-invalidations.ts): it bypasses the per-source floor.
+        stripInvalidatedLogged(
+          '[ADVISORIES-T3B]', cached, cachedData.indicators,
+          readJson<AdvisoryInfoMap>(cached.replace('-parsed.json', '-info.json')),
+        );
         writeJson(join(rawDir, 'advisories-tier3b-parsed.json'), cachedData);
         const cachedInfoPath = cached.replace(
           'advisories-tier3b-parsed.json',
@@ -1474,6 +1483,7 @@ export async function fetchTier3bAdvisories(date: string): Promise<FetchResult> 
         );
         const cachedInfo = readJson<AdvisoryInfoMap>(cachedInfoPath);
         if (cachedInfo) {
+          stripInvalidatedFromCache(cacheDateOfPath(cached) ?? '', [], cachedInfo);
           dropSelfAdvisoriesLogged('[ADVISORIES-T3B]', [], cachedInfo);
           writeJson(join(rawDir, 'advisories-tier3b-info.json'), cachedInfo);
         }

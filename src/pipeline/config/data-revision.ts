@@ -211,8 +211,34 @@
  *     the advisory caches of 2026-10-15 and 2026-10-16 were written by the old CA/UK/JP parsers
  *     and the old name matching, so they must never be restored; the switch run writes the
  *     2026-10-17 caches with the new parsers.
+ *   9 (first scheduled run after the 2026-12-18 fix) — false advisories leave the data. On
+ *     2026-12-12 um.dk answered 200 to all 248 country slugs with pages that were not its travel
+ *     guides; the DK extractor read "no tier box" as level 1 and published Denmark as "normal
+ *     precautions" for 247 countries (31 real ones before). The per-source floor then took 247 as
+ *     the issuer's high-water mark, judged the 31 real rows of the following days a collapse and
+ *     restored 216 of the fabricated rows daily through 2026-12-18. Norway's parser did the same
+ *     on a smaller scale (Ukraine at level 1 from 2026-12-15). Fixed at four points:
+ *       a) dk and no emit nothing without positive evidence of a level (advisories-tier2b.ts
+ *          classifyDkPage / extractDkLevel, normalizeNoLevel);
+ *       b) the floor's high-water mark counts only rows fetched that day, a coverage surge that
+ *          is nearly all level 1 is discarded at fetch (fetchers/source-surge.ts), and a restore
+ *          copies only rows its source day fetched itself;
+ *       c) dk 2026-12-12..18 and no 2026-12-15..18 are invalidated per issuer
+ *          (fetchers/advisory-invalidations.ts);
+ *       d) an issuer that contradicts the other governments on 10 or more countries (or on most
+ *          of the dangerous countries a small issuer covers) is quarantined before scoring
+ *          (advisory-quality/), and the workflow's check blocks.
+ *     The switch run drops 216 Danish level-1 rows and Norway's one: the advisory consensus of
+ *     about 150 countries moves slightly (Denmark's level 1 had been pulling dangerous places
+ *     up). That is our input being corrected, not an overnight change, so the run must emit no
+ *     news; dispatch it with skip_digest=true as for revs 7 and 8.
+ *     DATA_REVISION_SINCE stays 2026-10-17 ON PURPOSE. It is a global cutoff: moving it to the
+ *     switch day would make every other issuer's cache of the last 14 days ineligible as a
+ *     restore source (br is legitimately restored from 2026-12-08, and any issuer with a
+ *     transient outage in the next two weeks would get nothing), to exclude days on which only
+ *     dk and no were wrong. The per-issuer invalidation list in (c) excludes exactly those.
  */
-export const DATA_REVISION = 8;
+export const DATA_REVISION = 9;
 
 /**
  * The calendar date (YYYY-MM-DD, pipeline run date) this revision first takes
@@ -235,5 +261,7 @@ export const DATA_REVISION = 8;
  * deliberate omissions stay omitted immediately.
  * Moved from 2026-09-26 to 2026-10-15 with rev 7 (f), the advisory-outlier audit.
  * Moved to 2026-10-17 with rev 8 (f-h), the advisory and name-matching fixes.
+ * NOT moved with rev 9: one issuer's bad days are excluded per issuer in
+ * fetchers/advisory-invalidations.ts, which leaves every other issuer's caches usable.
  */
 export const DATA_REVISION_SINCE = '2026-10-17';

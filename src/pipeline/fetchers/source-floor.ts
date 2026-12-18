@@ -4,6 +4,8 @@ import { existsSync, readdirSync } from 'node:fs';
 import type { RawIndicator, AdvisoryInfo } from '../types.js';
 import type { AdvisoryInfoMap } from './advisories.js';
 import { DATA_REVISION_SINCE } from '../config/data-revision.js';
+import { ADVISORY_INVALIDATIONS, isInvalidatedEntry, type AdvisoryInvalidation } from './advisory-invalidations.js';
+import { detectSurge, recordSurgeDrop, SURGE_WINDOW_DAYS } from './source-surge.js';
 
 /**
  * Per-source floor enforcement for multi-issuer advisory tiers.
@@ -15,12 +17,17 @@ import { DATA_REVISION_SINCE } from '../config/data-revision.js';
  * between 2026-05-27 and 2026-06-02; later post-mortems found it, pt/be/ie/
  * it/pl and sk had died the same way by August 2026.
  *
- * Five mechanisms:
+ * Seven mechanisms:
  *   1. EXPECTED ISSUERS — the caller passes the tier's full issuer list from
  *      code, so a zero-row issuer is checked too (count treated as 0).
  *   2. HIGH-WATER BASELINE — each issuer's floor adapts to its historical
  *      maximum coverage across ALL cached info files (not just the most
- *      recent one, which would ratchet down during slow decay).
+ *      recent one, which would ratchet down during slow decay). Only rows the
+ *      issuer FETCHED that day count: until 2026-12-18 restored rows counted
+ *      too, so one bad day (dk, 247 rows on 2026-12-12) raised the floor to
+ *      149, the 31 real rows became a "violation", the bad day was restored,
+ *      and each restored day again showed 247 rows. Restored rows now size
+ *      nothing, and known-bad issuer-days are skipped (mechanism 6).
  *   3. PER-ISSUER FLOORS — small issuers legitimately cover few countries;
  *      callers pass measured minimums so they don't trigger daily false
  *      positives that would mask real regressions.
@@ -45,6 +52,15 @@ import { DATA_REVISION_SINCE } from '../config/data-revision.js';
  *      broken issuer's last pre-fix day (always the most recent, so always
  *      "healthy" and "recent") keep getting restored for up to 14 MORE days
  *      after the fix ships.
+ *   6. INVALIDATED ISSUER-DAYS — advisory-invalidations.ts names the days on
+ *      which one issuer's rows are known to be wrong. They are ignored by
+ *      the high-water mark, the healthy-day scan, the rows a restore copies
+ *      and the surge baseline, for that issuer only.
+ *   7. COVERAGE SURGE — the floor used to be one-sided: too few rows was a
+ *      fault, any number above it was health. An issuer whose coverage jumps
+ *      far above its recent best AND is almost entirely level 1 (source-
+ *      surge.ts, thresholds measured on the archive) has its rows discarded
+ *      for the day, then goes through the ordinary violation path below.
  */
 
 /** Default absolute floor for issuers without an explicit override. */
@@ -97,6 +113,8 @@ interface EnforceOpts {
    * isolation with fixture dates that predate the real cutoff.
    */
   revisionSince?: string;
+  /** Known-bad issuer-days; defaults to ADVISORY_INVALIDATIONS. Overridable for tests. */
+  invalidations?: readonly AdvisoryInvalidation[];
 }
 
 /** Group indicator counts by issuer key parsed from the `advisories_<key>` source tag. */
@@ -116,7 +134,10 @@ interface HighWater {
 }
 
 interface ArchiveStats {
-  /** All-time max coverage per issuer, used ONLY to size the relative floor. */
+  /**
+   * All-time max GENUINE coverage per issuer (restored rows and invalidated
+   * issuer-days excluded), used ONLY to size the relative floor.
+   */
   highWater: Map<string, HighWater>;
   /**
    * Per-date, per-issuer GENUINE-only counts (restored entries excluded) —
@@ -155,8 +176,12 @@ function listDateDirs(rawBaseDir: string): string[] {
  * gradual decay (200→150→110…); the all-time max makes sustained decay
  * visible immediately.
  */
-function computeArchiveStats(infoFile: string, rawBaseDir: string): ArchiveStats {
-  const cacheKey = `${rawBaseDir}::${infoFile}`;
+function computeArchiveStats(
+  infoFile: string,
+  rawBaseDir: string,
+  invalidations: readonly AdvisoryInvalidation[],
+): ArchiveStats {
+  const cacheKey = `${rawBaseDir}::${infoFile}::${JSON.stringify(invalidations)}`;
   const memo = archiveStatsCache.get(cacheKey);
   if (memo) return memo;
 
@@ -170,23 +195,25 @@ function computeArchiveStats(infoFile: string, rawBaseDir: string): ArchiveStats
     if (!data) continue;
     const looseData = loose(data);
 
-    // rawCounts sizes the floor (unchanged semantics: every entry counts,
-    // restored or not — "keep the high-water mark for computing the floor").
-    // genuineCounts drives the healthy-day scan below (restored entries
-    // excluded — see the ArchiveStats.genuineDaily doc comment).
-    const rawCounts = new Map<string, number>();
+    // Genuine rows only: a row carrying restoredFrom was not fetched that day
+    // (it would make a restore look like health to the next scan, and used to
+    // ratchet the high-water mark up — see mechanism 2), and an invalidated
+    // issuer-day is known to be wrong. The same count sizes the floor and
+    // drives the healthy-day scan.
     const genuineCounts = new Map<string, number>();
     for (const entry of Object.values(looseData)) {
       if (!entry) continue;
       for (const k of Object.keys(entry)) {
-        if (typeof entry[k]?.level !== 'number') continue;
-        rawCounts.set(k, (rawCounts.get(k) ?? 0) + 1);
-        if (!entry[k]?.restoredFrom) genuineCounts.set(k, (genuineCounts.get(k) ?? 0) + 1);
+        const info = entry[k];
+        if (typeof info?.level !== 'number') continue;
+        if (info.restoredFrom) continue;
+        if (isInvalidatedEntry(k, dateDir, undefined, invalidations)) continue;
+        genuineCounts.set(k, (genuineCounts.get(k) ?? 0) + 1);
       }
     }
 
     genuineDaily.set(dateDir, genuineCounts);
-    for (const [k, c] of rawCounts) {
+    for (const [k, c] of genuineCounts) {
       const prev = highWater.get(k);
       if (!prev || c > prev.count) highWater.set(k, { count: c, path: p });
     }
@@ -244,6 +271,30 @@ function findMostRecentHealthyDay(
   return { mostRecent, lastEverHealthy };
 }
 
+/** The issuer's highest genuine count in the SURGE_WINDOW_DAYS before runDate (0 = none). */
+function surgeBaseline(stats: ArchiveStats, key: string, runDate: string): number {
+  let best = 0;
+  for (const [dateDir, counts] of stats.genuineDaily) {
+    if (dateDir >= runDate || daysBetween(runDate, dateDir) > SURGE_WINDOW_DAYS) continue;
+    best = Math.max(best, counts.get(key) ?? 0);
+  }
+  return best;
+}
+
+/** Removes every row of one issuer from today's indicators and info map (both in place). */
+function discardIssuer(key: string, indicators: RawIndicator[], advisoryInfo: AdvisoryInfoMap): void {
+  for (let i = indicators.length - 1; i >= 0; i--) {
+    if (indicators[i].source === `advisories_${key}`) indicators.splice(i, 1);
+  }
+  const target = loose(advisoryInfo);
+  for (const iso3 of Object.keys(target)) {
+    const entry = target[iso3];
+    if (!entry || !(key in entry)) continue;
+    delete entry[key];
+    if (Object.keys(entry).length === 0) delete target[iso3];
+  }
+}
+
 export function enforcePerSourceFloors(opts: EnforceOpts): void {
   const {
     logPrefix,
@@ -256,15 +307,37 @@ export function enforcePerSourceFloors(opts: EnforceOpts): void {
     runDate,
     rawBaseDir = join(process.cwd(), 'data', 'raw'),
     revisionSince = DATA_REVISION_SINCE,
+    invalidations = ADVISORY_INVALIDATIONS,
   } = opts;
   const fetchedCounts = countByIssuer(indicators);
 
   // Union: every expected issuer is checked even when it produced zero rows.
   const keys = new Set([...expectedIssuers, ...fetchedCounts.keys()]);
-  const stats = computeArchiveStats(infoFile, rawBaseDir);
+  const stats = computeArchiveStats(infoFile, rawBaseDir, invalidations);
 
   for (const key of keys) {
-    const count = fetchedCounts.get(key) ?? 0;
+    let count = fetchedCounts.get(key) ?? 0;
+
+    // Mechanism 7: more rows than the issuer has recently had, nearly all of
+    // them level 1, is a fail-open parser on a page that is not the advisory.
+    // Discard the day's rows; count 0 then takes the violation path below.
+    const levels = indicators.filter((i) => i.source === `advisories_${key}`).map((i) => i.value);
+    const verdict = detectSurge(levels, surgeBaseline(stats, key, runDate));
+    if (verdict.surge) {
+      const surgeMsg =
+        `${key.toUpperCase()}: COVERAGE SURGE discarded (${verdict.count} countries against a ` +
+        `${SURGE_WINDOW_DAYS}-day best of ${verdict.baseline}, ${Math.round(verdict.level1Share * 100)}% level 1); ` +
+        'the source is not serving its advisory pages or the parser is defaulting';
+      console.error(`${logPrefix} ${surgeMsg}`);
+      errors.push(surgeMsg);
+      recordSurgeDrop({
+        issuer: key, infoFile, runDate,
+        count: verdict.count, baseline: verdict.baseline, level1Share: verdict.level1Share,
+      });
+      discardIssuer(key, indicators, advisoryInfo);
+      count = 0;
+    }
+
     const hw = stats.highWater.get(key);
     const absoluteFloor = floors?.[key] ?? DEFAULT_ABSOLUTE_FLOOR;
     const floor = Math.max(absoluteFloor, Math.ceil(RELATIVE_FLOOR_RATIO * (hw?.count ?? 0)));
@@ -319,6 +392,12 @@ export function enforcePerSourceFloors(opts: EnforceOpts): void {
     for (const [iso3, entry] of Object.entries(cachedLoose)) {
       const info = entry?.[key];
       if (!info || typeof info.level !== 'number') continue;
+      // Copy only rows that day FETCHED. The source day met the floor on its
+      // genuine rows, but it can also hold rows it had restored itself (a
+      // mixed day such as dk 2026-12-13: 31 fetched + 216 restored from the
+      // bad 2026-12-12); copying those would re-publish them under the
+      // newer day's name.
+      if (info.restoredFrom || isInvalidatedEntry(key, mostRecent.date, undefined, invalidations)) continue;
       if (!have.has(iso3)) {
         indicators.push({
           countryIso3: iso3,
@@ -331,14 +410,11 @@ export function enforcePerSourceFloors(opts: EnforceOpts): void {
       }
       if (!target[iso3]) target[iso3] = {};
       if (!target[iso3][key]) {
-        // restoredFrom is informational only (debugging/UI provenance) —
-        // never read back by the scoring engine. Propagate an EXISTING
-        // restoredFrom forward rather than overwriting it: mostRecent is
-        // already guaranteed genuine (excluded-from-healthy-scan anti-chain
-        // logic above), so `info.restoredFrom` should always be unset here —
-        // this is defense-in-depth matching the same propagation pattern
-        // runWithFloor uses in advisories.ts, not a behavior change.
-        target[iso3][key] = { ...info, restoredFrom: info.restoredFrom ?? mostRecent.date };
+        // restoredFrom marks the row as not fetched today: the archive scan
+        // above skips it, and the UI can show its provenance. The scoring
+        // engine never reads it. Only genuine rows reach this point, so the
+        // date is always the source day's own.
+        target[iso3][key] = { ...info, restoredFrom: mostRecent.date };
       }
     }
     console.warn(

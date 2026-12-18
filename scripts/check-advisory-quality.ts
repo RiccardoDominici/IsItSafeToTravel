@@ -1,57 +1,59 @@
 /**
- * Advisory-quality monitor (audit 2026-09-25, workstream B) — WARN-ONLY.
+ * Advisory-quality check on a published snapshot: a BLOCKING backstop plus a monitor.
  *
  * A hard "is the count high enough" floor (source-floor.ts) cannot see a
  * failure mode where an issuer keeps producing a PLAUSIBLE COUNT full of
- * WRONG or STALE values. This script watches for the two signatures found
- * live on 2026-09-25:
+ * WRONG or STALE values. This script watches for two signatures:
  *
  *   (a) Level-<=1 contradictions — an issuer reports "normal precautions"
- *       for a country where >= MIN_OTHER_ISSUERS other issuers median
- *       >= CONTRADICTION_MEDIAN_MIN. This is the fingerprint of a parser
- *       defaulting to level 1 instead of skipping when it can't determine a
- *       real level (exactly the hk/dk/ch/rs bug fixed the same day this
- *       script was added — see src/pipeline/normalize/advisory-levels.ts).
+ *       for a country where the other issuers say "reconsider travel" or
+ *       worse. Definition and thresholds live in ONE place,
+ *       src/pipeline/advisory-quality/ (contradictions.ts, quarantine.ts),
+ *       shared with the pipeline's issuer quarantine, which removes such an
+ *       issuer BEFORE scoring. Above CONTRADICTION_WARN_THRESHOLD: warning.
+ *       At the quarantine rule (exceedsQuarantine): the issuer should not be in the
+ *       snapshot at all, so the quarantine did not run or did not work —
+ *       exit 1, and the workflow refuses to commit and deploy.
  *   (b) Frozen issuers — every one of an issuer's dated entries shares the
  *       EXACT SAME updatedAt date, weeks or months old. This is the
  *       fingerprint of source-floor.ts endlessly re-restoring the same
- *       stale cache (the failure MAX_RESTORE_AGE_DAYS now bounds).
+ *       stale cache (the failure MAX_RESTORE_AGE_DAYS now bounds). Warn-only.
  *
- * Always exits 0 — this is a monitor, never a gate; the existing hard
- * pass/fail checks in .github/workflows/data-pipeline.yml's "Verify data
- * quality" step are untouched. Findings are printed as GitHub Actions
- * `::warning::` lines (the Actions UI turns any such line in a step's log
- * into an annotation, no special redirection needed) plus a Markdown table
- * appended to $GITHUB_STEP_SUMMARY when running in CI. Both also print to
- * stdout unconditionally, so a local/manual run (see Usage) shows the same
- * report without any GitHub-specific environment.
+ * With --quarantine-report <path> (data/raw/<date>/advisories-quarantine.json)
+ * the run's quarantine report is checked too: exit 1 when it is missing (the
+ * quarantine stage did not run, so the day's raw files are unchecked and must
+ * not be archived) or marked `fatal` (too many issuers at once).
  *
- * Usage: npx tsx scripts/check-advisory-quality.ts [path/to/scores.json]
- *   (defaults to public/scores.json)
+ * History: until 2026-12-18 this was warn-only and always exited 0. On
+ * 2026-12-12 it reported 35 contradictions for Denmark (247 fabricated
+ * level-1 rows), exited 0, and the run was notified as OK.
+ *
+ * Findings are printed as GitHub Actions `::warning::` / `::error::` lines
+ * plus a Markdown table appended to $GITHUB_STEP_SUMMARY when running in CI.
+ * Both also print to stdout unconditionally, so a local/manual run shows the
+ * same report without any GitHub-specific environment.
+ *
+ * Usage: npx tsx scripts/check-advisory-quality.ts [path/to/scores.json] [--quarantine-report <path>]
+ *   (snapshot defaults to public/scores.json)
+ * Exit: 0 = publishable, 1 = blocked.
  */
 import { appendFileSync } from 'node:fs';
 import { readJson } from '../src/pipeline/utils/fs.js';
 import type { DailySnapshot, AdvisoryInfo, ScoredCountry } from '../src/pipeline/types.js';
-
-// --- (a) level-<=1 contradiction thresholds ---
-/** A level-<=1 entry only counts as contradicted if this many OTHER issuers have data for the same country. */
-const MIN_OTHER_ISSUERS = 4;
-/** ...and their median level is at least this severe. */
-const CONTRADICTION_MEDIAN_MIN = 3;
-/** An issuer is only worth a warning once it has MORE than this many contradicting countries. */
-const CONTRADICTION_WARN_THRESHOLD = 3;
+import {
+  findContradictions as countContradictions,
+  levelTableFromCountries,
+  MIN_OTHER_ISSUERS,
+  CONTRADICTION_MEDIAN_MIN,
+} from '../src/pipeline/advisory-quality/contradictions.js';
+import { CONTRADICTION_WARN_THRESHOLD, QUARANTINE_THRESHOLD, exceedsQuarantine } from '../src/pipeline/advisory-quality/quarantine.js';
+import type { AdvisoryQuarantineReport } from '../src/pipeline/advisory-quality/report.js';
 
 // --- (b) frozen-issuer thresholds ---
 /** Below this many dated entries, "they're all the same date" is too small a sample to mean anything. */
 const MIN_DATED_ENTRIES_FOR_FROZEN = 5;
 /** The shared date must be at least this many days old. */
 const FROZEN_MIN_AGE_DAYS = 30;
-
-function median(values: number[]): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
-}
 
 /** Whole-day difference between two YYYY-MM-DD dates. */
 function daysBetween(a: string, b: string): number {
@@ -66,6 +68,10 @@ const loose = (c: ScoredCountry): LooseAdvisories => c.advisories as unknown as 
 interface ContradictionFinding {
   issuer: string;
   count: number;
+  /** Countries the issuer covers that the other governments rate 3 or more. */
+  dangerous: number;
+  /** At or above the quarantine rule: must not be in a published snapshot. */
+  blocking: boolean;
   examples: string[]; // iso3, capped
 }
 
@@ -76,38 +82,17 @@ interface FrozenFinding {
   entryCount: number;
 }
 
-/** (a) Per-issuer countries where a level<=1 entry contradicts the other issuers' median. */
+/** (a) Issuers above the warning threshold, most contradicted first (shared definition). */
 function findContradictions(countries: ScoredCountry[]): ContradictionFinding[] {
-  const perIssuer = new Map<string, string[]>(); // issuer -> iso3[]
-
-  for (const country of countries) {
-    const advisories = loose(country);
-    const issuerKeys = Object.keys(advisories);
-
-    for (const issuer of issuerKeys) {
-      const level = Number(advisories[issuer]?.level);
-      if (!Number.isFinite(level) || level > 1) continue;
-
-      const otherLevels = issuerKeys
-        .filter((k) => k !== issuer)
-        .map((k) => Number(advisories[k]?.level))
-        .filter((n) => Number.isFinite(n));
-      if (otherLevels.length < MIN_OTHER_ISSUERS) continue;
-
-      if (median(otherLevels) >= CONTRADICTION_MEDIAN_MIN) {
-        if (!perIssuer.has(issuer)) perIssuer.set(issuer, []);
-        perIssuer.get(issuer)!.push(country.iso3);
-      }
-    }
-  }
-
-  const findings: ContradictionFinding[] = [];
-  for (const [issuer, isoList] of perIssuer) {
-    if (isoList.length > CONTRADICTION_WARN_THRESHOLD) {
-      findings.push({ issuer, count: isoList.length, examples: isoList.slice(0, 8) });
-    }
-  }
-  return findings.sort((a, b) => b.count - a.count);
+  return countContradictions(levelTableFromCountries(countries))
+    .filter((r) => r.countries.length > CONTRADICTION_WARN_THRESHOLD || exceedsQuarantine(r))
+    .map((r) => ({
+      issuer: r.issuer,
+      count: r.countries.length,
+      dangerous: r.dangerous,
+      blocking: exceedsQuarantine(r),
+      examples: r.countries.slice(0, 8),
+    }));
 }
 
 /** (b) Issuers whose every dated entry shares one updatedAt date, itself older than FROZEN_MIN_AGE_DAYS. */
@@ -143,7 +128,7 @@ function buildMarkdownSummary(
   frozen: FrozenFinding[],
 ): string {
   const lines: string[] = [];
-  lines.push('## Advisory quality monitor (non-blocking)');
+  lines.push('## Advisory quality check');
   lines.push('');
   lines.push(`Source: \`${snapPath}\` — reference date \`${referenceDate}\``);
   lines.push('');
@@ -152,14 +137,16 @@ function buildMarkdownSummary(
   if (contradictions.length === 0) {
     lines.push(
       `No issuer has more than ${CONTRADICTION_WARN_THRESHOLD} countries where it reports <=1 while ` +
-      `>=${MIN_OTHER_ISSUERS} other issuers median >=${CONTRADICTION_MEDIAN_MIN}.`,
+      `>=${MIN_OTHER_ISSUERS} other issuers (highest set aside) median >=${CONTRADICTION_MEDIAN_MIN} ` +
+      `(blocking at ${QUARANTINE_THRESHOLD}, or at most of a small issuer's dangerous countries).`,
     );
   } else {
-    lines.push('| Issuer | Contradicting countries | Examples |');
-    lines.push('|---|---|---|');
+    lines.push('| Issuer | Contradicting countries (of dangerous ones covered) | Status | Examples |');
+    lines.push('|---|---|---|---|');
     for (const f of contradictions) {
       const more = f.count > f.examples.length ? ', ...' : '';
-      lines.push(`| ${f.issuer.toUpperCase()} | ${f.count} | ${f.examples.join(', ')}${more} |`);
+      const status = f.blocking ? 'BLOCKING (quarantine rule)' : 'warning';
+      lines.push(`| ${f.issuer.toUpperCase()} | ${f.count} of ${f.dangerous} | ${status} | ${f.examples.join(', ')}${more} |`);
     }
   }
   lines.push('');
@@ -179,27 +166,50 @@ function buildMarkdownSummary(
   return lines.join('\n');
 }
 
+/** Problems with the run's quarantine report that must block publication. */
+function checkQuarantineReport(reportPath: string): string[] {
+  const report = readJson<AdvisoryQuarantineReport>(reportPath);
+  if (!report) {
+    return [`no quarantine report at ${reportPath}: the quarantine stage did not run, today's advisory files are unchecked`];
+  }
+  if (report.fatal) {
+    const names = report.quarantined.map((q) => q.issuer.toUpperCase()).join(', ');
+    return [`quarantine refused the run: ${report.quarantined.length} issuers at once (${names})`];
+  }
+  return [];
+}
+
 function main(): void {
-  const snapPath = process.argv[2] ?? 'public/scores.json';
+  const args = process.argv.slice(2);
+  const reportFlag = args.indexOf('--quarantine-report');
+  const reportPath = reportFlag >= 0 ? args[reportFlag + 1] : undefined;
+  if (reportFlag >= 0) args.splice(reportFlag, 2);
+  const snapPath = args[0] ?? 'public/scores.json';
   const data = readJson<DailySnapshot>(snapPath);
 
   if (!data || !Array.isArray(data.countries) || data.countries.length === 0) {
-    console.log(
-      `::warning::check-advisory-quality: could not read a valid snapshot from ${snapPath} — skipping (non-blocking)`,
-    );
-    process.exit(0);
+    // An unreadable snapshot cannot be shown to be clean: block.
+    console.log(`::error::check-advisory-quality: could not read a valid snapshot from ${snapPath}`);
+    process.exit(1);
   }
 
   const referenceDate = data.date || new Date().toISOString().slice(0, 10);
   const contradictions = findContradictions(data.countries);
   const frozen = findFrozenIssuers(data.countries, referenceDate);
+  const blocking: string[] = reportPath ? checkQuarantineReport(reportPath) : [];
 
   for (const f of contradictions) {
+    const over = f.blocking;
     console.log(
-      `::warning::check-advisory-quality: ${f.issuer.toUpperCase()} reports level<=1 for ${f.count} countries ` +
-      `where >=${MIN_OTHER_ISSUERS} other issuers median >=${CONTRADICTION_MEDIAN_MIN} ` +
-      `(e.g. ${f.examples.slice(0, 5).join(', ')}) — parser may be defaulting instead of skipping`,
+      `::${over ? 'error' : 'warning'}::check-advisory-quality: ${f.issuer.toUpperCase()} reports level<=1 for ${f.count} countries ` +
+      `where >=${MIN_OTHER_ISSUERS} other issuers (highest set aside) median >=${CONTRADICTION_MEDIAN_MIN}, of ${f.dangerous} such ` +
+      `countries it covers (e.g. ${f.examples.slice(0, 5).join(', ')}) — parser may be defaulting instead of skipping`,
     );
+    if (over) {
+      blocking.push(
+        `${f.issuer.toUpperCase()} is in the snapshot with ${f.count} contradictions on ${f.dangerous} dangerous countries (at or above the quarantine rule)`,
+      );
+    }
   }
   for (const f of frozen) {
     console.log(
@@ -208,7 +218,10 @@ function main(): void {
     );
   }
 
-  const summary = buildMarkdownSummary(snapPath, referenceDate, contradictions, frozen);
+  let summary = buildMarkdownSummary(snapPath, referenceDate, contradictions, frozen);
+  if (blocking.length > 0) {
+    summary += `\n### Blocking\n${blocking.map((b) => `- ${b}`).join('\n')}\n`;
+  }
   console.log('');
   console.log(summary);
 
@@ -222,8 +235,8 @@ function main(): void {
     }
   }
 
-  // Monitor, not a gate — always succeed regardless of what was found above.
-  process.exit(0);
+  for (const b of blocking) console.log(`::error::check-advisory-quality: BLOCKED — ${b}`);
+  process.exit(blocking.length > 0 ? 1 : 0);
 }
 
 main();

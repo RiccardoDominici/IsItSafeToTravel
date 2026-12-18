@@ -108,6 +108,33 @@ Scores ≈ [3.1, 9.0], mean ~6.69 (2026-10-15 data); bands UNCHANGED: <5 danger 
 2026-10-15 are v9.1 (trend charts mark the switch). `confidence` field per country
 (score-adjacent "limited data" UI flag below 0.4).
 
+## Advisory safeguards: "no evidence is not level 1"
+
+Incident 2026-12-12..18: um.dk answered 200 to every slug with pages that were not its travel
+guides, the Danish parser read "no tier" as level 1, and Denmark was published as "normal
+precautions" for 247 countries; the per-source floor then took 247 as its high-water mark and
+restored the fabricated rows for six days. Four rules came out of it:
+- **Parsers fail closed.** A parser returns `null` (skip the country) unless the page positively
+  shows a level, level 1 included. Never add a "nothing matched, so 1" default (dk:
+  `classifyDkPage`, no: `normalizeNoLevel`). Older `return 1` defaults remain; on 2026-12-18
+  ee, pt, cz, uk and ie were still fail-open on a garbage 200 page (only the quarantine and the
+  surge check stand behind them). Flipping one changes published levels: it is a data revision.
+- **The floor is two-sided** (`fetchers/source-floor.ts`): the high-water mark counts only rows
+  fetched that day (never restored ones), a restore copies only such rows, and a coverage surge
+  (more than 1.5x the 14-day best + 10, at least 95% level 1, `fetchers/source-surge.ts`) is
+  discarded at fetch.
+- **Known-bad issuer-days** go in `fetchers/advisory-invalidations.ts` (per issuer, inclusive
+  dates), not in the global `DATA_REVISION_SINCE`, which would discard every issuer's caches.
+- **Quarantine** (`src/pipeline/advisory-quality/`, pipeline Stage 2b, before scoring): an issuer
+  reporting level <= 1 on 10+ countries where at least 4 other governments have a median >= 3
+  (highest peer set aside), or on 5+ that are at least 75% of the dangerous countries it covers
+  (small issuers), is stripped for the day from the info/parsed files, the scored data
+  and so the pages; `data/raw/<date>/advisories-quarantine.json` records it. More than 3 issuers
+  at once fails the run. `scripts/check-advisory-quality.ts` uses the same module and is a
+  **blocking** step of the workflow (also fails when that report is missing); a quarantine day
+  is published without the issuer and notified as a warning, never as plain OK. Healthy
+  issuers peak at 4 contradictions (uk); thresholds live only in `advisory-quality/`.
+
 ## Daily news ("safety movers") + newsletter
 
 - Pipeline Stage 7 (`src/pipeline/news/engine.ts`, non-fatal) diffs the two latest score

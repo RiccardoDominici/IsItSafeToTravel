@@ -2,6 +2,7 @@ import type { FetchResult, RawSourceData, RawIndicator, AdvisoryInfo } from '../
 import type { AdvisoryInfoMap } from './advisories.js';
 import { enforcePerSourceFloors } from './source-floor.js';
 import { dropSelfAdvisoriesLogged } from './advisory-self.js';
+import { stripInvalidatedLogged, stripInvalidatedFromCache, cacheDateOfPath } from './advisory-invalidations.js';
 import { writeJson, readJson, getRawDir, findLatestCached } from '../utils/fs.js';
 import { getCountryByName, getCountryByIso2, getCountryByIso3, COUNTRIES, sourceName } from '../config/countries.js';
 import {
@@ -328,15 +329,33 @@ export function extractDkLevel($: ReturnType<typeof cheerio.load>): UnifiedLevel
   });
 
   if (tiers.length === 0) {
-    // A real, dated guidance page (caller already excluded the "no guidance
-    // published" case) with literally no advisory box: DK's own baseline.
-    // Every sampled country WITH a guidance page carried at least one tier
-    // live (2026-09-25) — this is a defensive fallback, not an observed case.
-    return 1;
+    // No tier box is NO EVIDENCE, never level 1. Until 2026-12-18 this returned 1 as a
+    // "defensive fallback, not an observed case"; on 2026-12-12 um.dk answered 200 to all
+    // 248 slugs with pages that were not travel guides and every one of them became
+    // "normal precautions" (247 rows, Ukraine and Myanmar included). Every real guidance
+    // page carries at least one tier, so a page without one is not a guidance page.
+    return null;
   }
 
   const wholeCountryTier = tiers.find((t) => t.wholeCountry);
   return wholeCountryTier ? normalizeDkTier(wholeCountryTier.modifier) : 2;
+}
+
+/** um.dk's soft-200 page for a country it publishes no guidance for. */
+const DK_NO_GUIDANCE = 'Vi har ingen rejsevejledning';
+
+/**
+ * The whole decision for one um.dk response body: a level only when the page is a travel
+ * guide showing a tier. Null (skip the country) for the "no guidance" stub, and for anything
+ * else that is not a guide: an error page, a bot challenge, an empty shell, another page
+ * served under the guide's URL.
+ */
+export function classifyDkPage(html: string): UnifiedLevel | null {
+  const $ = cheerio.load(html);
+  // An absence of data, not a safety statement (confirmed live 2026-09-25 for Afghanistan,
+  // Burundi, Burkina Faso, Bahrain, Belarus, Cuba, Eritrea, Haiti among others).
+  if ($('body').text().includes(DK_NO_GUIDANCE)) return null;
+  return extractDkLevel($);
 }
 
 async function fetchDkAdvisories(
@@ -384,17 +403,7 @@ async function fetchDkAdvisories(
 
         if (!r.ok) return;
 
-        const html = await r.text();
-        const $ = cheerio.load(html);
-
-        // um.dk serves a soft-200 "Vi har ingen rejsevejledning for X" page
-        // for countries it has not published guidance for at all (confirmed
-        // live 2026-09-25 for Afghanistan, Burundi, Burkina Faso, Bahrain,
-        // Belarus, Cuba, Eritrea, Haiti among others) — that is an absence
-        // of data, not a safety statement, and must not become a level.
-        if ($('body').text().includes('Vi har ingen rejsevejledning')) return;
-
-        const level = extractDkLevel($);
+        const level = classifyDkPage(await r.text());
         if (level === null) return;
 
         indicators.push({
@@ -1270,6 +1279,12 @@ export async function fetchTier2bAdvisories(date: string): Promise<FetchResult> 
         console.warn(`[ADVISORIES-T2B] Using cached data from ${cached}`);
         // A cache written before the I51 fix can still hold a ministry's page about its own country.
         dropSelfAdvisoriesLogged('[ADVISORIES-T2B]', cachedData.indicators, {});
+        // Known-bad issuer-days must not come back through this wholesale copy
+        // (advisory-invalidations.ts): it bypasses the per-source floor.
+        stripInvalidatedLogged(
+          '[ADVISORIES-T2B]', cached, cachedData.indicators,
+          readJson<AdvisoryInfoMap>(cached.replace('-parsed.json', '-info.json')),
+        );
         writeJson(join(rawDir, 'advisories-tier2b-parsed.json'), cachedData);
         const cachedInfoPath = cached.replace(
           'advisories-tier2b-parsed.json',
@@ -1277,6 +1292,7 @@ export async function fetchTier2bAdvisories(date: string): Promise<FetchResult> 
         );
         const cachedInfo = readJson<AdvisoryInfoMap>(cachedInfoPath);
         if (cachedInfo) {
+          stripInvalidatedFromCache(cacheDateOfPath(cached) ?? '', [], cachedInfo);
           dropSelfAdvisoriesLogged('[ADVISORIES-T2B]', [], cachedInfo);
           writeJson(join(rawDir, 'advisories-tier2b-info.json'), cachedInfo);
         }
