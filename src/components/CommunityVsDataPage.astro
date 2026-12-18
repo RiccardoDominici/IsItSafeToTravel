@@ -19,6 +19,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import CommunityGapCard from './CommunityGapCard.astro';
 import { loadLatestScores, getLocalizedCountryName } from '../lib/scores';
+import { eligibleCommunityRankings, isCommunityVsDataIndexable } from '../lib/community-vs-data';
 import { formatSigned, formatTenths } from '../lib/display-number';
 import { loadAllSentiment, MIN_ORIGIN_FLOOR, MIN_VOTE_FLOOR, pickVoteNextSuggestions } from '../lib/sentiment';
 import { selectPillarExtremes } from '../lib/pillar-extremes';
@@ -38,9 +39,10 @@ const c = communityVsDataCopy[lang];
 const siteUrl = 'https://isitsafetotravel.org';
 
 const countries = loadLatestScores();
-const countryByIso3 = new Map(countries.map((co) => [co.iso3, co]));
-// Only countries whose community reading is active (>= 30 votes from >= 3 origins, SPEC §5) rank here.
-const sentimentEntries = loadAllSentiment().filter((s) => s.status === 'active');
+// Only countries whose community reading is active (>= 30 votes from >= 3 origins, SPEC §5) and that
+// have an official score rank here. Eligibility and the noindex threshold live in src/lib/community-vs-data.ts,
+// shared with the sitemap filter in astro.config.mjs.
+const rankings = eligibleCommunityRankings(countries, loadAllSentiment());
 
 /** Signed gap in the page language's format, U+2212 minus (never a bare hyphen), as on the community block. */
 const signedGap = (n: number): string => formatSigned(n, 1, lang);
@@ -65,21 +67,15 @@ interface RankedEntry {
   driverText: string;
 }
 
-const ranked: RankedEntry[] = sentimentEntries
-  .map((s): RankedEntry | null => {
-    const country = countryByIso3.get(s.iso3);
-    if (!country) return null; // sentiment references a country absent from today's snapshot (defensive, shouldn't happen)
-    // A grey country (score null, SPEC §4) has no official number to compare against: never ranked.
-    if (typeof country.score !== 'number') return null;
-
-    // "Our score" always comes from TODAY's live snapshot, never a score copied into the
-    // sentiment file (the community file stores none) -- so this
-    // page and the linked country page's ScoreHero always show the identical
-    // number, even on the rare day Stage 6 fails non-fatally and keeps a stale
-    // sentiment file (src/pipeline/run.ts, "keeping last-known data/sentiment/
-    // latest.json"). The gap is recomputed against that same live value, so the
-    // two bars and the chip below are always internally consistent.
-    const official = country.score;
+// "Our score" always comes from TODAY's live snapshot, never a score copied into the
+// sentiment file (the community file stores none) -- so this
+// page and the linked country page's ScoreHero always show the identical
+// number, even on the rare day Stage 6 fails non-fatally and keeps a stale
+// sentiment file (src/pipeline/run.ts, "keeping last-known data/sentiment/
+// latest.json"). The gap is recomputed against that same live value, so the
+// two bars and the chip below are always internally consistent.
+const ranked: RankedEntry[] = rankings
+  .map(({ entry: s, country, official }): RankedEntry => {
     const community = s.perceived;
     const gap = community - official;
 
@@ -101,7 +97,6 @@ const ranked: RankedEntry[] = sentimentEntries
       driverText,
     };
   })
-  .filter((e): e is RankedEntry => e !== null)
   // Largest positive gap (community feels safer) first, down to the most negative.
   .sort((a, b) => b.gap - a.gap);
 
@@ -110,9 +105,9 @@ const hasEntries = ranked.length > 0;
 // says how many votes a country has). A total would give one away whenever a single country is
 // ranked, which is the case today. Being listed already says "enough votes".
 const isShortList = ranked.length < 10; // brief's threshold for the "more countries are joining" CTA block
-// Thin-page guard: a 1-2 row ranking is not a page worth indexing. Rule lives
-// here (not just in copy) -- scripts/validate-seo.ts asserts it stays wired up.
-const shouldNoindex = ranked.length < 3;
+// Thin-page guard: a 1-2 row ranking is not a page worth indexing. The threshold lives in
+// src/lib/community-vs-data.ts (shared with the sitemap filter); scripts/validate-seo.ts asserts it stays wired up.
+const shouldNoindex = !isCommunityVsDataIndexable(ranked.length);
 
 // Headline: the single largest ABSOLUTE gap, whichever direction. `ranked` is
 // already sorted descending by signed gap, so it's always one of the two ends

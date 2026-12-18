@@ -49,7 +49,7 @@ const formId = `newsletter-${Math.random().toString(36).slice(2, 8)}`;
     />
 
     <div class="mt-3 flex flex-col sm:flex-row gap-2">
-      <label class="sr-only" for={`${formId}-email`}>{t('newsletter.placeholder' as any)}</label>
+      <label class="sr-only" for={`${formId}-email`}>{t('newsletter.emailLabel' as any)}</label>
       <input
         id={`${formId}-email`}
         type="email"

@@ -18,6 +18,7 @@ import {
 } from "../src/lib/seo.js";
 import { SOURCE_COUNT_DISPLAY, OTHER_SOURCE_COUNT_DISPLAY } from "../src/lib/site-stats.js";
 import { getAllIssuerCoverage, getIssuerIso3, MIN_ISSUER_COVERAGE } from "../src/lib/advisory-views.js";
+import { COMMUNITY_VS_DATA_MIN_RANKED } from "../src/lib/community-vs-data.js";
 import type { ScoredCountry } from "../src/pipeline/types.js";
 import { analyzeRedirects, formatRedirectIssue } from "./lib/cloudflare-redirects.js";
 
@@ -1456,11 +1457,10 @@ function validateNewsPages() {
 // =====================================================================
 // /community-vs-data/: ranks every country with enough sentiment votes by the
 // gap between our score and community sentiment (CommunityVsDataPage.astro).
-// Thin-page guard: fewer than 3 ranked countries must noindex
-// (VISIBILITY-BRIEF-COMMON.md) -- both directions of that rule are asserted
-// here, kept in sync with the identical `ranked.length < 3` check in
-// CommunityVsDataPage.astro (the source of truth; this just guards against
-// the two drifting apart).
+// Thin-page guard: fewer than COMMUNITY_VS_DATA_MIN_RANKED (3) ranked countries
+// must noindex (VISIBILITY-BRIEF-COMMON.md) -- both directions of that rule are
+// asserted here. The threshold lives in src/lib/community-vs-data.ts, shared by
+// CommunityVsDataPage.astro and the sitemap filter in astro.config.mjs.
 
 function validateCommunityVsDataPage() {
   console.log("\n--- Community vs Data Page ---");
@@ -1508,9 +1508,9 @@ function validateCommunityVsDataPage() {
 
     // Whichever side of the 3-country line today's live data happens to land
     // on, only the matching direction of the rule is asserted.
-    if (numberOfItems >= 0 && numberOfItems < 3) {
-      check(`community-vs-data(${label}): noindex below 3 ranked countries (today: ${numberOfItems})`, isNoindexed);
-    } else if (numberOfItems >= 3) {
+    if (numberOfItems >= 0 && numberOfItems < COMMUNITY_VS_DATA_MIN_RANKED) {
+      check(`community-vs-data(${label}): noindex below ${COMMUNITY_VS_DATA_MIN_RANKED} ranked countries (today: ${numberOfItems})`, isNoindexed);
+    } else if (numberOfItems >= COMMUNITY_VS_DATA_MIN_RANKED) {
       check(`community-vs-data(${label}): indexable at 3+ ranked countries (today: ${numberOfItems})`, !isNoindexed);
     }
   }
@@ -1769,6 +1769,108 @@ function validateVisibilityPagesFreshness() {
 }
 
 // =====================================================================
+// 13. BUILT-PAGE GUARDS (audit 2026-12-18, points 2-4)
+// Run over every rendered HTML page or every sitemap entry, not a sample.
+// =====================================================================
+
+/** Every built index.html under dist/client. */
+function listBuiltHtml(): string[] {
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name === "index.html") files.push(full);
+    }
+  };
+  walk(DIST);
+  return files;
+}
+
+// Google Dataset rule: description 50-5000 characters (audit point 2, zh 36-49 chars).
+function validateAllDatasetDescriptions() {
+  console.log("\n--- Dataset descriptions: 50-5000 chars on every built page ---");
+  const MIN = 50;
+  const MAX = 5000;
+  let datasetNodes = 0;
+  const bad: string[] = [];
+  for (const file of listBuiltHtml()) {
+    for (const node of extractGraphNodes(readHtml(file))) {
+      if (!nodeHasType(node, "Dataset")) continue;
+      datasetNodes++;
+      const desc = typeof node.description === "string" ? node.description : "";
+      const len = [...desc].length;
+      if (len < MIN || len > MAX) bad.push(`${path.relative(DIST, file)} (${len} chars)`);
+    }
+  }
+  check(
+    `dataset descriptions: every Dataset node has ${MIN}-${MAX} chars (${datasetNodes} nodes checked)`,
+    datasetNodes > 0 && bad.length === 0,
+    bad.length ? `${bad.length} bad, e.g. ${bad.slice(0, 5).join("; ")}` : "no Dataset node found",
+  );
+}
+
+// Cloudflare Email Obfuscation turns any "name@domain" text into a /cdn-cgi/l/email-protection
+// link (audit point 3). The newsletter form's <label> must therefore carry no '@'.
+function validateNewsletterLabels() {
+  console.log("\n--- Newsletter form labels: no '@' in label text ---");
+  let forms = 0;
+  const bad: string[] = [];
+  for (const file of listBuiltHtml()) {
+    const html = readHtml(file);
+    for (const form of html.matchAll(/<form\b[^>]*\bnewsletter-signup\b[\s\S]*?<\/form>/gi)) {
+      forms++;
+      const labels = [...form[0].matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/gi)].map((m) => m[1]);
+      if (labels.length === 0 || labels.some((text) => text.includes("@"))) {
+        bad.push(`${path.relative(DIST, file)} (${labels.length} labels)`);
+      }
+    }
+  }
+  check(
+    `newsletter labels: forms found and no label contains '@' (${forms} forms checked)`,
+    forms > 0 && bad.length === 0,
+    bad.length ? `${bad.length} bad, e.g. ${bad.slice(0, 5).join("; ")}` : "no newsletter form found",
+  );
+}
+
+// Every URL listed in a built sitemap must be indexable: no robots noindex (audit point 4).
+function validateSitemapNoindex() {
+  console.log("\n--- Sitemap URLs: no robots noindex ---");
+  const sitemapFiles = fs
+    .readdirSync(DIST)
+    .filter((f) => /^sitemap-(?!index\.xml$).*\.xml$/.test(f));
+  const urls: string[] = [];
+  for (const f of sitemapFiles) {
+    for (const m of readHtml(path.join(DIST, f)).matchAll(/<loc>([^<]+)<\/loc>/g)) urls.push(m[1]);
+  }
+  check(`sitemap: URLs listed in built sitemaps (${urls.length})`, urls.length > 0);
+
+  const offenders: string[] = [];
+  let missing = 0;
+  for (const loc of urls) {
+    const pathname = new URL(loc).pathname;
+    const file = path.join(DIST, pathname, pathname.endsWith("/") ? "index.html" : "");
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      missing++;
+      continue;
+    }
+    const noindex = [...readHtml(file).matchAll(/<meta\b[^>]*name=["']robots["'][^>]*>/gi)].some((m) =>
+      /noindex/i.test(m[0]),
+    );
+    if (noindex) offenders.push(pathname);
+  }
+  check(
+    `sitemap: no listed URL has a robots noindex meta (${urls.length - missing} checked)`,
+    offenders.length === 0,
+    `${offenders.length} noindex, e.g. ${offenders.slice(0, 5).join(", ")}`,
+  );
+  check(
+    `sitemap: every listed URL has a built page (${missing} missing)`,
+    missing === 0,
+  );
+}
+
+// =====================================================================
 // MAIN
 // =====================================================================
 
@@ -1802,6 +1904,9 @@ function main() {
   validateTravelSafetyIndexPage();
   validateGovernmentAdvisoriesPages();
   validateVisibilityPagesFreshness();
+  validateAllDatasetDescriptions();
+  validateNewsletterLabels();
+  validateSitemapNoindex();
 
   // Summary
   console.log("\n========================================");

@@ -7,6 +7,8 @@ import { buildLastmodMap } from './src/lib/lastmod';
 import { routes } from './src/i18n/ui';
 import { loadLatestScores } from './src/lib/scores';
 import { getAllIssuerCoverage, getIssuerIso3, MIN_ISSUER_COVERAGE } from './src/lib/advisory-views';
+import { loadAllSentiment } from './src/lib/sentiment';
+import { eligibleCommunityRankings, isCommunityVsDataIndexable } from './src/lib/community-vs-data';
 
 // Smart lastmod (only updates when displayed content actually changes) — shared
 // with the country page templates via src/lib/lastmod.ts so JSON-LD dateModified
@@ -42,6 +44,15 @@ const insufficientDataIssuerIso3s = new Set(
   getAllIssuerCoverage(loadLatestScores())
     .filter((c) => c.total < MIN_ISSUER_COVERAGE)
     .map((c) => (getIssuerIso3(c.code) ?? c.code).toLowerCase()),
+);
+
+// /community-vs-data/ is noindex below the ranking threshold (CommunityVsDataPage.astro uses the same
+// src/lib/community-vs-data.ts rule), so it is kept out of the sitemap while that holds and returns
+// by itself once enough countries rank. Computed once: the count does not depend on locale.
+/** @type {Set<string>} */
+const communityVsDataSlugs = new Set(Object.values(routes).map((r) => r['community-vs-data']));
+const communityVsDataIndexable = isCommunityVsDataIndexable(
+  eligibleCommunityRankings(loadLatestScores(), loadAllSentiment()).length,
 );
 
 /** @param {string} url */
@@ -82,6 +93,9 @@ export default defineConfig({
         // Exclude below-threshold issuer pages (noindex fallback, see above)
         const issuerIso3 = getGovAdvisoryIssuerIso3FromUrl(page);
         if (issuerIso3 && insufficientDataIssuerIso3s.has(issuerIso3)) return false;
+        // Exclude /{lang}/{community-vs-data}/ while it is noindex (too few ranked countries)
+        const segments = new URL(page).pathname.split('/').filter(Boolean);
+        if (segments.length === 2 && communityVsDataSlugs.has(segments[1]) && !communityVsDataIndexable) return false;
         return true;
       },
       serialize(item) {

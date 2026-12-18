@@ -546,7 +546,7 @@ const datasetDescriptionsGrey: Record<Lang, (name: string) => string> = {
   es: (n) => `Datos de seguridad de viaje para ${n}: avisos de viaje gubernamentales y los pocos indicadores disponibles. Datos parciales, por lo que no se publica una puntuación oficial.`,
   fr: (n) => `Données de sécurité voyage pour ${n} : avis gouvernementaux aux voyageurs et les rares indicateurs disponibles. Données partielles, donc aucun score officiel n'est publié.`,
   pt: (n) => `Dados de segurança de viagem para ${n}: alertas de viagem governamentais e os poucos indicadores disponíveis. Dados parciais, por isso não há pontuação oficial publicada.`,
-  zh: (n) => `${n}的旅行安全数据：政府旅行警告及少量可用指标。数据不完整，因此不发布官方安全评分。`,
+  zh: (n) => `${n}的旅行安全数据：政府旅行警告及为数不多的可用指标，覆盖范围有限。数据不完整，因此不发布官方安全评分。本数据集免费开放查阅。`,
   de: (n) => `Reisesicherheitsdaten für ${n}: staatliche Reisehinweise und die wenigen verfügbaren Indikatoren. Unvollständige Datenlage, daher keine offizielle Sicherheitsbewertung.`,
 };
 
@@ -1274,7 +1274,7 @@ const siteDatasetDescriptions: Record<Lang, (count: number) => string> = {
   es: (n) => `Puntuaciones de seguridad para ${n} países y territorios, recalculadas a diario a partir de avisos gubernamentales, datos sanitarios, indicadores de conflicto y datos de riesgos naturales.`,
   fr: (n) => `Scores de sécurité pour ${n} pays et territoires, recalculés chaque jour à partir des avis gouvernementaux, de données sanitaires, d'indicateurs de conflit et de données sur les risques naturels.`,
   pt: (n) => `Pontuações de segurança para ${n} países e territórios, recalculadas diariamente a partir de alertas governamentais, dados de saúde, indicadores de conflito e dados de riscos naturais.`,
-  zh: (n) => `${n}个国家和地区的安全评分，每日根据政府旅行警告、卫生数据、冲突指标和自然灾害数据重新计算。`,
+  zh: (n) => `${n}个国家和地区的安全评分，每日根据政府旅行警告、卫生数据、冲突指标和自然灾害数据重新计算，供出行前参考，免费开放查阅。`,
   de: (n) => `Sicherheitswerte für ${n} Länder und Gebiete, täglich neu berechnet aus staatlichen Reisehinweisen, Gesundheitsdaten, Konfliktindikatoren und Daten zu Naturgefahren.`,
 };
 
@@ -1397,7 +1397,7 @@ const methodologyDatasetDescriptions: Record<Lang, (count: number) => string> = 
   es: (n) => `Puntuaciones de seguridad compuestas para ${n} países y territorios, recalculadas a diario a partir de ${SOURCE_COUNT_DISPLAY} fuentes públicas.`,
   fr: (n) => `Scores de sécurité composites pour ${n} pays et territoires, recalculés chaque jour à partir de ${SOURCE_COUNT_DISPLAY} sources publiques.`,
   pt: (n) => `Pontuações de segurança compostas para ${n} países e territórios, recalculadas diariamente a partir de ${SOURCE_COUNT_DISPLAY} fontes públicas.`,
-  zh: (n) => `${n}个国家和地区的综合安全评分，每日根据${SOURCE_COUNT_DISPLAY}个公开数据来源重新计算。`,
+  zh: (n) => `${n}个国家和地区的综合安全评分，每日根据${SOURCE_COUNT_DISPLAY}个公开数据来源重新计算，涵盖冲突、犯罪、健康、治理和自然灾害，免费开放查阅。`,
   de: (n) => `Zusammengesetzte Sicherheitswerte für ${n} Länder und Gebiete, täglich neu berechnet aus ${SOURCE_COUNT_DISPLAY} öffentlichen Datenquellen.`,
 };
 
