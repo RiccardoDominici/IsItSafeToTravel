@@ -120,9 +120,11 @@ restored the fabricated rows for six days. Four rules came out of it:
   page" (null) are different answers: since 2026-12-19 ee, ie, cz, pt, se and uk need the page's
   identity (template marker plus the requested URL in the page's own canonical / og:url / menu)
   and the issuer's advisory section (`fetchers/advisory-page-{ee,ie,cz,pt,se}.ts`,
-  `parseUkResponse`); kr skips a name with no level wording. Still fail-open, all on sources
-  that deliver nothing today: `normalizeHrLevel`, `normalizeCnLevel`, `normalizeFiLevel`,
-  `normalizeArAlert` (ar is live: 2 rows). Close them before reviving the source. Flipping a
+  `parseUkResponse`); kr skips a name with no level wording. `normalizeCnLevel` and `normalizeFiLevel`
+  now return null too (2026-12-19). `normalizeArAlert` still ends in `return 1`, but its caller
+  (`advisories-tier2b.ts`) discards level 1, so it cannot publish one (ar is live: 2 rows).
+  `normalizeHrLevel` still ends in `return 1` and has no caller at all (its import in
+  `advisories-tier2b.ts` is unused), so close it before reviving the source. Flipping a
   parser changes published levels: it is a data revision.
 - **Known-unavailable sources** live in `src/pipeline/config/unavailable-issuers.ts` (fi, no, sk,
   ph, pt, in, cn, ro on 2026-12-19, each with date and reason; kr and hr have never produced a

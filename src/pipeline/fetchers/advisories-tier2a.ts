@@ -832,6 +832,8 @@ async function fetchFiAdvisories(
     if (!country) return;
 
     const level = normalizeFiLevel(parentText);
+    // Cheerio each(): plain return moves to the next link; the row has no level wording, so skip it.
+    if (level === null) return;
 
     indicators.push({
       countryIso3: country.iso3,

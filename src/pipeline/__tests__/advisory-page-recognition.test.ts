@@ -5,7 +5,7 @@ import { classifyIePage } from '../fetchers/advisory-page-ie.js';
 import { classifyCzPage } from '../fetchers/advisory-page-cz.js';
 import { classifyPtPage } from '../fetchers/advisory-page-pt.js';
 import { isUkTravelAdviceDocument, parseUkResponse } from '../fetchers/advisories-uk.js';
-import { normalizeSeLevel } from '../normalize/advisory-levels.js';
+import { normalizeCnLevel, normalizeFiLevel, normalizeSeLevel } from '../normalize/advisory-levels.js';
 import { SE_INDEX_URL, classifySePage, parseSeIndex, seAdviceLevel } from '../fetchers/advisory-page-se.js';
 
 /**
@@ -316,5 +316,36 @@ describe('Sweden: index and country pages (regeringen.se/ud-avrader)', () => {
         '<h2>Föregående avrådan för Venezuela</h2><p>UD avråder från alla resor till Venezuela.</p>',
     );
     assert.equal(classifySePage(page, SE_URL, 'Venezuela'), 3);
+  });
+});
+
+// --- China and Finland: no level wording is null -------------------------------------------
+
+describe('China: normalizeCnLevel', () => {
+  it('text with no level wording is null, never level 1', () => {
+    assert.equal(normalizeCnLevel('关于近期航班的通知'), null);
+    assert.equal(normalizeCnLevel(''), null);
+  });
+  it('each level phrase gives its level', () => {
+    assert.equal(normalizeCnLevel('提醒：暂勿前往某地区'), 4);
+    assert.equal(normalizeCnLevel('谨慎前往某地区'), 3);
+    assert.equal(normalizeCnLevel('注意安全，某地区'), 2);
+  });
+});
+
+describe('Finland: normalizeFiLevel', () => {
+  it('text with no level wording is null, never level 1', () => {
+    assert.equal(normalizeFiLevel('Matkustustiedotteet ajantasalla'), null);
+    assert.equal(normalizeFiLevel(''), null);
+  });
+  it('each level phrase gives its level', () => {
+    assert.equal(normalizeFiLevel('Valta kaikkea matkustamista'), 4);
+    assert.equal(normalizeFiLevel('Valta tarpeetonta matkustamista'), 3);
+    assert.equal(normalizeFiLevel('Noudata erityistä varovaisuutta'), 2);
+  });
+  it('the normal-caution phrase is level 1, in Finnish or English', () => {
+    assert.equal(normalizeFiLevel('Noudata tavanomaista varovaisuutta'), 1);
+    assert.equal(normalizeFiLevel('Exercise normal caution'), 1);
+    assert.equal(normalizeFiLevel('Exercise normal precautions'), 1);
   });
 });

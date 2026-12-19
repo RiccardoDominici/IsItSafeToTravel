@@ -922,7 +922,8 @@ async function fetchCnAdvisories(
         if (!matchText.includes(cnName)) continue;
 
         const level = normalizeCnLevel(matchText);
-        if (level === 1) continue; // Skip "no advisory" level, not meaningful from alert text
+        // null: no level wording in the alert, skip it rather than read it as level 1.
+        if (level === null || level === 1) continue;
 
         // Only keep most recent advisory per country.
         const existing = countryLevels.get(iso3);

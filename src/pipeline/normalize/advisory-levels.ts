@@ -1370,7 +1370,7 @@ export function normalizeIeRating(rating: string): UnifiedLevel {
  * Normalize Finland (um.fi) advisory text to unified 1-4 scale.
  * Finnish text-based levels. Also matches English equivalents.
  */
-export function normalizeFiLevel(text: string): UnifiedLevel {
+export function normalizeFiLevel(text: string): UnifiedLevel | null {
   const lower = text.toLowerCase();
   // Finnish: Valta kaikkea matkustamista = Avoid all travel
   if (lower.includes('kaikkea matkustamista') || lower.includes('avoid all travel') || lower.includes('do not travel')) return 4;
@@ -1378,8 +1378,10 @@ export function normalizeFiLevel(text: string): UnifiedLevel {
   if (lower.includes('tarpeetonta matkustamista') || lower.includes('avoid') || lower.includes('non-essential')) return 3;
   // Finnish: Noudata erityista varovaisuutta = Exercise special caution
   if (lower.includes('erityist') || lower.includes('special caution') || lower.includes('increased caution')) return 2;
-  // Finnish: Noudata tavanomaista varovaisuutta = Exercise normal caution
-  return 1;
+  // Finnish: Noudata tavanomaista varovaisuutta = Exercise normal caution.
+  // Level 1 only when the text says so: a row with no level wording is null, not a calm country.
+  if (lower.includes('tavanomaista varovaisuutta') || lower.includes('normal caution') || lower.includes('normal precautions')) return 1;
+  return null;
 }
 
 /**
@@ -3010,11 +3012,12 @@ export function normalizeKrLevel(level: number): UnifiedLevel {
  * Normalize China (MFA) advisory text to unified 1-4 scale.
  * Chinese text patterns: "暂勿前往" (do not travel), "谨慎前往" (proceed with caution), etc.
  */
-export function normalizeCnLevel(text: string): UnifiedLevel {
+export function normalizeCnLevel(text: string): UnifiedLevel | null {
   if (text.includes('暂勿前往')) return 4;
   if (text.includes('谨慎前往')) return 3;
   if (text.includes('注意安全')) return 2;
-  return 1;
+  // No level 1 wording exists for this source, so a text without level wording is null.
+  return null;
 }
 
 /**
