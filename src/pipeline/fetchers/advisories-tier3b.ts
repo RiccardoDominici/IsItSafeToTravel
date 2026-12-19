@@ -7,7 +7,6 @@ import { writeJson, readJson, getRawDir, findLatestCached } from '../utils/fs.js
 import { getCountryByName, getCountryByIso2, getCountryByIso3, COUNTRIES, sourceName } from '../config/countries.js';
 import {
   normalizeChAssessment,
-  normalizeSeLevel,
   normalizeNoLevel,
   normalizeCzLevel,
   resolveHuAdvisoryLevel,
@@ -15,6 +14,9 @@ import {
 } from '../normalize/advisory-levels.js';
 import type { UnifiedLevel } from '../normalize/advisory-levels.js';
 import * as cheerio from 'cheerio';
+import { classifyCzPage } from './advisory-page-cz.js';
+import { classifyPtPage } from './advisory-page-pt.js';
+import { SE_INDEX_URL, SE_NAME_ISO3, classifySePage, parseSeIndex, seTitleNames } from './advisory-page-se.js';
 import { join } from 'node:path';
 
 // --- Common fetch headers ---
@@ -33,10 +35,9 @@ const CH_LEVEL_TEXT: Record<number, string> = {
 };
 
 const SE_LEVEL_TEXT: Record<number, string> = {
-  1: 'Normal saekerhetsstandard',
-  2: 'Iaktta stor foersiktighet',
-  3: 'UD avraader resor',
-  4: 'UD avraader alla resor',
+  2: 'UD avråder från resor till delar av landet',
+  3: 'UD avråder från icke nödvändiga resor',
+  4: 'UD avråder från alla resor',
 };
 
 const NO_LEVEL_TEXT: Record<number, string> = {
@@ -403,7 +404,8 @@ async function fetchChAdvisories(
 // Expected failure modes: Page redesign, content in Swedish only
 // =============================================================================
 
-async function fetchSeAdvisories(
+/** Exported for live verification from a throwaway script; `rawDir` is not written to. */
+export async function fetchSeAdvisories(
   rawDir: string,
   fetchedAt: string,
   currentYear: number,
@@ -412,51 +414,69 @@ async function fetchSeAdvisories(
   const advisoryInfo: AdvisoryInfoMap = {};
 
   try {
-    const response = await fetch(
-      'https://www.regeringen.se/uds-reseinformation/ud-avraader/',
-      {
-        signal: AbortSignal.timeout(30_000),
-        headers: FETCH_HEADERS,
-      },
-    );
-
+    // Repaired 2026-12-19: the section moved from /uds-reseinformation/ud-avraader/ (404) to
+    // /ud-avrader/. The index links to one page per advised-against country; the advice is
+    // read there (advisory-page-se.ts). No page, or no readable sentence, is no row.
+    const response = await fetch(SE_INDEX_URL, { signal: AbortSignal.timeout(30_000), headers: FETCH_HEADERS });
     if (!response.ok) {
       console.warn(`[ADVISORIES-T3B] SE: HTTP ${response.status}, no data available`);
       return { indicators, advisoryInfo };
     }
+    const links = parseSeIndex(await response.text());
+    if (links.length === 0) {
+      console.warn('[ADVISORIES-T3B] SE: the index page was not recognised or lists no country');
+      return { indicators, advisoryInfo };
+    }
 
-    const html = await response.text();
-    const $ = cheerio.load(html);
+    const unread: string[] = [];
+    await fetchBatch(
+      links,
+      async (link) => {
+        try {
+          const country = seTitleNames(link.name)
+            .map((n) => {
+              const iso3 = SE_NAME_ISO3[n.toLowerCase()];
+              return iso3 ? getCountryByIso3(iso3) : getCountryByName(n);
+            })
+            .find(Boolean);
+          if (!country) {
+            unread.push(`${link.name} (unknown name)`);
+            return;
+          }
+          const r = await fetch(link.url, { signal: AbortSignal.timeout(15_000), headers: FETCH_HEADERS });
+          await delay(150);
+          if (!r.ok) return;
+          const level = classifySePage(await r.text(), link.url, link.name);
+          if (level === null) {
+            unread.push(link.name);
+            return;
+          }
+          if (indicators.find((i) => i.countryIso3 === country.iso3)) return;
 
-    // Parse country entries from travel information page
-    $('a, li, h3, h4').each((_, el) => {
-      const text = $(el).text().trim();
-      if (text.length < 3 || text.length > 50) return;
-
-      const country = matchCountry(text, SWEDISH_NAMES);
-      if (!country) return;
-      if (indicators.find(i => i.countryIso3 === country.iso3)) return;
-
-      const parentText = $(el).closest('li, div, section, article, p').text();
-      const level = normalizeSeLevel(parentText);
-
-      indicators.push({
-        countryIso3: country.iso3,
-        indicatorName: 'advisory_level_se',
-        value: level,
-        year: currentYear,
-        source: 'advisories_se',
-        fetchedAt,
-      });
-
-      if (!advisoryInfo[country.iso3]) advisoryInfo[country.iso3] = {};
-      advisoryInfo[country.iso3].se = {
-        level,
-        text: SE_LEVEL_TEXT[level] || `Level ${level}`,
-        source: 'Sweden UD',
-        url: 'https://www.regeringen.se/uds-reseinformation/ud-avraader/',
-      };
-    });
+          indicators.push({
+            countryIso3: country.iso3,
+            indicatorName: 'advisory_level_se',
+            value: level,
+            year: currentYear,
+            source: 'advisories_se',
+            fetchedAt,
+          });
+          if (!advisoryInfo[country.iso3]) advisoryInfo[country.iso3] = {};
+          advisoryInfo[country.iso3].se = {
+            level,
+            text: SE_LEVEL_TEXT[level] || `Level ${level}`,
+            source: 'Sweden UD',
+            url: link.url,
+          };
+        } catch {
+          // one page failed: skip it, never guess
+        }
+      },
+      3,
+    );
+    if (unread.length > 0) {
+      console.warn(`[ADVISORIES-T3B] SE: ${unread.length} pages not read, skipped: ${unread.join(', ')}`);
+    }
   } catch {
     console.warn('[ADVISORIES-T3B] SE: regeringen.se unavailable, returning empty result');
   }
@@ -786,6 +806,7 @@ async function fetchCzAdvisories(
     }
 
     // Step 2: crawl each country's cestovani page, <=3 concurrent (rule 4).
+    let unrecognised = 0;
     await fetchBatch(
       links,
       async (link) => {
@@ -797,15 +818,18 @@ async function fetchCzAdvisories(
           if (!response.ok) return;
 
           const html = await response.text();
-          const $ = cheerio.load(html);
-          const warningLinks = $('#varovani .article_list_varovani a')
-            .map((_, el) => $(el).attr('href'))
-            .get()
-            .filter((href): href is string => Boolean(href));
+          // null = not positively this country's page, or a warning section that states
+          // neither "no warning" nor a warning (advisory-page-cz.ts). Never level 1 by default.
+          const verdict = classifyCzPage(html, new URL(link.url).pathname);
+          if (verdict === null) {
+            unrecognised++;
+            return;
+          }
+          const warningLinks = verdict.kind === 'warnings' ? verdict.links : [];
 
           if (warningLinks.length === 0) {
-            // No "Aktuální doporučení a varování" section at all -- MZV's own
-            // comprehensive-per-country baseline, not a skip (see header comment).
+            // The section carries MZV's own "no current notice or warning" sentence
+            // (verdict.kind === 'calm'): a positive statement, not an absence.
             indicators.push({
               countryIso3: country.iso3,
               indicatorName: 'advisory_level_cz',
@@ -870,6 +894,9 @@ async function fetchCzAdvisories(
       },
       3,
     );
+    if (unrecognised > 0) {
+      console.warn(`[ADVISORIES-T3B] CZ: ${unrecognised} pages were not a readable country page, skipped`);
+    }
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.warn(`[ADVISORIES-T3B] CZ: mzv.gov.cz unavailable (${msg}), returning empty result`);
@@ -1131,52 +1158,6 @@ function parsePtUpdatedAt(text: string): string | undefined {
   return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
 }
 
-const PT_AVISOS_START = /^avisos?\b/i;
-const PT_SECTION_END = /^(app registo viajante|informa[cç][aã]o geral|contactos)/i;
-
-/**
- * Extract just the "Avisos" (warnings) section of a country page, not the
- * whole `.com-content-article__body`. The full body also contains an
- * encyclopedic "Informação geral" section (climate, customs/drug-law notes,
- * neighbouring-country context, ...) that reuses the same "desaconselh*"
- * vocabulary for unrelated topics -- e.g. Mexico's page calls psychotropic
- * substances "fortemente desaconselhada" and separately describes a
- * Guatemala border problem as "desaconselhável", neither of which is about
- * whether to travel to Mexico. Scoping to the Avisos section (bounded by the
- * "APP REGISTO VIAJANTE" boilerplate that follows it on every page) avoids
- * that cross-contamination; a page with no Avisos heading at all (common for
- * very safe countries, e.g. Italy/USA) legitimately returns "".
- */
-function extractPtAvisosText($: cheerio.CheerioAPI): string {
-  const body = $('.com-content-article__body');
-  const parts: string[] = [];
-  let collecting = false;
-  for (const el of body.children().toArray()) {
-    const text = $(el).text().trim();
-    if (!text) continue;
-    if (!collecting) {
-      if (PT_AVISOS_START.test(text)) collecting = true;
-      continue;
-    }
-    if (PT_SECTION_END.test(text)) break;
-    parts.push(text);
-  }
-  if (parts.length > 0) return parts.join(' ').replace(/\s+/g, ' ').trim();
-
-  // Fallback for pages where MNE bundles the disclaimer and the Avisos
-  // heading into one DOM node instead of separate paragraphs (seen on e.g.
-  // Russia's page) -- same idea, applied to the flattened text. The negative
-  // lookbehind keeps "pré-aviso" (advance notice, e.g. about transport
-  // strikes -- unrelated prose that happens to contain the substring) from
-  // being misread as the section heading.
-  const fullText = body.text().replace(/\s+/g, ' ').trim();
-  const m = fullText.match(/(?<!-)\bavisos?\b/i);
-  if (!m || m.index === undefined) return '';
-  const rest = fullText.slice(m.index + m[0].length);
-  const endMatch = rest.match(/app registo viajante|informa[cç][aã]o geral/i);
-  return (endMatch && endMatch.index !== undefined ? rest.slice(0, endMatch.index) : rest).trim();
-}
-
 function stripDiacritics(s: string): string {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
@@ -1289,6 +1270,7 @@ async function fetchPtAdvisories(
     }
 
     // Step 2: crawl each country page, <=3 concurrent (rule 4).
+    let unrecognised = 0;
     await fetchBatch(
       links,
       async (link) => {
@@ -1300,16 +1282,15 @@ async function fetchPtAdvisories(
           if (!response.ok) return;
 
           const html = await response.text();
-          const $ = cheerio.load(html);
-          const bodyText = $('.com-content-article__body').text().replace(/\s+/g, ' ').trim();
-          if (bodyText.length < 20) return; // page loaded but carries no content -- never guess
-
-          const avisosText = extractPtAvisosText($);
-          // No Avisos section at all is itself MNE's comprehensive-per-country
-          // "nothing to flag" baseline (confirmed on ITA/USA, which have full
-          // pages but skip straight to the boilerplate app-promo section) --
-          // level 1, not a skip.
-          const level = avisosText ? normalizePtLevel(avisosText) : 1;
+          // null = not positively this country's page (advisory-page-pt.ts). Level 1 only
+          // for the recognised ordinary layout with no Avisos section; never by default.
+          const verdict = classifyPtPage(html, link.url);
+          if (verdict === null) {
+            unrecognised++;
+            return;
+          }
+          const bodyText = verdict.bodyText;
+          const level = verdict.kind === 'avisos' ? normalizePtLevel(verdict.avisosText) : 1;
           if (level === null) return; // Avisos section present but unreadable -- never guess
 
           const updatedAt = parsePtUpdatedAt(bodyText);
@@ -1341,6 +1322,9 @@ async function fetchPtAdvisories(
       },
       3,
     );
+    if (unrecognised > 0) {
+      console.warn(`[ADVISORIES-T3B] PT: ${unrecognised} pages were not a readable country page, skipped`);
+    }
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.warn(`[ADVISORIES-T3B] PT: portaldascomunidades.mne.gov.pt unavailable (${msg}), returning empty result`);
@@ -1524,7 +1508,10 @@ export async function fetchTier3bAdvisories(date: string): Promise<FetchResult> 
       'se',
     ],
     // Measured minimums — small issuers must not false-positive daily.
-    floors: { ch: 8, cz: 0, hu: 0, se: 0, no: 0 }, // 0 = never produced data yet: monitor silently
+    // cz 100: about half of the 192-198 countries it has covered since 2026-09-25. An explicit
+    // minimum, because the relative floor has no history right after the rev-10 invalidation
+    // of its pre-fix days (advisory-invalidations.ts) and 0 would let a total failure pass.
+    floors: { ch: 8, cz: 100, hu: 0, se: 0, no: 0 }, // 0 = never produced data yet: monitor silently
     indicators: allIndicators,
     advisoryInfo: combinedAdvisoryInfo,
     errors,

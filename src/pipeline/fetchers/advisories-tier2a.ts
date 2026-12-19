@@ -8,13 +8,13 @@ import { getCountryByName, getCountryByIso2, getCountryByIso3, COUNTRIES, source
 import {
   extractFrTerritoryLevel,
   normalizeHkAlert,
-  normalizeIeRating,
   normalizeFiLevel,
   normalizeAtLevel,
   extractAtRestOfCountryLevel,
 } from '../normalize/advisory-levels.js';
 import type { UnifiedLevel } from '../normalize/advisory-levels.js';
 import * as cheerio from 'cheerio';
+import { classifyIePage } from './advisory-page-ie.js';
 import { join } from 'node:path';
 
 // --- Common fetch headers ---
@@ -729,14 +729,10 @@ async function fetchIeAdvisories(
         if (!response.ok) return;
 
         const html = await response.text();
-        const $ = cheerio.load(html);
-        // The "Security Status" badge heading -- verified as the single occurrence of
-        // this class on a fiche page (2026-09-25), so no risk of picking up an unrelated
-        // accordion (e.g. "Local Laws and Customs") elsewhere on the same page.
-        const ratingText = $('.accordion__title').first().text().trim();
-        if (!ratingText) return; // different page shape: no rating found, emit nothing
-
-        const level = normalizeIeRating(ratingText);
+        // null = not positively this country's fiche, or a rating outside the four the DFA
+        // publishes (advisory-page-ie.ts). Never level 1 by default.
+        const level = classifyIePage(html, url);
+        if (level === null) return;
 
         indicators.push({
           countryIso3: country.iso3,

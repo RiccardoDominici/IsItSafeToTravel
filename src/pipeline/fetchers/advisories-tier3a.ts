@@ -557,7 +557,9 @@ async function fetchKrAdvisories(
 
       // Try to determine level from parent/context
       const parentText = $(el).closest('div, section, table, ul').text().toLowerCase();
-      let level: UnifiedLevel = 1;
+      // No level wording next to the name is no evidence, not level 1: any page that lists
+      // country names (a menu, a search box) would otherwise read as 'normal' everywhere.
+      let level: UnifiedLevel | null = null;
 
       // Check for Korean level keywords in context
       if (parentText.includes('\uC5EC\uD589\uAE08\uC9C0') || parentText.includes('level 4') || parentText.includes('4\uB2E8\uACC4')) {
@@ -570,6 +572,7 @@ async function fetchKrAdvisories(
         level = 1;
       }
 
+      if (level === null) return;
       level = normalizeKrLevel(level);
 
       indicators.push({

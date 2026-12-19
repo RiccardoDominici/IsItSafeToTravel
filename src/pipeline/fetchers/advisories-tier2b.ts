@@ -13,12 +13,12 @@ import {
   normalizeRoLevel,
   normalizeRsLevel,
   extractRsSecuritySection,
-  normalizeEeLevel,
   normalizeHrLevel,
   normalizeArAlert,
 } from '../normalize/advisory-levels.js';
 import type { UnifiedLevel } from '../normalize/advisory-levels.js';
 import * as cheerio from 'cheerio';
+import { classifyEePage, eeDestinationUrl } from './advisory-page-ee.js';
 import { join } from 'node:path';
 
 // --- Common fetch headers ---
@@ -819,7 +819,25 @@ async function fetchRsAdvisories(
 // Sub-fetcher 6: Estonia (reisitargalt.vm.ee) -- HTML-14
 // =============================================================================
 
-async function fetchEeAdvisories(
+const delay = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+const EE_PAUSE_MS = 250;
+const EE_MAX_RETRY_AFTER_MS = 10_000;
+
+/** One destination page, paced, with a single retry when the site answers 429. */
+async function fetchEePage(url: string): Promise<Response | null> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await fetch(url, { signal: AbortSignal.timeout(15_000), headers: FETCH_HEADERS });
+    await delay(EE_PAUSE_MS);
+    if (r.status !== 429 || attempt === 1) return r;
+    const retryAfter = Number(r.headers.get('retry-after'));
+    const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 3000;
+    await delay(Math.min(waitMs, EE_MAX_RETRY_AFTER_MS));
+  }
+  return null;
+}
+
+/** Exported for live verification from a throwaway script; `rawDir` is not written to. */
+export async function fetchEeAdvisories(
   rawDir: string,
   fetchedAt: string,
   currentYear: number,
@@ -866,68 +884,31 @@ async function fetchEeAdvisories(
   });
 
   if (countryEntries.length === 0) {
-    console.warn('[ADVISORIES-T2B] EE: No country links found, trying English name slugs');
-
-    // Fallback: build slugs from English names and try a sample
-    const fallbackEntries = COUNTRIES.slice(0, 50).map(c => ({
-      slug: sourceName(c, 'en').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''),
-      url: `https://reisitargalt.vm.ee/sihtkoht/${sourceName(c, 'en').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}/`,
-      country: c,
-    }));
-
-    await fetchBatch(
-      fallbackEntries,
-      async (entry) => {
-        try {
-          const r = await fetch(entry.url, {
-            signal: AbortSignal.timeout(15_000),
-            headers: FETCH_HEADERS,
-          });
-          if (!r.ok) return;
-
-          const pageHtml = await r.text();
-          const level = normalizeEeLevel(pageHtml);
-
-          indicators.push({
-            countryIso3: entry.country.iso3,
-            indicatorName: 'advisory_level_ee',
-            value: level,
-            year: currentYear,
-            source: 'advisories_ee',
-            fetchedAt,
-          });
-
-          if (!advisoryInfo[entry.country.iso3]) advisoryInfo[entry.country.iso3] = {};
-          advisoryInfo[entry.country.iso3].ee = {
-            level,
-            text: EE_LEVEL_TEXT[level] || `Level ${level}`,
-            source: 'Estonian Ministry of Foreign Affairs',
-            url: entry.url,
-          };
-        } catch {
-          // Skip silently
-        }
-      },
-      3,
-    );
-
-    console.log(`[ADVISORIES-T2B] EE: ${indicators.length} countries (fallback slugs)`);
+    // No guessed-slug fallback: a listing without destination links means the site changed,
+    // and guessing URLs is how a catch-all 200 page becomes 50 fabricated rows.
+    console.warn('[ADVISORIES-T2B] EE: no destination links on the listing page, returning empty');
     return { indicators, advisoryInfo };
   }
 
-  // Batch-crawl per-country pages from listing
+  // Per-destination pages, 3 at a time. The site rate-limits (HTTP 429 on about a third of
+  // an unpaced crawl, measured 2026-12-18), so each request is followed by a short pause and
+  // a 429 is retried once after the server's Retry-After (capped).
+  let unrecognised = 0;
   await fetchBatch(
     countryEntries,
     async (entry) => {
       try {
-        const pageResponse = await fetch(entry.url, {
-          signal: AbortSignal.timeout(15_000),
-          headers: FETCH_HEADERS,
-        });
-        if (!pageResponse.ok) return;
+        const pageResponse = await fetchEePage(entry.url);
+        if (!pageResponse || !pageResponse.ok) return;
 
         const pageHtml = await pageResponse.text();
-        const level = normalizeEeLevel(pageHtml);
+        // null = not positively this destination's page, or a warning the parser cannot read
+        // (advisory-page-ee.ts). Never level 1 by default.
+        const level = classifyEePage(pageHtml, eeDestinationUrl(entry.slug));
+        if (level === null) {
+          unrecognised++;
+          return;
+        }
 
         indicators.push({
           countryIso3: entry.country.iso3,
@@ -952,6 +933,9 @@ async function fetchEeAdvisories(
     3,
   );
 
+  if (unrecognised > 0) {
+    console.warn(`[ADVISORIES-T2B] EE: ${unrecognised} responses were not a readable destination page, skipped`);
+  }
   console.log(`[ADVISORIES-T2B] EE: ${indicators.length} countries from reisitargalt.vm.ee`);
   return { indicators, advisoryInfo };
 }

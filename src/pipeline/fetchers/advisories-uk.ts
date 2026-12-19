@@ -126,16 +126,58 @@ export function ukWholeCountryVerdict(text: string, countryNames: readonly strin
 }
 
 /**
+ * Is this the gov.uk content-API document of the travel advice for `slug`?
+ *
+ * Until 2026-12-18 any JSON that parsed counted: a document without `alert_status` (an error
+ * envelope, a redirect stub, another content type) read as "no advice against travel",
+ * level 1. All 226 live documents carry every marker below (checked 2026-12-18):
+ *   - `document_type` and `schema_name` are "travel_advice";
+ *   - `base_path` is the path that was requested (another country's document is not this one);
+ *   - `details.alert_status` is an array (empty on calm countries: FCDO's own "no advice");
+ *   - `details.parts` holds the "warnings-and-insurance" part, where the advice is written.
+ */
+export function isUkTravelAdviceDocument(doc: Record<string, unknown>, slug: string): boolean {
+  if (doc.document_type !== 'travel_advice' || doc.schema_name !== 'travel_advice') return false;
+  if (doc.base_path !== `/foreign-travel-advice/${slug}`) return false;
+  const details = doc.details as Record<string, unknown> | undefined;
+  if (!details || !Array.isArray(details.alert_status)) return false;
+  const parts = details.parts;
+  if (!Array.isArray(parts)) return false;
+  return parts.some((p) => (p as { slug?: unknown } | null)?.slug === 'warnings-and-insurance');
+}
+
+/**
+ * parseUkAdvisory for a fetched response: null unless the document is positively the travel
+ * advice for `slug` (isUkTravelAdviceDocument). This is what the fetcher calls.
+ */
+export function parseUkResponse(
+  doc: unknown,
+  countryNames: readonly string[],
+  slug: string,
+): UkAdvisory | null {
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return null;
+  const record = doc as Record<string, unknown>;
+  if (!isUkTravelAdviceDocument(record, slug)) return null;
+  return parseUkAdvisory(record, countryNames);
+}
+
+/**
  * Level and label for one FCDO country document. `countryNames` are the names the page can
  * use for the country (ukTitleNames of FCDO's own title). An empty alert_status is FCDO's
- * own "no advice against travel", level 1, not a parse failure.
+ * own "no advice against travel", level 1, not a parse failure; that holds only for a
+ * document already recognised as travel advice (parseUkResponse). A status value outside
+ * the four known ones is a scale this parser does not know: null, never level 1.
  */
-export function parseUkAdvisory(doc: Record<string, unknown>, countryNames: readonly string[]): UkAdvisory {
+export function parseUkAdvisory(doc: Record<string, unknown>, countryNames: readonly string[]): UkAdvisory | null {
   const details = doc.details as Record<string, unknown> | undefined;
   const statuses = ((details?.alert_status ?? []) as unknown[]).map(String);
 
   let statusLevel = 1;
-  for (const status of statuses) statusLevel = Math.max(statusLevel, UK_ALERT_LEVEL[status] ?? 1);
+  for (const status of statuses) {
+    const mapped = UK_ALERT_LEVEL[status];
+    if (mapped === undefined) return null;
+    statusLevel = Math.max(statusLevel, mapped);
+  }
 
   const whole = statuses.some((s) => s.endsWith('_whole_country'));
   const allTravelToParts = statuses.includes('avoid_all_travel_to_parts');

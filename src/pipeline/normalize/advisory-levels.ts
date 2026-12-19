@@ -3113,12 +3113,15 @@ export function normalizeChAssessment(params: {
  * Normalize Sweden (UD) Swedish advisory text to unified 1-4 scale.
  * Includes both diacritical and ASCII-folded variants for resilience.
  */
-export function normalizeSeLevel(text: string): UnifiedLevel {
+export function normalizeSeLevel(text: string): UnifiedLevel | null {
+  // Null when no phrase supports a level, as for Norway: the UD's "avrådan" page lists only
+  // the countries it advises against, so a name with no advice wording next to it (a menu
+  // link, a related-pages box) is no evidence, not level 1 (2026-12-18).
   const lower = text.toLowerCase();
   if (lower.includes('avråder alla resor') || lower.includes('avraader alla resor') || lower.includes('alla resor avrads')) return 4;
   if (lower.includes('avråder resor') || lower.includes('avraader resor') || lower.includes('ud avråder') || lower.includes('ud avraader')) return 3;
   if (lower.includes('iaktta stor försiktighet') || lower.includes('iaktta stor forsiktighet') || lower.includes('skärpt uppmaning') || lower.includes('skaerpt uppmaning')) return 2;
-  return 1;
+  return null;
 }
 
 /**

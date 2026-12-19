@@ -18,7 +18,9 @@ const fixtures = JSON.parse(
 function parse(slug: string) {
   const doc = fixtures[slug];
   assert.ok(doc, `fixture ${slug}`);
-  return parseUkAdvisory(doc, ukTitleNames(doc.title.replace(/\s*travel advice\s*$/i, '')));
+  const advisory = parseUkAdvisory(doc, ukTitleNames(doc.title.replace(/\s*travel advice\s*$/i, '')));
+  assert.ok(advisory, `fixture ${slug} has only known alert_status values`);
+  return advisory;
 }
 
 describe('parseUkAdvisory: whole-country verdicts on "parts" pages (I46)', () => {

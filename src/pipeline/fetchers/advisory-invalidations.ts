@@ -55,6 +55,26 @@ export const ADVISORY_INVALIDATIONS: readonly AdvisoryInvalidation[] = [
       'regjeringen.no: Ukraine read as level 1 because normalizeNoLevel defaulted to 1 when ' +
       'no phrase matched (fetched 12-15 and 12-16, restored afterwards).',
   },
+  // Rev 10. `through` is the last run written by the pre-fix parsers: move it forward if the
+  // fix reaches master after a later scheduled run (see the note on `through` above).
+  {
+    issuer: 'ee',
+    from: '2026-10-17',
+    through: '2026-12-19',
+    reason:
+      'reisitargalt.vm.ee was read by keyword search over the raw HTML with a level-1 default: ' +
+      '51 of 214 destination pages had a wrong level (United States and Singapore at 4, ' +
+      'Afghanistan and Ukraine at 3). A restore from these days would republish them.',
+  },
+  {
+    issuer: 'cz',
+    from: '2026-10-17',
+    through: '2026-12-19',
+    reason:
+      'mzv.gov.cz pages with an empty warning list and no "no warning" sentence were level 1 ' +
+      '(Cameroon, China, Italy, Serbia, Chile, Panama). A restore from these days would ' +
+      'republish those six rows.',
+  },
 ];
 
 /** True when `issuer`'s rows fetched on `date` are known to be wrong. */

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { existsSync, readdirSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 import { dropSelfAdvisoriesLogged } from './advisory-self.js';
-import { parseUkAdvisory, ukTitleNames, type UkAdvisory } from './advisories-uk.js';
+import { parseUkResponse, ukTitleNames, type UkAdvisory } from './advisories-uk.js';
 import { CA_FETCH_HEADERS, CA_OPEN_DATA_URLS, parseCaOpenData, summarizeCaOpenData } from './advisories-ca.js';
 import {
   MAX_FALLBACK_AGE_DAYS,
@@ -1107,8 +1107,12 @@ async function fetchUkAdvisories(
       // the label always describes that level, never the page description (I45/I46,
       // advisories-uk.ts). An empty alert_status is FCDO's own "no advice against
       // travel", level 1, not a parse failure.
-      const data = await r.json() as Record<string, unknown>;
-      advisory = parseUkAdvisory(data, ukTitleNames(entry.countryName));
+      // parseUkResponse returns null unless the JSON is positively this country's travel-advice
+      // document: an error envelope or another content type is not "no advice", it is nothing.
+      const data: unknown = await r.json();
+      const parsed = parseUkResponse(data, ukTitleNames(entry.countryName), entry.slug);
+      if (!parsed) return;
+      advisory = parsed;
     } catch {
       // Network-level failure (timeout, DNS, connection reset) — skip this
       // country rather than guess level 1 (audit 2026-09-25: this used to

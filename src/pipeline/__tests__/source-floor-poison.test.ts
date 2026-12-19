@@ -227,3 +227,113 @@ describe('advisory-invalidations', () => {
     assert.deepEqual(insideInd.map((i) => `${i.source}:${i.countryIso3}`), ['advisories_be:UKR']);
   });
 });
+
+/**
+ * Serbia, 2026-10-17 onwards: the repaired parser returned 104 honest rows every day, the
+ * floor stayed at 110 because its yardstick was 183 rows from 2026-03-27, written by a parser
+ * that defaulted to level 1. Pre-revision days were already barred as a restore source; they
+ * must not size the floor either.
+ */
+describe('a pre-revision count does not size the floor', () => {
+  const REVISION = '2026-10-17';
+
+  function run(dir: string, liveRows: number): string[] {
+    const day = today(rows(liveRows, mixed));
+    const errors: string[] = [];
+    enforcePerSourceFloors({
+      logPrefix: '[TEST]', infoFile: INFO_FILE, expectedIssuers: [ISSUER],
+      indicators: day.indicators, advisoryInfo: day.advisoryInfo, errors,
+      runDate: '2026-12-18', rawBaseDir: dir, revisionSince: REVISION, invalidations: NO_INVALIDATIONS,
+    });
+    return errors;
+  }
+
+  it('183 fabricated rows before the revision, 104 real ones since: 104 passes', () => {
+    const dir = fixtureDir();
+    writeJson(join(dir, '2026-03-27', INFO_FILE), infoMap(rows(183, () => 1)));
+    writeJson(join(dir, '2026-10-17', INFO_FILE), infoMap(rows(104, mixed)));
+    writeJson(join(dir, '2026-12-17', INFO_FILE), infoMap(rows(104, mixed)));
+    assert.deepEqual(run(dir, 104), []);
+  });
+
+  it('a real collapse against the post-revision maximum is still a violation', () => {
+    const dir = fixtureDir();
+    writeJson(join(dir, '2026-03-27', INFO_FILE), infoMap(rows(183, () => 1)));
+    writeJson(join(dir, '2026-12-17', INFO_FILE), infoMap(rows(104, mixed)));
+    const errors = run(dir, 40);
+    assert.match(errors[0], /below floor \(40 countries, floor 63, historical max 104\)/);
+  });
+
+  it('an issuer with rows only before the revision falls back to the absolute floor, and the message still dates its death', () => {
+    const dir = fixtureDir();
+    writeJson(join(dir, '2026-03-27', INFO_FILE), infoMap(rows(183, () => 1)));
+    const errors = run(dir, 0);
+    assert.match(errors[0], /COLLAPSED TO ZERO \(0 countries, floor 25, no cached history\)/);
+    assert.match(errors[1], /dead since 2026-03-27 — not restored \(only pre-revision caches available/);
+  });
+});
+
+/**
+ * Known-unavailable issuers (config/unavailable-issuers.ts): a source behind a bot challenge
+ * is not a daily "parser needs repair" error, and it must not hide a new failure elsewhere.
+ */
+describe('known-unavailable issuers', () => {
+  const LISTED = [{ issuer: ISSUER, since: '2026-12-19', verifiedFrom: 'ci' as const, reason: 'bot challenge' }];
+
+  function run(dir: string, day: { indicators: RawIndicator[]; advisoryInfo: AdvisoryInfoMap }, expected: string[]) {
+    const errors: string[] = [];
+    enforcePerSourceFloors({
+      logPrefix: '[TEST]', infoFile: INFO_FILE, expectedIssuers: expected,
+      indicators: day.indicators, advisoryInfo: day.advisoryInfo, errors,
+      runDate: '2026-12-19', rawBaseDir: dir, revisionSince: SINCE, invalidations: NO_INVALIDATIONS, unavailable: LISTED,
+    });
+    return { errors, day };
+  }
+
+  it('listed, zero rows: no error, and no restore even from a healthy recent cache', () => {
+    const dir = fixtureDir();
+    writeJson(join(dir, '2026-12-17', INFO_FILE), infoMap(rows(60, mixed)));
+    const { errors, day } = run(dir, today({}), [ISSUER]);
+    assert.deepEqual(errors, []);
+    assert.equal(day.indicators.length, 0);
+  });
+
+  it('an unlisted issuer failing on the same day is reported exactly as before', () => {
+    const dir = fixtureDir();
+    writeJson(join(dir, '2026-12-17', INFO_FILE), { ...infoMap(rows(60, mixed)), ...infoMap(rows(60, mixed, 100), 'yy') });
+    const { errors } = run(dir, today({}), [ISSUER, 'yy']);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /^YY: COLLAPSED TO ZERO/);
+  });
+
+  it('listed but back with plausible rows: kept, and the run says to update the list', () => {
+    const dir = fixtureDir();
+    const { errors, day } = run(dir, today(rows(60, mixed)), [ISSUER]);
+    assert.equal(day.indicators.length, 60);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /listed as unavailable but returned 60 countries/);
+  });
+
+  it('listed and back as a level-1 flood: the surge check discards it, it stays absent', () => {
+    const dir = fixtureDir();
+    const { errors, day } = run(dir, today(rows(200, () => 1)), [ISSUER]);
+    drainSurgeDrops();
+    assert.equal(day.indicators.length, 0);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /COVERAGE SURGE discarded/);
+  });
+});
+
+describe('known-unavailable issuers: the sub-fetcher error of a listed issuer', () => {
+  it('is folded into the known line and leaves the errors; another issuer\'s error stays', () => {
+    const dir = fixtureDir();
+    const errors = [`${ISSUER.toUpperCase()}: The operation was aborted due to timeout`, 'YY: HTTP 500'];
+    enforcePerSourceFloors({
+      logPrefix: '[TEST]', infoFile: INFO_FILE, expectedIssuers: [ISSUER], floors: { [ISSUER]: 0 },
+      indicators: [], advisoryInfo: {} as AdvisoryInfoMap, errors,
+      runDate: '2026-12-19', rawBaseDir: dir, revisionSince: SINCE, invalidations: NO_INVALIDATIONS,
+      unavailable: [{ issuer: ISSUER, since: '2026-12-19', verifiedFrom: 'ci', reason: 'bot challenge' }],
+    });
+    assert.deepEqual(errors, ['YY: HTTP 500']);
+  });
+});

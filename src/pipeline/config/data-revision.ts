@@ -237,8 +237,39 @@
  *     restore source (br is legitimately restored from 2026-12-08, and any issuer with a
  *     transient outage in the next two weeks would get nothing), to exclude days on which only
  *     dk and no were wrong. The per-issuer invalidation list in (c) excludes exactly those.
+ *   10 (first scheduled run after the 2026-12-19 fix) — the remaining "any 200 page is level 1"
+ *     parsers are closed, one issuer returns and the floor loses a fabricated yardstick:
+ *       a) ee, ie, cz, pt and uk emit a row only for a response positively recognised as that
+ *          country's advisory page (fetchers/advisory-page-{ee,ie,cz,pt}.ts, advisories-uk.ts
+ *          parseUkResponse); kr and se no longer default to level 1 either. Replayed on the live
+ *          pages of 2026-12-18: uk 226/226 and ie 207/207 levels identical; cz loses six level-1
+ *          rows whose warning list was empty without the ministry's "no warning" sentence
+ *          (Cameroon, China, Italy, Serbia, Chile, Panama); pt (not reachable from CI anyway)
+ *          loses three (South Africa, Luxembourg, Palestine's one-line stub).
+ *       b) ee is read from the warning box and the country text, sentence by sentence, instead
+ *          of keyword search over the raw HTML: 51 of 214 destination pages change level, 12
+ *          of them among the 70 the fetcher resolves to a country and publishes (AGO, DJI, ECU,
+ *          ERI, MDA, TKM 1 -> 2 for a border or regional warning the old search missed; BDI
+ *          1 -> 3; NER 3 -> 4 "täielikult vältida"; IND, NPL 3 -> 2 regional; LKA, XKX 2 -> 1,
+ *          where "ettevaatlik" in general tips had set the level). On unresolved pages the old
+ *          search had also made the United States and Singapore level 4 from "riigist lahkuda"
+ *          in visa and demonstration text.
+ *       c) se contributes again (0 -> about 64 countries, levels 2-4 only): the section moved
+ *          to regeringen.se/ud-avrader/ and the advice is read from each country's page.
+ *       d) the per-source floor is sized only from days on or after DATA_REVISION_SINCE: rs
+ *          110 -> 63 (its 104 real rows are no longer a daily violation), be 106 -> 93,
+ *          pt 40 -> 25, dk 25 -> 21. No issuer's published rows change because of this.
+ *       e) issuers whose sites refuse automated requests are named in
+ *          config/unavailable-issuers.ts and reported once per tier, not as daily errors.
+ *     The advisory consensus of the countries in (a)-(c) moves because our reading was wrong
+ *     or absent, not because anything changed overnight, so the switch run must emit no news;
+ *     dispatch it with skip_digest=true as for revs 7-9.
+ *     DATA_REVISION_SINCE stays 2026-10-17 for the reason given under rev 9: the pre-fix ee and
+ *     cz days are excluded per issuer in fetchers/advisory-invalidations.ts instead. That
+ *     leaves both without floor history on the switch day, so cz gets an absolute floor of 100
+ *     (ee keeps the default 25), and neither can be restored until it has a post-fix day.
  */
-export const DATA_REVISION = 9;
+export const DATA_REVISION = 10;
 
 /**
  * The calendar date (YYYY-MM-DD, pipeline run date) this revision first takes
@@ -261,7 +292,7 @@ export const DATA_REVISION = 9;
  * deliberate omissions stay omitted immediately.
  * Moved from 2026-09-26 to 2026-10-15 with rev 7 (f), the advisory-outlier audit.
  * Moved to 2026-10-17 with rev 8 (f-h), the advisory and name-matching fixes.
- * NOT moved with rev 9: one issuer's bad days are excluded per issuer in
+ * NOT moved with rev 9 or rev 10: one issuer's bad days are excluded per issuer in
  * fetchers/advisory-invalidations.ts, which leaves every other issuer's caches usable.
  */
 export const DATA_REVISION_SINCE = '2026-10-17';

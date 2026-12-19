@@ -6,6 +6,7 @@ import type { AdvisoryInfoMap } from './advisories.js';
 import { DATA_REVISION_SINCE } from '../config/data-revision.js';
 import { ADVISORY_INVALIDATIONS, isInvalidatedEntry, type AdvisoryInvalidation } from './advisory-invalidations.js';
 import { detectSurge, recordSurgeDrop, SURGE_WINDOW_DAYS } from './source-surge.js';
+import { UNAVAILABLE_ISSUERS, unavailableIssuer, type UnavailableIssuer } from '../config/unavailable-issuers.js';
 
 /**
  * Per-source floor enforcement for multi-issuer advisory tiers.
@@ -17,7 +18,7 @@ import { detectSurge, recordSurgeDrop, SURGE_WINDOW_DAYS } from './source-surge.
  * between 2026-05-27 and 2026-06-02; later post-mortems found it, pt/be/ie/
  * it/pl and sk had died the same way by August 2026.
  *
- * Seven mechanisms:
+ * Eight mechanisms:
  *   1. EXPECTED ISSUERS — the caller passes the tier's full issuer list from
  *      code, so a zero-row issuer is checked too (count treated as 0).
  *   2. HIGH-WATER BASELINE — each issuer's floor adapts to its historical
@@ -27,7 +28,14 @@ import { detectSurge, recordSurgeDrop, SURGE_WINDOW_DAYS } from './source-surge.
  *      too, so one bad day (dk, 247 rows on 2026-12-12) raised the floor to
  *      149, the 31 real rows became a "violation", the bad day was restored,
  *      and each restored day again showed 247 rows. Restored rows now size
- *      nothing, and known-bad issuer-days are skipped (mechanism 6).
+ *      nothing, and known-bad issuer-days are skipped (mechanism 6). Since
+ *      2026-12-18 only days on or after the data revision (mechanism 5) size
+ *      it too: a pre-revision count is the output of parsers that revision
+ *      fixed, and "183 rows" from a parser that defaulted to level 1 (rs,
+ *      2026-03-27) kept the floor at 110 while the repaired parser's honest
+ *      104 rows were reported as a violation every day, with nothing to
+ *      restore. The rule that already barred those days as a restore SOURCE
+ *      now bars them as a YARDSTICK as well.
  *   3. PER-ISSUER FLOORS — small issuers legitimately cover few countries;
  *      callers pass measured minimums so they don't trigger daily false
  *      positives that would mask real regressions.
@@ -61,6 +69,12 @@ import { detectSurge, recordSurgeDrop, SURGE_WINDOW_DAYS } from './source-surge.
  *      far above its recent best AND is almost entirely level 1 (source-
  *      surge.ts, thresholds measured on the archive) has its rows discarded
  *      for the day, then goes through the ordinary violation path below.
+ *   8. KNOWN-UNAVAILABLE ISSUERS — config/unavailable-issuers.ts names the
+ *      issuers whose sites refuse automated requests. At zero rows they are
+ *      reported once per tier as known, not as a daily "parser needs repair"
+ *      error, and are not restored. With rows they take every check above
+ *      and the run says the listing is out of date. Unlisted issuers are
+ *      untouched, so a new failure is as loud as before.
  */
 
 /** Default absolute floor for issuers without an explicit override. */
@@ -115,6 +129,8 @@ interface EnforceOpts {
   revisionSince?: string;
   /** Known-bad issuer-days; defaults to ADVISORY_INVALIDATIONS. Overridable for tests. */
   invalidations?: readonly AdvisoryInvalidation[];
+  /** Known-unavailable issuers; defaults to UNAVAILABLE_ISSUERS. Overridable for tests. */
+  unavailable?: readonly UnavailableIssuer[];
 }
 
 /** Group indicator counts by issuer key parsed from the `advisories_<key>` source tag. */
@@ -135,8 +151,9 @@ interface HighWater {
 
 interface ArchiveStats {
   /**
-   * All-time max GENUINE coverage per issuer (restored rows and invalidated
-   * issuer-days excluded), used ONLY to size the relative floor.
+   * Max GENUINE coverage per issuer since the data revision (restored rows,
+   * invalidated issuer-days and pre-revision days excluded), used ONLY to
+   * size the relative floor.
    */
   highWater: Map<string, HighWater>;
   /**
@@ -169,19 +186,21 @@ function listDateDirs(rawBaseDir: string): string[] {
 }
 
 /**
- * Scans every cached info file once, building both the all-time high-water
- * mark per issuer (for floor sizing) and a per-date breakdown (for finding
- * the most recent healthy day to restore from). Scanning only the newest
- * cache for the high-water mark would let the baseline ratchet down during a
- * gradual decay (200→150→110…); the all-time max makes sustained decay
- * visible immediately.
+ * Scans every cached info file once, building both the high-water mark per
+ * issuer since `revisionSince` (for floor sizing) and a per-date breakdown of
+ * every day (for finding the most recent healthy day to restore from and the
+ * "dead since" date). Scanning only the newest cache for the high-water mark
+ * would let the baseline ratchet down during a gradual decay (200→150→110…);
+ * the maximum over the whole revision makes sustained decay visible
+ * immediately.
  */
 function computeArchiveStats(
   infoFile: string,
   rawBaseDir: string,
   invalidations: readonly AdvisoryInvalidation[],
+  revisionSince: string,
 ): ArchiveStats {
-  const cacheKey = `${rawBaseDir}::${infoFile}::${JSON.stringify(invalidations)}`;
+  const cacheKey = `${rawBaseDir}::${infoFile}::${revisionSince}::${JSON.stringify(invalidations)}`;
   const memo = archiveStatsCache.get(cacheKey);
   if (memo) return memo;
 
@@ -213,6 +232,9 @@ function computeArchiveStats(
     }
 
     genuineDaily.set(dateDir, genuineCounts);
+    // Pre-revision days stay in genuineDaily (the "dead since" message reads
+    // them) but never size a floor: see mechanism 2.
+    if (dateDir < revisionSince) continue;
     for (const [k, c] of genuineCounts) {
       const prev = highWater.get(k);
       if (!prev || c > prev.count) highWater.set(k, { count: c, path: p });
@@ -308,12 +330,14 @@ export function enforcePerSourceFloors(opts: EnforceOpts): void {
     rawBaseDir = join(process.cwd(), 'data', 'raw'),
     revisionSince = DATA_REVISION_SINCE,
     invalidations = ADVISORY_INVALIDATIONS,
+    unavailable = UNAVAILABLE_ISSUERS,
   } = opts;
+  const knownUnavailable: string[] = [];
   const fetchedCounts = countByIssuer(indicators);
 
   // Union: every expected issuer is checked even when it produced zero rows.
   const keys = new Set([...expectedIssuers, ...fetchedCounts.keys()]);
-  const stats = computeArchiveStats(infoFile, rawBaseDir, invalidations);
+  const stats = computeArchiveStats(infoFile, rawBaseDir, invalidations, revisionSince);
 
   for (const key of keys) {
     let count = fetchedCounts.get(key) ?? 0;
@@ -336,6 +360,31 @@ export function enforcePerSourceFloors(opts: EnforceOpts): void {
       });
       discardIssuer(key, indicators, advisoryInfo);
       count = 0;
+    }
+
+    // Mechanism 8. Checked AFTER the surge discard: a listed issuer that comes
+    // back as a level-1 flood is discarded above and counts as still absent.
+    const listed = unavailableIssuer(key, unavailable);
+    // A listed issuer whose rows were just discarded as a surge has already been
+    // reported, loudly; it gets no restore and no "known unavailable" line today.
+    if (listed && verdict.surge) continue;
+    if (listed && count === 0) {
+      // The sub-fetcher's own failure line ("SK: The operation was aborted due to
+      // timeout") is the same known fact: fold it into the one line, out of the errors.
+      const own: string[] = [];
+      for (let i = errors.length - 1; i >= 0; i--) {
+        if (errors[i].startsWith(`${key.toUpperCase()}: `)) own.unshift(...errors.splice(i, 1));
+      }
+      const today = own.length > 0 ? `; today: ${own.map((e) => e.slice(key.length + 2)).join(' / ')}` : '';
+      knownUnavailable.push(`${key.toUpperCase()} (since ${listed.since}: ${listed.reason}${today})`);
+      continue;
+    }
+    if (listed) {
+      const backMsg =
+        `${key.toUpperCase()}: listed as unavailable but returned ${count} countries; ` +
+        'check the levels, then remove it from config/unavailable-issuers.ts';
+      console.warn(`${logPrefix} ${backMsg}`);
+      errors.push(backMsg);
     }
 
     const hw = stats.highWater.get(key);
@@ -420,6 +469,13 @@ export function enforcePerSourceFloors(opts: EnforceOpts): void {
     console.warn(
       `${logPrefix} ${key.toUpperCase()}: restored ${restored} countries from ` +
       `${mostRecent.path} (healthy on ${mostRecent.date}, ${age}d old)`,
+    );
+  }
+
+  if (knownUnavailable.length > 0) {
+    console.log(
+      `${logPrefix} Known unavailable sources, not errors (config/unavailable-issuers.ts): ` +
+      knownUnavailable.join('; '),
     );
   }
 }

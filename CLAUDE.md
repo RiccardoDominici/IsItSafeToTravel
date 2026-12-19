@@ -116,11 +116,26 @@ precautions" for 247 countries; the per-source floor then took 247 as its high-w
 restored the fabricated rows for six days. Four rules came out of it:
 - **Parsers fail closed.** A parser returns `null` (skip the country) unless the page positively
   shows a level, level 1 included. Never add a "nothing matched, so 1" default (dk:
-  `classifyDkPage`, no: `normalizeNoLevel`). Older `return 1` defaults remain; on 2026-12-18
-  ee, pt, cz, uk and ie were still fail-open on a garbage 200 page (only the quarantine and the
-  surge check stand behind them). Flipping one changes published levels: it is a data revision.
+  `classifyDkPage`, no: `normalizeNoLevel`). "Recognised page, no warning" (1) and "unrecognised
+  page" (null) are different answers: since 2026-12-19 ee, ie, cz, pt, se and uk need the page's
+  identity (template marker plus the requested URL in the page's own canonical / og:url / menu)
+  and the issuer's advisory section (`fetchers/advisory-page-{ee,ie,cz,pt,se}.ts`,
+  `parseUkResponse`); kr skips a name with no level wording. Still fail-open, all on sources
+  that deliver nothing today: `normalizeHrLevel`, `normalizeCnLevel`, `normalizeFiLevel`,
+  `normalizeArAlert` (ar is live: 2 rows). Close them before reviving the source. Flipping a
+  parser changes published levels: it is a data revision.
+- **Known-unavailable sources** live in `src/pipeline/config/unavailable-issuers.ts` (fi, no, sk,
+  ph, pt, in, cn, ro on 2026-12-19, each with date and reason; kr and hr have never produced a
+  row and report nothing, so they are not listed). At zero rows a listed
+  issuer is one "known unavailable" line per tier, not an error, and is never restored; with
+  rows it takes every check and the run says to remove it from the list. Unlisted issuers are
+  reported as before. We do not get around bot challenges or 403s (no headless browser, fake
+  fingerprints, proxies or third-party caches); pt and in answer 200 to a residential network
+  and 403 to GitHub's runners.
 - **The floor is two-sided** (`fetchers/source-floor.ts`): the high-water mark counts only rows
-  fetched that day (never restored ones), a restore copies only such rows, and a coverage surge
+  fetched that day (never restored ones) on or after `DATA_REVISION_SINCE` (a pre-revision count
+  is a fixed parser's output: rs was held to 110 by 183 fabricated rows of 2026-03-27), a
+  restore copies only such rows, and a coverage surge
   (more than 1.5x the 14-day best + 10, at least 95% level 1, `fetchers/source-surge.ts`) is
   discarded at fetch.
 - **Known-bad issuer-days** go in `fetchers/advisory-invalidations.ts` (per issuer, inclusive
