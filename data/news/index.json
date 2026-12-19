@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T16:31:05.342Z",
-  "lastProcessedDate": "2026-12-18",
+  "generatedAt": "2026-12-19T02:28:31.989Z",
+  "lastProcessedDate": "2026-12-19",
   "cooldowns": {
     "jump:KWT": "2026-10-01",
     "jump:BHR": "2026-10-01",
@@ -18,7 +18,20 @@
     "advisory:SAU:au:4": "2026-10-16",
     "advisory:GUM:ca:3": "2026-10-18",
     "advisory:KEN:us:3": "2026-10-20",
-    "jump:USA": "2026-10-20"
+    "jump:USA": "2026-10-20",
+    "advisory:COL:uk:3": "2026-12-19"
   },
-  "recentEvents": []
+  "recentEvents": [
+    {
+      "id": "2026-12-19:severe_advisory:COL:uk",
+      "date": "2026-12-19",
+      "type": "severe_advisory",
+      "params": {
+        "country": "COL",
+        "issuer": "uk",
+        "level": 3
+      },
+      "priority": 100
+    }
+  ]
 }
