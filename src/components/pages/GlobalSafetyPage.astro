@@ -14,6 +14,17 @@ import { formulaChangeMarkers, formulaChangeNote, formulaChangesInRange } from '
 import { buildGlobalSafetyJsonLd } from '../../lib/seo';
 import { scoreToColor, readableTextColor } from '../../lib/colors';
 import { formatTenths } from '../../lib/display-number';
+import { loadLatestScores } from '../../lib/scores';
+import { computeWorldStats } from '../../lib/region-stats';
+import { regionPath } from '../../lib/region-routes';
+import BandTable from '../stats/BandTable.astro';
+import PillarTable from '../stats/PillarTable.astro';
+import PlaceLinks from '../stats/PlaceLinks.astro';
+import ScorePill from '../stats/ScorePill.astro';
+import StatTiles from '../stats/StatTiles.astro';
+import { globalSafetyCopy } from '../../i18n/global-safety-copy';
+import { statsLabels, fill } from '../../i18n/stats-labels-copy';
+import { communityCopy } from '../../i18n/community-copy';
 
 interface Props {
   lang: Lang;
@@ -41,9 +52,32 @@ const formulaChanges = getFormulaChanges();
 const formulaMarkers = formulaChangeMarkers(lang, formulaChanges);
 const formulaNote = formulaChangeNote(lang, formulaChangesInRange(formulaChanges, globalHistory.map((p) => p.date)));
 const showFormulaNote = formulaNote !== '';
+
+// Statistics sections (2026-12-18 audit, point 5: the page was one number and a chart). Same
+// population as the hero figure: places with an official score (lib/region-stats.ts).
+const copy = globalSafetyCopy[lang];
+const labels = statsLabels[lang];
+const world = computeWorldStats(loadLatestScores());
+const counts = { scored: world.count, partial: world.partial, places: world.places };
+const description = fill(copy.description, counts);
+const extremes = [world.safest, world.leastSafe].filter((c) => c !== null);
+const tiles = [
+  { label: labels.places, value: String(world.places) },
+  { label: labels.scored, value: String(world.count) },
+  { label: communityCopy[lang].partialDataTitle, value: String(world.partial) },
+  ...(world.median !== null && world.min !== null && world.max !== null
+    ? [
+        { label: labels.median, value: formatTenths(world.median, lang) },
+        { label: labels.range, value: `${formatTenths(world.min, lang)}–${formatTenths(world.max, lang)}` },
+      ]
+    : []),
+];
+const statH2 = 'text-xl md:text-2xl font-heading font-bold text-sand-800 dark:text-sand-100 mb-4';
+const statProse = 'text-sm text-sand-700 dark:text-sand-300 leading-relaxed';
+const statLink = 'text-terracotta-600 dark:text-terracotta-400 underline underline-offset-2 hover:text-terracotta-700 dark:hover:text-terracotta-300';
 ---
 
-<Base lang={lang} title={t('global.page_title')} description={t('global.page_description')} jsonLd={jsonLd} ogImage="/og/default.png">
+<Base lang={lang} title={t('global.page_title')} description={description} jsonLd={jsonLd} ogImage="/og/default.png">
   <div class="max-w-4xl mx-auto px-4 py-8 space-y-8">
     <Breadcrumb lang={lang} items={[
       { label: t('nav.home'), href: `/${lang}/` },
@@ -68,6 +102,11 @@ const showFormulaNote = formulaNote !== '';
       <p class="mt-4 text-lg font-medium text-sand-600 dark:text-sand-400">
         {t('global.current_score')}
       </p>
+      {world.count > 0 && (
+        <p class="mt-2 text-sm text-sand-700 dark:text-sand-300 max-w-xl mx-auto leading-relaxed">
+          {fill(world.partial > 0 ? copy.population : copy.populationAll, counts)}
+        </p>
+      )}
     </section>
 
     <!-- Trend Chart -->
@@ -101,6 +140,72 @@ const showFormulaNote = formulaNote !== '';
           {t('global.trend_accumulating')}
         </p>
       )}
+    </section>
+
+    {world.count > 0 && (
+      <section class="py-6">
+        <h2 class={statH2}>{copy.distributionTitle}</h2>
+        <p class={`${statProse} mb-4`}>{fill(copy.distributionIntro, counts)}</p>
+        <StatTiles items={tiles} />
+        <div class="mt-4">
+          <BandTable bands={world.bands} lang={lang} caption={copy.distributionTitle} />
+        </div>
+        {extremes.length === 2 && (
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm font-semibold text-sand-800 dark:text-sand-100 mb-2">{labels.highest}</p>
+              <PlaceLinks places={[extremes[0]]} lang={lang} />
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-sand-800 dark:text-sand-100 mb-2">{labels.lowest}</p>
+              <PlaceLinks places={[extremes[1]]} lang={lang} />
+            </div>
+          </div>
+        )}
+      </section>
+    )}
+
+    {world.count > 0 && (
+      <section class="py-6">
+        <h2 class={statH2}>{copy.regionsTitle}</h2>
+        <p class={`${statProse} mb-4`}>{copy.regionsIntro}</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">{copy.regionsTitle}</caption>
+            <thead>
+              <tr class="border-b border-sand-300 dark:border-sand-600">
+                <th scope="col" class="py-2 pr-4 text-left font-medium text-sand-600 dark:text-sand-400">{labels.region}</th>
+                <th scope="col" class="py-2 pl-4 text-right font-medium text-sand-600 dark:text-sand-400">{labels.scored}</th>
+                <th scope="col" class="py-2 pl-4 text-right font-medium text-sand-600 dark:text-sand-400">{labels.average}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {world.regions.map((s) => (
+                <tr class="border-b border-sand-200 dark:border-sand-700">
+                  <th scope="row" class="py-2 pr-4 text-left font-medium">
+                    <a href={regionPath(lang, s.region)} class={statLink}>{labels.regionName[s.region]}</a>
+                  </th>
+                  <td class="py-2 pl-4 text-right tabular-nums text-sand-700 dark:text-sand-300">{s.count}</td>
+                  <td class="py-2 pl-4 text-right">{s.mean !== null ? <ScorePill score={s.mean} lang={lang} /> : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {world.count > 0 && (
+      <section class="py-6">
+        <h2 class={statH2}>{copy.pillarsTitle}</h2>
+        <p class={`${statProse} mb-4`}>{copy.pillarsIntro}</p>
+        <PillarTable lang={lang} world={world.pillars} caption={copy.pillarsTitle} />
+      </section>
+    )}
+
+    <section class="py-6">
+      <h2 class={statH2}>{copy.readTitle}</h2>
+      <p class="text-sand-700 dark:text-sand-300 leading-relaxed">{copy.readText}</p>
     </section>
 
     <!-- Methodology -->

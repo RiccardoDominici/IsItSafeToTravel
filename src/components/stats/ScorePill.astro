@@ -1,0 +1,22 @@
+---
+// The small score pill of the ranking rows (same three colour steps as CountryRankRow), for the
+// places and averages listed by the statistics blocks. Band on the displayed one-decimal value.
+import type { Lang } from '../../i18n/ui';
+import { formatTenths, roundForDisplay } from '../../lib/display-number';
+
+interface Props {
+  score: number;
+  lang: Lang;
+}
+
+const { score, lang } = Astro.props;
+const shown = roundForDisplay(score, 1);
+const tone =
+  shown >= 7
+    ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300'
+    : shown >= 5
+      ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300'
+      : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
+---
+
+<span class={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap tabular-nums ${tone}`}>{formatTenths(score, lang)}</span>

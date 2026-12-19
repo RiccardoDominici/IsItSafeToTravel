@@ -10,13 +10,20 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { loadLatestScores, getLocalizedCountryName } from '../../lib/scores';
-import { scoreToColor } from '../../lib/colors';
+import { scoreToColor, badgeColors } from '../../lib/colors';
 import { buildWebPageJsonLd } from '../../lib/seo';
 import { scoredOnly } from '../../lib/score-status';
 import { useTranslations } from '../../i18n/utils';
 import { routes } from '../../i18n/ui';
 import type { Lang } from '../../i18n/ui';
-import { formatPillar10, formatTenths } from '../../lib/display-number';
+import { formatPillar10, formatTenths, NUMBER_LOCALE } from '../../lib/display-number';
+import { summarizeScores } from '../../lib/region-stats';
+import { faqPillarLabels } from '../../lib/country-faq-copy';
+import weightsConfig from '../../pipeline/config/weights.json';
+import BandTable from '../stats/BandTable.astro';
+import { compareCopy, EXAMPLE_PAIRS } from '../../i18n/compare-copy';
+import { fill } from '../../i18n/stats-labels-copy';
+import type { PillarName } from '../../pipeline/types';
 
 interface Props {
   lang: Lang;
@@ -27,7 +34,8 @@ const t = useTranslations(lang);
 
 // The comparison shows scores and pillar figures side by side: grey places (formula v10, no
 // official score) are not selectable.
-const scores = scoredOnly(loadLatestScores());
+const allPlaces = loadLatestScores();
+const scores = scoredOnly(allPlaces);
 const canonicalUrl = `https://isitsafetotravel.org/${lang}/${routes[lang].compare}/`;
 const jsonLd = buildWebPageJsonLd(t('compare.title'), t('compare.description'), canonicalUrl, lang);
 
@@ -40,6 +48,9 @@ const countryData = scores.map(country => ({
   scoreDisplay: formatTenths(country.score, lang),
   pillars: country.pillars.map(p => ({ name: p.name, score: p.score })),
   color: scoreToColor(country.score),
+  // Small text on the score colour (the example chip, the "/10" of a score card) needs 4.5:1:
+  // white on the raw gradient measured 3.31-3.71:1, so those two use badgeColors' pair instead.
+  badge: badgeColors(country.score),
 }));
 
 // ---- Static empty-state content (2026-09 SEO audit: OP-1 / PERF-01) ----
@@ -102,6 +113,31 @@ const emptyStateCopy: Record<Lang, { explainer: string; exampleHeading: string; 
   },
 };
 const ec = emptyStateCopy[lang];
+
+// ---- Static reading guide and example pairs (2026-12-18 audit, point 5: 258 words on the page) ----
+// Rendered at build time under the tool, so they are there whatever is selected and without JS.
+const MAX_SELECTED = 5; // the client script's limit (readFromUrl / the search box)
+const cc = compareCopy[lang];
+const percent = new Intl.NumberFormat(NUMBER_LOCALE[lang], { style: 'percent', maximumFractionDigits: 0 });
+const weights = (weightsConfig.pillars as Array<{ name: PillarName; weight: number }>)
+  .map((p) => `${faqPillarLabels[lang][p.name]} ${percent.format(p.weight)}`)
+  .join(cc.listSeparator);
+const partialCount = allPlaces.length - scores.length;
+const guideCounts = { max: MAX_SELECTED, scored: scores.length, partial: partialCount, weights };
+const bandCounts = summarizeScores(scores).bands;
+const guide: Array<{ label: string; text: string; bands?: boolean }> = [
+  { label: cc.score[0], text: cc.score[1] },
+  { label: cc.bands[0], text: cc.bands[1], bands: true },
+  { label: cc.pillars[0], text: fill(cc.pillars[1], guideCounts) },
+  { label: cc.trend[0], text: cc.trend[1] },
+  {
+    label: cc.selection[0],
+    text: fill(cc.selection[1], guideCounts) + (partialCount > 0 ? ` ${fill(cc.selectionPartial, guideCounts)}` : ''),
+  },
+  { label: cc.share[0], text: cc.share[1] },
+];
+const examplePairs = EXAMPLE_PAIRS.map((pair) => pair.map((iso3) => countryData.find((c) => c.iso3 === iso3)))
+  .filter((pair): pair is Array<(typeof countryData)[number]> => pair.every((c) => c !== undefined));
 ---
 
 <Base lang={lang} title={t('compare.title')} description={t('compare.description')} jsonLd={jsonLd} ogImage="/og/default.png">
@@ -174,8 +210,8 @@ const ec = emptyStateCopy[lang];
                       <th class="text-center py-2 px-3 font-heading font-bold text-sand-800 dark:text-sand-100 whitespace-nowrap">
                         <span class="block">{c.name}</span>
                         <span
-                          class="mt-1 inline-flex items-center justify-center w-9 h-9 rounded-full text-white text-sm font-bold"
-                          style={`background-color: ${c.color};`}
+                          class="mt-1 inline-flex items-center justify-center w-9 h-9 rounded-full text-sm font-bold"
+                          style={`background-color: ${c.badge.bg}; color: ${c.badge.fg};`}
                         >
                           {c.scoreDisplay}
                         </span>
@@ -216,6 +252,53 @@ const ec = emptyStateCopy[lang];
       <!-- Trend Chart placeholder for Plan 02 -->
       <div id="trend-overlay" class="mb-8"></div>
     </div>
+
+    <section class="mt-4 pt-8 border-t border-sand-200 dark:border-sand-700 max-w-3xl">
+      <h2 class="text-xl md:text-2xl font-heading font-bold text-sand-800 dark:text-sand-100 mb-4">{cc.readTitle}</h2>
+      <dl class="space-y-4 m-0">
+        {guide.map((item) => (
+          <div>
+            <dt class="text-sm font-semibold text-sand-800 dark:text-sand-100">{item.label}</dt>
+            <dd class="m-0 mt-1 text-sm text-sand-700 dark:text-sand-300 leading-relaxed">
+              {item.text}
+              {item.bands && (
+                <div class="mt-3">
+                  <BandTable bands={bandCounts} lang={lang} caption={cc.bandsCaption} />
+                </div>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    {examplePairs.length > 0 && (
+      <section class="mt-10 max-w-3xl">
+        <h2 class="text-xl md:text-2xl font-heading font-bold text-sand-800 dark:text-sand-100 mb-2">{cc.examplesTitle}</h2>
+        <p class="text-sm text-sand-700 dark:text-sand-300 leading-relaxed mb-4">{cc.examplesIntro}</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0 m-0">
+          {examplePairs.map((pair) => (
+            <li>
+              <button
+                type="button"
+                data-suggest={pair.map((c) => c.iso3).join(',')}
+                class="w-full flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-sand-200 dark:border-sand-700 bg-white dark:bg-sand-800 px-4 py-3 text-left text-sm text-sand-800 dark:text-sand-100 hover:border-terracotta-400 dark:hover:border-terracotta-500 transition-colors cursor-pointer"
+              >
+                {pair.map((c, i) => (
+                  <Fragment>
+                    {i > 0 && <span class="text-sand-600 dark:text-sand-400" aria-hidden="true">·</span>}
+                    <span class="inline-flex items-center gap-1.5">
+                      <span>{c.name}</span>
+                      <span class="font-bold tabular-nums">{c.scoreDisplay}</span>
+                    </span>
+                  </Fragment>
+                ))}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 </Base>
 
@@ -247,6 +330,7 @@ const ec = emptyStateCopy[lang];
     scoreDisplay: string;
     pillars: Array<{ name: string; score: number }>;
     color: string;
+    badge: { bg: string; fg: string };
   }
 
   interface HistoryPoint {
@@ -312,7 +396,9 @@ const ec = emptyStateCopy[lang];
   // The two "try comparing" quick-suggestion buttons are now static HTML (see
   // above) — wire them up once here instead of re-attaching listeners every
   // time renderSelector() used to rebuild this block from scratch.
-  emptyState.querySelectorAll('[data-suggest]').forEach((btn) => {
+  // Every suggestion button on the page: the two in the empty state and the example pairs under
+  // the tool. A pair chosen from below the tool brings the tool back into view.
+  document.querySelectorAll('[data-suggest]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const codes = btn.getAttribute('data-suggest')!.split(',');
       selectedCountries = codes
@@ -320,6 +406,7 @@ const ec = emptyStateCopy[lang];
         .filter((c): c is CountryItem => c !== undefined);
       updateUrl();
       render();
+      if (!app.contains(btn)) app.scrollIntoView({ block: 'start' });
     });
   });
 
@@ -478,9 +565,9 @@ const ec = emptyStateCopy[lang];
       card.className = 'text-center p-4 rounded-xl shadow-md bg-sand-50 dark:bg-sand-800 border border-sand-200 dark:border-sand-700';
       card.innerHTML = `
         <h3 class="text-sm font-medium text-sand-600 dark:text-sand-400 mb-2 truncate">${country.name}</h3>
-        <div class="inline-flex flex-col items-center justify-center rounded-xl px-4 py-3" style="background-color: ${country.color}; color: #fff;">
+        <div class="inline-flex flex-col items-center justify-center rounded-xl px-4 py-3" style="background-color: ${country.badge.bg}; color: ${country.badge.fg};">
           <span class="text-3xl font-heading font-bold">${country.scoreDisplay}</span>
-          <span class="text-xs opacity-90">/10</span>
+          <span class="text-xs">/10</span>
         </div>
       `;
       grid.appendChild(card);

@@ -1,0 +1,17 @@
+---
+// A row of labelled figures (definition list). Values arrive already formatted for the page language.
+interface Props {
+  items: ReadonlyArray<{ label: string; value: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 m-0">
+  {items.map((item) => (
+    <div class="rounded-lg border border-sand-200 dark:border-sand-700 bg-white dark:bg-sand-800 px-4 py-3">
+      <dt class="text-xs text-sand-600 dark:text-sand-400">{item.label}</dt>
+      <dd class="m-0 mt-1 text-xl font-heading font-bold tabular-nums text-sand-800 dark:text-sand-100">{item.value}</dd>
+    </div>
+  ))}
+</dl>

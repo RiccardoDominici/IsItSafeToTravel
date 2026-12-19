@@ -1,0 +1,53 @@
+---
+// Average of each of the five pillars on the 0-10 scale: the world alone (global page) or a region
+// next to the world (region pages). A pillar nobody measures prints a dash, never a number.
+import type { Lang } from '../../i18n/ui';
+import type { PillarAverage } from '../../lib/region-stats';
+import { formatPillar10 } from '../../lib/display-number';
+import { useTranslations } from '../../i18n/utils';
+import { statsLabels } from '../../i18n/stats-labels-copy';
+
+interface Props {
+  lang: Lang;
+  world: PillarAverage[];
+  /** When given, a second column for the region, headed `regionLabel`. */
+  region?: PillarAverage[];
+  regionLabel?: string;
+  caption: string;
+}
+
+const { lang, world, region, regionLabel, caption } = Astro.props;
+const t = useTranslations(lang);
+const labels = statsLabels[lang];
+const show = (mean: number | null | undefined): string => (typeof mean === 'number' ? formatPillar10(mean, lang) : '—');
+const rows = world.map((w) => ({
+  label: t(`country.pillar.${w.name}` as any),
+  world: show(w.mean),
+  region: show(region?.find((p) => p.name === w.name)?.mean),
+}));
+const th = 'py-2 pr-4 text-left font-medium text-sand-600 dark:text-sand-400';
+const thNum = 'py-2 pl-4 text-right font-medium text-sand-600 dark:text-sand-400';
+const td = 'py-2 pl-4 text-right tabular-nums text-sand-700 dark:text-sand-300';
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm border-collapse">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr class="border-b border-sand-300 dark:border-sand-600">
+        <th scope="col" class={th}>{labels.pillar}</th>
+        {region && <th scope="col" class={thNum}>{regionLabel}</th>}
+        <th scope="col" class={thNum}>{labels.world}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class="border-b border-sand-200 dark:border-sand-700">
+          <th scope="row" class="py-2 pr-4 text-left font-medium text-sand-800 dark:text-sand-100">{row.label}</th>
+          {region && <td class={td}>{row.region}</td>}
+          <td class={td}>{row.world}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

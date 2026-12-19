@@ -24,6 +24,10 @@ const faqQuestions = [
   { question: 'What does the Environment category measure in the safety score?', answer: t('methodology.pillar.environment.description' as any) },
 ];
 const faqJsonLd = buildFaqPageJsonLd(faqQuestions);
+// The FAQPage questions are printed inside each category's expandable block below: structured
+// data must match text a reader can see (2026-12-18 audit: they were in the JSON-LD only).
+const PILLAR_ORDER = ['conflict', 'crime', 'health', 'governance', 'environment'];
+const faqQuestionOf = (pillar: string): string => faqQuestions[PILLAR_ORDER.indexOf(pillar)]?.question ?? '';
 
 const methodologyDatasetJsonLd = buildMethodologyDatasetJsonLd(lang);
 
@@ -155,6 +159,7 @@ const advisorySources = [
               {t(`methodology.pillar.${pillar.name}.title` as any)}
             </summary>
             <div class="px-4 pb-4 pt-1 text-sm text-sand-700 dark:text-sand-300 space-y-2">
+              <p class="font-medium text-sand-800 dark:text-sand-100">{faqQuestionOf(pillar.name)}</p>
               <p>{t(`methodology.pillar.${pillar.name}.description` as any)}</p>
               <p><strong class="text-sand-800 dark:text-sand-100">{t('methodology.pillar.sources_label')}</strong> {t(`methodology.pillar.${pillar.name}.sources` as any)}</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">

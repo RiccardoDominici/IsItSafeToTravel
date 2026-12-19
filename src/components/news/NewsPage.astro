@@ -1,0 +1,163 @@
+---
+// The /news/ page body, one implementation for the 7 locales (the per-locale pages were seven
+// copies differing in one line). Shows the rolling window when it holds events; otherwise the most
+// recent events on record under a heading and a note that say they are not current
+// (lib/news-archive.ts), and always the section explaining what makes the news.
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import NewsCard from './NewsCard.astro';
+import NewsletterSignup from '../NewsletterSignup.astro';
+import { loadNewsArchive, nameResolver, renderNewsEvent } from '../../lib/news';
+import { loadNewsDayFiles, selectNewsView } from '../../lib/news-archive';
+import { getFormulaChanges, loadLatestScores } from '../../lib/scores';
+import { formatNumber, NUMBER_LOCALE } from '../../lib/display-number';
+import {
+  ARCHIVE_DAYS,
+  BAND_HYSTERESIS,
+  MAJOR_ISSUERS,
+  MAX_DIFF_GAP_DAYS,
+  MAX_EVENTS_PER_DAY,
+  PRIORITY,
+  RANK_OVERTAKE_MAX_RANK,
+  RANK_OVERTAKE_MIN_GAP,
+  RANK_OVERTAKE_MIN_MOVE,
+  SCORE_JUMP_MIN,
+  SEVERE_ADVISORY_MIN_LEVEL,
+  type NewsEventType,
+} from '../../pipeline/news/types';
+import { useTranslations } from '../../i18n/utils';
+import { routes } from '../../i18n/ui';
+import type { Lang } from '../../i18n/ui';
+import { fillCopy, newsPageCopy } from '../../i18n/news-page-copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const copy = newsPageCopy[lang];
+const r = routes[lang];
+const nameOf = nameResolver(lang);
+
+// Fallback events must not predate the latest formula change: their scores and bands would be the
+// old formula's, shown on a site that no longer uses it.
+const formulaChanges = getFormulaChanges();
+const view = selectNewsView(loadNewsArchive(ARCHIVE_DAYS), loadNewsDayFiles(), {
+  after: formulaChanges.length > 0 ? formulaChanges[formulaChanges.length - 1].date : undefined,
+  knownIso3: new Set(loadLatestScores().map((c) => c.iso3)),
+});
+const flat = view.groups.flatMap((g) => g.events);
+
+const title = t('news.page.title' as any);
+const description = t('news.page.description' as any);
+const canonicalUrl = `https://isitsafetotravel.org/${lang}/${r.news}/`;
+
+// Day files hold UTC dates: format in UTC, or a build west of Greenwich prints the day before.
+const dateFormat = new Intl.DateTimeFormat(NUMBER_LOCALE[lang], { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const formatDay = (date: string): string => dateFormat.format(new Date(`${date}T00:00:00Z`));
+
+const values = {
+  days: ARCHIVE_DAYS,
+  minLevel: SEVERE_ADVISORY_MIN_LEVEL,
+  jump: formatNumber(SCORE_JUMP_MIN, 2, lang),
+  hyst: formatNumber(BAND_HYSTERESIS, 2, lang),
+  rankMax: RANK_OVERTAKE_MAX_RANK,
+  gap: formatNumber(RANK_OVERTAKE_MIN_GAP, 2, lang),
+  move: formatNumber(RANK_OVERTAKE_MIN_MOVE, 2, lang),
+  gapDays: MAX_DIFF_GAP_DAYS,
+  cap: MAX_EVENTS_PER_DAY,
+  issuers: MAJOR_ISSUERS.map((code) => t(`news.issuer.${code}` as any)).join(copy.listSeparator),
+};
+// Most prominent type first, the order the page itself sorts a day by.
+const eventTypes = (Object.keys(PRIORITY) as NewsEventType[]).sort((a, b) => PRIORITY[b] - PRIORITY[a]);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': ['CollectionPage', 'WebPage'], name: title, description, url: canonicalUrl, inLanguage: lang },
+    {
+      '@type': 'ItemList',
+      ...(view.mode === 'earlier' ? { name: copy.earlierHeading } : {}),
+      itemListOrder: 'https://schema.org/ItemListOrderDescending',
+      numberOfItems: flat.length,
+      itemListElement: flat.map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: renderNewsEvent(e, lang, t, nameOf).headline,
+        url: `https://isitsafetotravel.org/${lang}/${r.country}/${(e.params.country || '').toLowerCase()}/`,
+      })),
+    },
+  ],
+};
+const gridClass = 'grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-[0.8rem]';
+---
+
+<Base lang={lang} title={title} description={description} jsonLd={jsonLd} ogImage="/og/default.png">
+  <div class="max-w-3xl mx-auto px-4 py-8 space-y-8">
+    <Breadcrumb lang={lang} items={[{ label: t('nav.home'), href: `/${lang}/` }, { label: title, href: '' }]} />
+    <header class="text-center space-y-3">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-sand-800 dark:text-sand-100">{title}</h1>
+      <p class="text-base text-sand-600 dark:text-sand-300">{t('news.page.intro' as any)}</p>
+    </header>
+
+    <NewsletterSignup lang={lang} placement="news" />
+
+    {view.mode === 'recent' &&
+      view.groups.map((group) => (
+        <section class="space-y-3">
+          <h2 class="text-sm font-semibold text-sand-600 dark:text-sand-400">{formatDay(group.date)}</h2>
+          <div class={gridClass}>
+            {group.events.map((e) => (
+              <NewsCard event={e} lang={lang} nameOf={nameOf} />
+            ))}
+          </div>
+        </section>
+      ))}
+
+    {view.mode === 'earlier' && (
+      <section class="space-y-4" data-news-earlier>
+        <h2 class="text-xl font-heading font-bold text-sand-800 dark:text-sand-100">{copy.earlierHeading}</h2>
+        <p class="text-sm text-sand-700 dark:text-sand-300 leading-relaxed">{fillCopy(copy.earlierNote, values)}</p>
+        {view.groups.map((group) => (
+          <div class="space-y-3">
+            <p class="text-sm font-semibold text-sand-600 dark:text-sand-400">
+              <time datetime={group.date}>{formatDay(group.date)}</time>
+            </p>
+            <div class={gridClass}>
+              {group.events.map((e) => (
+                <NewsCard event={e} lang={lang} nameOf={nameOf} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {view.mode === 'none' && (
+      <p class="text-center text-sand-600 dark:text-sand-400 py-6">{t('news.page.empty' as any)}</p>
+    )}
+
+    <section class="pt-8 border-t border-sand-200 dark:border-sand-700 space-y-4">
+      <h2 class="text-xl font-heading font-bold text-sand-800 dark:text-sand-100">{copy.howTitle}</h2>
+      <p class="text-base text-sand-700 dark:text-sand-300 leading-relaxed">{copy.howIntro}</p>
+      <dl class="space-y-3">
+        {eventTypes.map((type) => (
+          <div class="rounded-lg border border-sand-200 dark:border-sand-700 bg-white dark:bg-sand-800 px-4 py-3">
+            <dt class="text-sm font-semibold text-sand-800 dark:text-sand-100">{t(`news.kicker.${type}` as any)}</dt>
+            <dd class="mt-1 text-sm text-sand-700 dark:text-sand-300 leading-relaxed">{fillCopy(copy.types[type], values)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="text-sm text-sand-700 dark:text-sand-300 leading-relaxed">{fillCopy(copy.rules, values)}</p>
+      <p>
+        <a
+          href={`/${lang}/${r.methodology}/`}
+          class="text-sm text-terracotta-600 dark:text-terracotta-400 underline underline-offset-2 hover:text-terracotta-700 dark:hover:text-terracotta-300"
+        >
+          {copy.methodologyLink}
+        </a>
+      </p>
+    </section>
+  </div>
+</Base>

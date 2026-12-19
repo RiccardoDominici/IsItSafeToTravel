@@ -1,0 +1,60 @@
+---
+// Places per score band: label, the score range of the band as the pages print it, the count and
+// its share. Bands are the frozen ones of lib/bands.ts, on the displayed one-decimal score.
+import type { Lang } from '../../i18n/ui';
+import type { BandKey } from '../../pipeline/news/types';
+import { BAND_ORDER } from '../../lib/bands';
+import { formatTenths, NUMBER_LOCALE } from '../../lib/display-number';
+import { useTranslations } from '../../i18n/utils';
+import { statsLabels } from '../../i18n/stats-labels-copy';
+
+interface Props {
+  bands: Record<BandKey, number>;
+  lang: Lang;
+  /** Accessible name of the table. */
+  caption: string;
+}
+
+const { bands, lang, caption } = Astro.props;
+const t = useTranslations(lang);
+const labels = statsLabels[lang];
+const total = Object.values(bands).reduce((a, b) => a + b, 0);
+const percent = new Intl.NumberFormat(NUMBER_LOCALE[lang], { style: 'percent', maximumFractionDigits: 0 });
+const f = (n: number): string => formatTenths(n, lang);
+// Lower edge of each band; the next band's edge minus one tenth is its upper end as printed.
+const EDGE: Record<BandKey, number> = { danger: 1, high_caution: 5, moderate: 6, good: 7, excellent: 8 };
+const rangeOf = (band: BandKey): string =>
+  band === 'danger' ? `< ${f(5)}` : band === 'excellent' ? `≥ ${f(8)}` : `${f(EDGE[band])}–${f(EDGE[band] + 0.9)}`;
+const rows = [...BAND_ORDER].reverse().map((band) => ({
+  label: t(`news.band.${band}` as any),
+  range: rangeOf(band),
+  count: bands[band],
+  share: total > 0 ? percent.format(bands[band] / total) : '',
+}));
+const th = 'py-2 pr-4 text-left font-medium text-sand-600 dark:text-sand-400';
+const thNum = 'py-2 pl-4 text-right font-medium text-sand-600 dark:text-sand-400';
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm border-collapse">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr class="border-b border-sand-300 dark:border-sand-600">
+        <th scope="col" class={th}>{labels.band}</th>
+        <th scope="col" class={th}>{labels.scoreColumn}</th>
+        <th scope="col" class={thNum}>{labels.placesColumn}</th>
+        <th scope="col" class={thNum}>{labels.share}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class="border-b border-sand-200 dark:border-sand-700">
+          <th scope="row" class="py-2 pr-4 text-left font-medium text-sand-800 dark:text-sand-100">{row.label}</th>
+          <td class="py-2 pr-4 tabular-nums whitespace-nowrap text-sand-700 dark:text-sand-300">{row.range}</td>
+          <td class="py-2 pl-4 text-right tabular-nums text-sand-700 dark:text-sand-300">{row.count}</td>
+          <td class="py-2 pl-4 text-right tabular-nums text-sand-700 dark:text-sand-300">{row.share}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,13 +1,25 @@
 ---
+// The regions hub (/regions/): one card per region, the six regions side by side in a table, how
+// to read a regional average, and where most governments advise against travel. Every figure comes
+// from lib/region-stats.ts; copy from i18n/region-pages-copy.ts.
+//
+// 2026-12-18 audit, point 5: the page was six cards and one sentence (254 words with menu and
+// footer), and its description said "all 248 countries ... each ranked": the six regions hold 241
+// of the 248 places, and only those with an official score are ranked.
 import type { Lang } from '../../i18n/ui';
 import { routes } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
-import { loadLatestScores } from '../../lib/scores';
-import { formatTenths, roundForDisplay } from '../../lib/display-number';
-import { getCountriesByRegion } from '../../lib/hub-data';
-import type { Region } from '../../lib/regions';
+import { loadLatestScores, getLocalizedCountryName } from '../../lib/scores';
+import { formatTenths } from '../../lib/display-number';
+import { computeWorldStats } from '../../lib/region-stats';
+import { regionPath, regionsHubPath } from '../../lib/region-routes';
+import { localeMap } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../Breadcrumb.astro';
+import ScorePill from '../stats/ScorePill.astro';
+import { regionPagesCopy } from '../../i18n/region-pages-copy';
+import { statsLabels, fill, plural } from '../../i18n/stats-labels-copy';
+import { communityCopy } from '../../i18n/community-copy';
 
 interface Props {
   lang: Lang;
@@ -15,104 +27,55 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const r = routes[lang];
-const allCountries = loadLatestScores();
+const r = routes[lang] as Record<string, string>;
+const copy = regionPagesCopy[lang];
+const labels = statsLabels[lang];
+const partialLabel = communityCopy[lang].partialDataTitle;
 
-// region.type -> getCountriesByRegion (Region enum, underscore)
-// region.slug -> routes key for the localized URL segment (hyphen for middle-east)
-const REGIONS = [
-  { type: 'europe', slug: 'europe', titleKey: 'hub.region.europe.title' },
-  { type: 'asia', slug: 'asia', titleKey: 'hub.region.asia.title' },
-  { type: 'africa', slug: 'africa', titleKey: 'hub.region.africa.title' },
-  { type: 'americas', slug: 'americas', titleKey: 'hub.region.americas.title' },
-  { type: 'oceania', slug: 'oceania', titleKey: 'hub.region.oceania.title' },
-  { type: 'middle_east', slug: 'middle-east', titleKey: 'hub.region.middle_east.title' },
-] as const;
+const world = computeWorldStats(loadLatestScores());
+const f = (n: number | null): string => (n === null ? '—' : formatTenths(n, lang));
+const countryHref = (iso3: string): string => `/${lang}/${r.country}/${iso3.toLowerCase()}/`;
 
-function badgeClasses(rawScore: number): string {
-  const score = roundForDisplay(rawScore, 1); // band on the displayed 1-decimal value
-  if (score >= 7) return 'bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300';
-  if (score >= 5) return 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300';
-  return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
-}
+const regions = world.regions.map((s) => ({
+  stats: s,
+  name: labels.regionName[s.region],
+  title: t(`hub.region.${s.region}.title` as any),
+  href: regionPath(lang, s.region),
+  best: s.scored[0],
+  worst: s.scored.length > 1 ? s.scored[s.scored.length - 1] : undefined,
+}));
+// The "no region" sentence is true only while none of those places has a score.
+const regionScored = world.regions.reduce((n, s) => n + s.count, 0);
+const showUnassigned = world.unassigned > 0 && regionScored === world.count;
+const advised = regions.filter((x) => x.stats.advisedAgainst.length > 0);
 
-const regionCards = REGIONS.map((rg) => {
-  const list = getCountriesByRegion(allCountries, rg.type as Region);
-  const avg = list.length ? list.reduce((s, c) => s + c.score, 0) / list.length : 0;
-  return {
-    title: t(rg.titleKey as any),
-    href: `/${lang}/${r['regions']}/${(r as Record<string, string>)[rg.slug]}/`,
-    count: list.length,
-    avg,
-  };
-});
-
-// Page copy is inlined per-language (same pattern as RelatedCountries)
-// to avoid threading three more keys through the large i18n/ui.ts table.
-const copy: Record<Lang, { title: string; description: string; intro: string }> = {
-  en: {
-    title: 'Travel Safety by Region (2026)',
-    description: 'Browse all 248 countries in six world regions, each ranked by safety score, recalculated daily. Compare travel safety across the whole world for free.',
-    intro: 'Explore safety scores by world region. Each region ranks all of its countries by composite safety score, recalculated daily.',
-  },
-  it: {
-    title: 'Sicurezza di viaggio per regione (2026)',
-    description: 'Sfoglia tutti i 248 paesi organizzati in sei regioni del mondo, ognuna con classifica per punteggio di sicurezza ricalcolato ogni giorno. Gratis e open source.',
-    intro: 'Esplora i punteggi di sicurezza per regione del mondo. Ogni regione classifica tutti i suoi paesi per punteggio composito, ricalcolato ogni giorno.',
-  },
-  es: {
-    title: 'Seguridad de viaje por región (2026)',
-    description: 'Explora los 248 países organizados en seis regiones del mundo, cada una clasificada por puntuación de seguridad recalculada a diario. Datos gratis y abiertos.',
-    intro: 'Explora las puntuaciones de seguridad por región del mundo. Cada región clasifica todos sus países por puntuación compuesta, recalculada a diario.',
-  },
-  fr: {
-    title: 'Sécurité de voyage par région (2026)',
-    description: 'Parcourez les 248 pays du monde, organisés en six régions et classés par score de sécurité recalculé chaque jour. Consultation libre et gratuite.',
-    intro: 'Explorez les scores de sécurité par région du monde. Chaque région classe tous ses pays par score composite, recalculé chaque jour.',
-  },
-  pt: {
-    title: 'Segurança de viagem por região (2026)',
-    description: 'Explore todos os 248 países organizados em seis regiões do mundo, cada uma com ranking por pontuação de segurança recalculada diariamente. Acesso gratuito.',
-    intro: 'Explore as pontuações de segurança por região do mundo. Cada região classifica todos os seus países por pontuação composta, recalculada diariamente.',
-  },
-  zh: {
-    title: '按地区划分的旅行安全 (2026)',
-    description: '按六大世界区域浏览全部 248 个国家：欧洲、亚洲、非洲、美洲、大洋洲和中东，每个区域内的国家均按每日重新计算的综合安全评分排名，免费查看。',
-    intro: '按世界地区探索安全评分。每个地区按综合安全评分对其所有国家进行排名，每日重新计算。',
-  },
-  de: {
-    title: 'Reisesicherheit nach Region (2026)',
-    description: 'Durchstöbern Sie alle 248 Länder, geordnet in sechs Weltregionen und jeweils nach täglich neu berechneter Sicherheitsbewertung sortiert. Kostenlos verfügbar.',
-    intro: 'Entdecken Sie Sicherheitswerte nach Weltregion. Jede Region ordnet alle ihre Länder nach zusammengesetztem Sicherheitswert, täglich neu berechnet.',
-  },
-};
-const { title, description, intro } = copy[lang];
-const canonicalUrl = `https://isitsafetotravel.org/${lang}/${r['regions']}/`;
-const localeMap: Record<Lang, string> = { en: 'en-US', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN', de: 'de-DE' };
+const values = { places: world.places, scored: world.count, partial: world.partial };
+const title = copy.hub.title;
+const description = fill(copy.hub.description, values);
+const canonicalUrl = `https://isitsafetotravel.org${regionsHubPath(lang)}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'CollectionPage',
-      '@id': canonicalUrl,
-      url: canonicalUrl,
-      name: title,
-      description,
-      inLanguage: localeMap[lang],
-    },
+    { '@type': 'CollectionPage', '@id': canonicalUrl, url: canonicalUrl, name: title, description, inLanguage: localeMap[lang] },
     {
       '@type': 'ItemList',
-      numberOfItems: regionCards.length,
-      itemListElement: regionCards.map((c, i) => ({
+      numberOfItems: regions.length,
+      itemListElement: regions.map((x, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: c.title,
-        url: `https://isitsafetotravel.org${c.href}`,
+        name: x.title,
+        url: `https://isitsafetotravel.org${x.href}`,
       })),
     },
   ],
 };
+const h2 = 'text-lg font-heading font-bold text-sand-800 dark:text-sand-100 mb-3';
+const prose = 'text-sm text-sand-700 dark:text-sand-300 leading-relaxed';
+const th = 'py-2 pr-4 text-left font-medium text-sand-600 dark:text-sand-400';
+const thNum = 'py-2 px-2 text-right font-medium text-sand-600 dark:text-sand-400';
+const td = 'py-2 px-2 text-right tabular-nums text-sand-700 dark:text-sand-300 whitespace-nowrap';
+const link = 'text-terracotta-600 dark:text-terracotta-400 underline underline-offset-2 hover:text-terracotta-700 dark:hover:text-terracotta-300';
 ---
 
 <Base lang={lang} title={title} description={description} jsonLd={jsonLd} ogImage="/og/default.png">
@@ -127,27 +90,106 @@ const jsonLd = {
         {title}
       </h1>
       <p class="text-base text-sand-700 dark:text-sand-300 max-w-2xl mx-auto leading-relaxed">
-        {intro}
+        {fill(copy.hub.intro, values)}
       </p>
     </header>
 
-    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none p-0 m-0">
-      {regionCards.map((c) => (
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none p-0">
+      {regions.map((x) => (
         <li>
           <a
-            href={c.href}
+            href={x.href}
             class="flex items-center justify-between gap-3 rounded-lg border border-sand-200 dark:border-sand-700 bg-white dark:bg-sand-800 px-5 py-4 hover:border-terracotta-400 dark:hover:border-terracotta-500 transition-colors"
           >
-            <span class="text-base font-medium text-sand-800 dark:text-sand-100">{c.title}</span>
-            <span class="flex items-center gap-2 shrink-0">
-              <span class="text-xs text-sand-600 dark:text-sand-400 tabular-nums">{c.count}</span>
-              <span class={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap ${badgeClasses(c.avg)}`}>
-                {formatTenths(c.avg, lang)}
+            <span>
+              <span class="block text-base font-medium text-sand-800 dark:text-sand-100">{x.title}</span>
+              <span class="block mt-1 text-xs text-sand-600 dark:text-sand-400">
+                {fill(copy.hub.cardScored, { n: x.stats.count })}{x.stats.partial.length > 0 && ` · ${fill(copy.hub.cardPartial, { n: x.stats.partial.length })}`}
               </span>
             </span>
+            {x.stats.mean !== null && <ScorePill score={x.stats.mean} lang={lang} />}
           </a>
         </li>
       ))}
     </ul>
+
+    <section>
+      <h2 class={h2}>{copy.hub.compareTitle}</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <caption class="sr-only">{copy.hub.compareTitle}</caption>
+          <thead>
+            <tr class="border-b border-sand-300 dark:border-sand-600">
+              <th scope="col" class={th}>{labels.region}</th>
+              <th scope="col" class={thNum}>{labels.scored}</th>
+              <th scope="col" class={thNum}>{partialLabel}</th>
+              <th scope="col" class={thNum}>{labels.average}</th>
+              <th scope="col" class={thNum}>{labels.median}</th>
+              <th scope="col" class={thNum}>{labels.range}</th>
+              <th scope="col" class={`${th} pl-4`}>{labels.safest}</th>
+              <th scope="col" class={th}>{labels.leastSafe}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {regions.map((x) => (
+              <tr class="border-b border-sand-200 dark:border-sand-700">
+                <th scope="row" class="py-2 pr-4 text-left font-medium whitespace-nowrap">
+                  <a href={x.href} class={link}>{x.name}</a>
+                </th>
+                <td class={td}>{x.stats.count}</td>
+                <td class={td}>{x.stats.partial.length}</td>
+                <td class={td}>{f(x.stats.mean)}</td>
+                <td class={td}>{f(x.stats.median)}</td>
+                <td class={td}>{x.stats.count > 0 ? `${f(x.stats.min)}–${f(x.stats.max)}` : '—'}</td>
+                <td class="py-2 pr-4 pl-4 text-left">
+                  {x.best ? <a href={countryHref(x.best.iso3)} class={link}>{getLocalizedCountryName(x.best, lang)}</a> : '—'}
+                </td>
+                <td class="py-2 pr-4 text-left">
+                  {x.worst ? <a href={countryHref(x.worst.iso3)} class={link}>{getLocalizedCountryName(x.worst, lang)}</a> : '—'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class={`${prose} mt-3`}>
+        {copy.hub.compareNote}{showUnassigned && ` ${fill(plural(copy.hub.unassignedNote, world.unassigned), { n: world.unassigned })}`}
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>{copy.hub.readTitle}</h2>
+      <p class={prose}>{copy.hub.readText}</p>
+    </section>
+
+    {advised.length > 0 && (
+      <section>
+        <h2 class={h2}>{copy.advisedTitle}</h2>
+        <p class={`${prose} mb-3`}>{copy.advisedIntro}</p>
+        <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
+          {advised.map((x) => (
+            <li>
+              <a
+                href={x.href}
+                class="inline-flex items-center gap-2 rounded-lg border border-sand-200 dark:border-sand-700 bg-white dark:bg-sand-800 px-3 py-1.5 text-sm text-sand-800 dark:text-sand-100 hover:border-terracotta-400 dark:hover:border-terracotta-500 transition-colors"
+              >
+                <span>{x.name}</span>
+                <span class="font-bold tabular-nums">{x.stats.advisedAgainst.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="pt-8 border-t border-sand-200 dark:border-sand-700">
+      <h2 class={h2}>{copy.hub.relatedTitle}</h2>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 list-none p-0 m-0 text-sm">
+        <li><a href={`/${lang}/${r['global-safety']}/`} class={link}>{t('global.page_title')}</a></li>
+        <li><a href={`/${lang}/${r['countries-to-avoid']}/`} class={link}>{t('hub.countries_to_avoid.title' as any)}</a></li>
+        <li><a href={`/${lang}/${r['safest-countries']}/`} class={link}>{t('hub.safest_countries.title' as any)}</a></li>
+        <li><a href={`/${lang}/${r.methodology}/`} class={link}>{copy.methodologyLink}</a></li>
+      </ul>
+    </section>
   </div>
 </Base>
