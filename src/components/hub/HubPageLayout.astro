@@ -57,8 +57,26 @@ const { lang, title, description, intro, jsonLd, countries, hubType, showDelta =
 // the ItemList right next to it in the same @graph.
 const faqData = hubType ? getHubFaq(hubType, lang) : null;
 const { '@context': _ctxItemList, ...itemListRest } = jsonLd;
-const hubUrl = typeof jsonLd.url === 'string' ? jsonLd.url : '';
-const itemListNode = { ...itemListRest, '@id': `${hubUrl}#itemlist` };
+// The page's own URL is the fallback, and each ListItem without a url gets its
+// country page: 28 es/fr/it/pt wrappers passed neither, so their CollectionPage
+// came out with `url: ""` and 1,268 ListItems pointed nowhere (2026-12-23 audit).
+const hubUrl = typeof jsonLd.url === 'string' && jsonLd.url
+  ? jsonLd.url
+  : new URL(Astro.url.pathname, Astro.site).href;
+const countryPageUrl = (iso3: string) =>
+  new URL(`/${lang}/${routes[lang].country}/${iso3.toLowerCase()}/`, Astro.site).href;
+const itemListElement = Array.isArray(jsonLd.itemListElement)
+  ? (jsonLd.itemListElement as Record<string, unknown>[]).map((item, i) =>
+      item.url || !countries[i] || item.name !== getLocalizedCountryName(countries[i], lang)
+        ? item
+        : { ...item, url: countryPageUrl(countries[i].iso3) })
+  : jsonLd.itemListElement;
+const itemListNode = {
+  ...itemListRest,
+  url: hubUrl,
+  ...(itemListElement ? { itemListElement } : {}),
+  '@id': `${hubUrl}#itemlist`,
+};
 const collectionPageNode = {
   '@type': ['CollectionPage', 'WebPage'],
   '@id': `${hubUrl}#collectionpage`,

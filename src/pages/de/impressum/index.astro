@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import NoEmailObfuscation from '../../../components/NoEmailObfuscation.astro';
 import Base from '../../../layouts/Base.astro';
 import { useTranslations } from '../../../i18n/utils';
 import type { Lang } from '../../../i18n/ui';
@@ -91,7 +92,7 @@ const jsonLd = buildWebPageJsonLd(t('legal.title'), t('legal.description'), cano
       <h2 class="text-2xl font-heading font-bold text-sand-900 dark:text-sand-50 mb-4">{t('legal.imprint_title')}</h2>
       <p class="text-sand-700 dark:text-sand-300 leading-relaxed mb-4">{t('legal.imprint_text')}</p>
       <p class="text-sand-700 dark:text-sand-300">{t('legal.imprint_name')}</p>
-      <p class="text-sand-700 dark:text-sand-300">{t('legal.imprint_email')}</p>
+      <p class="text-sand-700 dark:text-sand-300"><NoEmailObfuscation>{t('legal.imprint_email')}</NoEmailObfuscation></p>
     </section>
 
     <p class="text-xs text-sand-600 dark:text-sand-400 mt-12">{t('legal.last_updated')}</p>

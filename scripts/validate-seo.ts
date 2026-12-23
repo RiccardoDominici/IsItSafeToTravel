@@ -1811,6 +1811,56 @@ function validateAllDatasetDescriptions() {
   );
 }
 
+// Every list in the JSON-LD names its page and each item's page: 28 es/fr/it/pt hubs shipped
+// `CollectionPage.url: ""` and 1,268 ListItems without a url (2026-12-23 audit).
+function validateListUrls() {
+  console.log("\n--- JSON-LD lists: page url and a url on every ListItem ---");
+  let lists = 0;
+  const bad: string[] = [];
+  for (const file of listBuiltHtml()) {
+    for (const node of extractGraphNodes(readHtml(file))) {
+      const isList = nodeHasType(node, "ItemList") || nodeHasType(node, "CollectionPage");
+      if (!isList) continue;
+      lists++;
+      const rel = path.relative(DIST, file);
+      if ("url" in node && !(typeof node.url === "string" && node.url.startsWith("https://"))) {
+        bad.push(`${rel} (${[].concat(node["@type"]).join("/")} url ${JSON.stringify(node.url)})`);
+      }
+      if (typeof node["@id"] === "string" && node["@id"].startsWith("#")) bad.push(`${rel} (relative @id ${node["@id"]})`);
+      const items = Array.isArray(node.itemListElement) ? node.itemListElement : [];
+      const missing = items.filter((it: Record<string, any>) => it && it["@type"] === "ListItem" && !it.url && !it.item).length;
+      if (missing) bad.push(`${rel} (${missing} ListItems without url)`);
+    }
+  }
+  check(
+    `json-ld lists: absolute page url and url on every ListItem (${lists} lists checked)`,
+    lists > 0 && bad.length === 0,
+    bad.length ? `${bad.length} bad, e.g. ${bad.slice(0, 5).join("; ")}` : "no list node found",
+  );
+}
+
+// Cloudflare Email Obfuscation turns any visible address into a /cdn-cgi/l/email-protection link
+// (404 to crawlers) unless it sits between <!--email_off--> markers (NoEmailObfuscation.astro).
+function validateEmailObfuscationMarkers() {
+  console.log("\n--- Visible email addresses: inside <!--email_off--> markers ---");
+  const bad: string[] = [];
+  let addresses = 0;
+  for (const file of listBuiltHtml()) {
+    const body = readHtml(file)
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, "")
+      .replace(/<[^>]+>/g, " ");
+    const found = body.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
+    addresses += found.length;
+    if (found.length) bad.push(`${path.relative(DIST, file)} (${found.length})`);
+  }
+  check(
+    "email addresses: none visible outside email_off markers",
+    bad.length === 0,
+    `${addresses} address(es) on ${bad.length} page(s), e.g. ${bad.slice(0, 5).join("; ")}`,
+  );
+}
+
 // Cloudflare Email Obfuscation turns any "name@domain" text into a /cdn-cgi/l/email-protection
 // link (audit point 3). The newsletter form's <label> must therefore carry no '@'.
 function validateNewsletterLabels() {
@@ -1993,6 +2043,8 @@ function main() {
   validateNewsletterLabels();
   validateSitemapNoindex();
   validateSerpBudgets();
+  validateListUrls();
+  validateEmailObfuscationMarkers();
 
   // Summary
   console.log("\n========================================");

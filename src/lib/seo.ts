@@ -518,17 +518,6 @@ const placeDescriptions: Record<Lang, (name: string) => string> = {
   de: (n) => `Sicherheitsinformationen zu ${n}`,
 };
 
-// Risk bands used in TouristDestination.description (Low / Moderate / High risk)
-const riskBands: Record<Lang, [string, string, string]> = {
-  en: ['Low risk', 'Moderate risk', 'High risk'],
-  it: ['rischio basso', 'rischio moderato', 'rischio alto'],
-  es: ['riesgo bajo', 'riesgo moderado', 'riesgo alto'],
-  fr: ['risque faible', 'risque modéré', 'risque élevé'],
-  pt: ['risco baixo', 'risco moderado', 'risco alto'],
-  zh: ['低风险', '中等风险', '高风险'],
-  de: ['niedriges Risiko', 'mittleres Risiko', 'hohes Risiko'],
-};
-
 // TouristDestination.touristType (segment of travellers)
 const touristTypes: Record<Lang, [string, string, string]> = {
   en: ['All travelers including families', 'General travelers', 'Adventure travelers'],
@@ -678,7 +667,10 @@ export function buildCountryJsonLd(country: ScoredCountry, lang: Lang, canonical
   const scoreStr = scored ? formatTenths(country.score, lang) : '';
   const scoreRounded = scored ? roundForDisplay(country.score, 1) : 0;
   const bandIdx = scoreRounded >= 7 ? 0 : scoreRounded >= 5 ? 1 : 2;
-  const band = riskBands[lang][bandIdx];
+  // The risk label comes from band-copy.ts, like the meta description, the FAQ and the hero:
+  // a 3-band table of its own here called JPN 8.5 "Low risk" next to "Very low risk" on
+  // 531 of 1,239 scored pages (2026-12-23 audit). bandIdx still picks the tourist segment.
+  const band = scored ? getBandVerdictCopy(country.score, lang).riskLabel : '';
   const tourType = touristTypes[lang][bandIdx];
   const year = new Date().getFullYear();
   const variables = scored ? datasetVariablesByLang[lang] : datasetVariablesByLang[lang].slice(1);

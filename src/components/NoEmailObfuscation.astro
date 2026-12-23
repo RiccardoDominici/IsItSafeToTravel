@@ -1,0 +1,14 @@
+---
+/**
+ * Wraps its slot in Cloudflare's `<!--email_off-->` markers.
+ *
+ * WHY: Cloudflare's Email Address Obfuscation rewrites every address in the HTML into a link to
+ * /cdn-cgi/l/email-protection, which answers 404 to crawlers (14 about/legal pages in the
+ * 2026-12-23 audit; 1,508 pages before the newsletter label lost its example address). The
+ * contact address is public on purpose (imprint), so the obfuscation only breaks links.
+ * Cloudflare leaves anything between these markers alone. The slot is rendered first and emitted
+ * with the markers as one raw string: a marker passed on its own came out escaped as text.
+ */
+const inner = await Astro.slots.render('default');
+---
+<Fragment set:html={`<!--email_off-->${inner}<!--/email_off-->`} />
