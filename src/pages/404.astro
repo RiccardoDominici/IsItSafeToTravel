@@ -18,18 +18,18 @@ for (const l of supportedLangs) {
     searchPlaceholder: ui[l]['search.placeholder'],
     title: ui[l]['error.404_title'],
     siteTitle: ui[l]['site.title'],
+    skip: ui[l]['a11y.skip_to_content'],
   };
 }
 
-const homeLinks: Record<string, string> = {
-  en: '/en/',
-  it: '/it/',
-  es: '/es/',
-  fr: '/fr/',
-  pt: '/pt/',
-};
+// The one 404.html answers misses under every locale, so the page is built in
+// English and localized in the browser from the URL prefix.
+const homeLinks: Record<string, string> = Object.fromEntries(
+  supportedLangs.map((l) => [l, `/${l}/`]),
+);
+const langPattern = `^/(${supportedLangs.join('|')})/`;
 ---
-<Base lang={lang} title={ui[lang]['error.404_title']} noindex>
+<Base lang={lang} title={ui[lang]['error.404_title']} noindex alternates={false}>
   <div class="max-w-2xl mx-auto px-4 py-20 text-center">
     <p class="text-8xl font-heading font-bold text-sand-300 dark:text-sand-700 mb-4">404</p>
     <h1 id="error-heading" class="text-3xl font-heading font-bold text-sand-900 dark:text-sand-50 mb-4">
@@ -58,10 +58,10 @@ const homeLinks: Record<string, string> = {
     </div>
   </div>
 
-  <script is:inline define:vars={{ translations, homeLinks }}>
+  <script is:inline define:vars={{ translations, homeLinks, langPattern }}>
     (function() {
       const path = window.location.pathname;
-      const langMatch = path.match(/^\/(en|it|es|fr|pt)\//);
+      const langMatch = path.match(new RegExp(langPattern));
       const detectedLang = langMatch ? langMatch[1] : 'en';
 
       const t = translations[detectedLang] || translations['en'];
@@ -74,6 +74,9 @@ const homeLinks: Record<string, string> = {
       document.title = t.title + ' | ' + t.siteTitle;
 
       // Update visible text
+      const skip = document.getElementById('skip-link');
+      if (skip) skip.textContent = t.skip;
+
       const heading = document.getElementById('error-heading');
       if (heading) heading.textContent = t.heading;
 

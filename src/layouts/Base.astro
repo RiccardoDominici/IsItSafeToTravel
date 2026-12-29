@@ -17,10 +17,13 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   noindex?: boolean;
+  /** False on pages served at arbitrary URLs (404): their hreflang and og:url would
+   *  advertise /xx/404/ addresses that do not exist. */
+  alternates?: boolean;
   brandSuffix?: boolean;
 }
 
-const { lang, title, description, jsonLd, ogImage, ogType, noindex, brandSuffix = true } = Astro.props;
+const { lang, title, description, jsonLd, ogImage, ogType, noindex, alternates = true, brandSuffix = true } = Astro.props;
 const t = useTranslations(lang);
 
 // Google truncates the SERP title around 60 characters. The brand suffix is the
@@ -70,14 +73,14 @@ const resolvedOgType = ogType || 'website';
     {!noindex && <link rel="canonical" href={canonicalUrl.href} />}
 
     <!-- hreflang tags for i18n SEO -->
-    {alternateLinks.map(({ lang: altLang, href }) => (
+    {alternates && alternateLinks.map(({ lang: altLang, href }) => (
       <link
         rel="alternate"
         hreflang={altLang}
         href={new URL(href, Astro.site).href}
       />
     ))}
-    <link rel="alternate" hreflang="x-default" href={xDefaultHref.href} />
+    {alternates && <link rel="alternate" hreflang="x-default" href={xDefaultHref.href} />}
 
     <!-- Open Graph -->
     <meta property="og:title" content={pageTitle} />
@@ -91,7 +94,7 @@ const resolvedOgType = ogType || 'website';
         <meta property="og:image:alt" content={pageTitle} />
       </>
     )}
-    <meta property="og:url" content={canonicalUrl.href} />
+    {alternates && <meta property="og:url" content={canonicalUrl.href} />}
     <meta property="og:type" content={resolvedOgType} />
     <meta property="og:locale" content={{ en: 'en_US', it: 'it_IT', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', zh: 'zh_CN', de: 'de_DE' }[lang]} />
     <meta property="og:site_name" content="IsItSafeToTravel" />
@@ -143,7 +146,7 @@ const resolvedOgType = ogType || 'website';
     <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }] }, eagerness: 'moderate' }] })} />
   </head>
   <body class="bg-sand-50 text-sand-900 dark:bg-sand-900 dark:text-sand-50 font-sans min-h-screen flex flex-col">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-terracotta-500 focus:text-white focus:px-4 focus:py-2 focus:rounded focus:text-sm focus:font-semibold">
+    <a id="skip-link" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-terracotta-500 focus:text-white focus:px-4 focus:py-2 focus:rounded focus:text-sm focus:font-semibold">
       {t('a11y.skip_to_content')}
     </a>
     <!-- Positioned right after the skip link (not with Header/Footer) so keyboard

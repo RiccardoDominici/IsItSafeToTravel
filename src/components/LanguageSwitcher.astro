@@ -10,6 +10,8 @@ interface Props {
 
 const { lang, currentPath } = Astro.props;
 const t = useTranslations(lang);
+// The 404 page has no localized twin (/it/404/ would itself 404): send each language to its home.
+const isNotFound = /^\/404(\.html|\/)?$/.test(currentPath);
 ---
 
 <nav aria-label={t('language.switch')}>
@@ -23,7 +25,7 @@ const t = useTranslations(lang);
     <div class="absolute right-0 top-full mt-1 bg-sand-50 dark:bg-sand-800 border border-sand-200 dark:border-sand-700 rounded-lg shadow-lg py-1 min-w-[80px] z-50">
       {Object.entries(languages).map(([code, name]) => {
         const isActive = code === lang;
-        const href = getLocalizedPath(currentPath, code as Lang);
+        const href = isNotFound ? `/${code}/` : getLocalizedPath(currentPath, code as Lang);
         return isActive ? (
           <span
             class="block px-3 py-2 min-h-[44px] flex items-center text-sm font-semibold text-terracotta-500 dark:text-terracotta-400"
