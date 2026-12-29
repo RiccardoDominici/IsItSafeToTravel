@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T04:55:22.825Z",
+  "events": [
+    {
+      "id": "2026-12-29:severe_advisory:CUB:au",
+      "date": "2026-12-29",
+      "type": "severe_advisory",
+      "params": {
+        "country": "CUB",
+        "issuer": "au",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2026-12-29:severe_advisory:CUB:uk",
+      "date": "2026-12-29",
+      "type": "severe_advisory",
+      "params": {
+        "country": "CUB",
+        "issuer": "uk",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2026-12-29:severe_advisory:CUB:us",
+      "date": "2026-12-29",
+      "type": "severe_advisory",
+      "params": {
+        "country": "CUB",
+        "issuer": "us",
+        "level": 3
+      },
+      "priority": 100
+    },
+    {
+      "id": "2026-12-29:score_jump:CUB",
+      "date": "2026-12-29",
+      "type": "score_jump",
+      "params": {
+        "country": "CUB",
+        "delta": -0.65,
+        "score": 5.1,
+        "prevScore": 5.7,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    }
+  ]
+}

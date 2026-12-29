@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T03:13:33.735Z",
-  "lastProcessedDate": "2026-12-28",
+  "generatedAt": "2026-12-29T04:55:22.826Z",
+  "lastProcessedDate": "2026-12-29",
   "cooldowns": {
     "jump:KWT": "2026-10-01",
     "jump:BHR": "2026-10-01",
@@ -12,9 +12,60 @@
     "advisory:GUM:ca:3": "2026-10-18",
     "advisory:KEN:us:3": "2026-10-20",
     "jump:USA": "2026-10-20",
-    "advisory:COL:uk:3": "2026-12-19"
+    "advisory:COL:uk:3": "2026-12-19",
+    "advisory:CUB:au:4": "2026-12-29",
+    "advisory:CUB:uk:4": "2026-12-29",
+    "advisory:CUB:us:3": "2026-12-29",
+    "jump:CUB": "2026-12-29"
   },
   "recentEvents": [
+    {
+      "id": "2026-12-29:severe_advisory:CUB:au",
+      "date": "2026-12-29",
+      "type": "severe_advisory",
+      "params": {
+        "country": "CUB",
+        "issuer": "au",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2026-12-29:severe_advisory:CUB:uk",
+      "date": "2026-12-29",
+      "type": "severe_advisory",
+      "params": {
+        "country": "CUB",
+        "issuer": "uk",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2026-12-29:severe_advisory:CUB:us",
+      "date": "2026-12-29",
+      "type": "severe_advisory",
+      "params": {
+        "country": "CUB",
+        "issuer": "us",
+        "level": 3
+      },
+      "priority": 100
+    },
+    {
+      "id": "2026-12-29:score_jump:CUB",
+      "date": "2026-12-29",
+      "type": "score_jump",
+      "params": {
+        "country": "CUB",
+        "delta": -0.65,
+        "score": 5.1,
+        "prevScore": 5.7,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    },
     {
       "id": "2026-12-19:severe_advisory:COL:uk",
       "date": "2026-12-19",
