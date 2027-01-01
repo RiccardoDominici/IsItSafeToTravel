@@ -1,0 +1,136 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T12:02:01.877Z",
+  "events": [
+    {
+      "id": "2027-01-01:rank_overtake:JPN:BEL",
+      "date": "2027-01-01",
+      "type": "rank_overtake",
+      "params": {
+        "country": "JPN",
+        "other": "BEL",
+        "rank": 23,
+        "confidence": 0.74
+      },
+      "priority": 60
+    },
+    {
+      "id": "2027-01-01:rank_overtake:ESP:BEL",
+      "date": "2027-01-01",
+      "type": "rank_overtake",
+      "params": {
+        "country": "ESP",
+        "other": "BEL",
+        "rank": 24,
+        "confidence": 0.74
+      },
+      "priority": 60
+    },
+    {
+      "id": "2027-01-01:rank_overtake:CAN:BEL",
+      "date": "2027-01-01",
+      "type": "rank_overtake",
+      "params": {
+        "country": "CAN",
+        "other": "BEL",
+        "rank": 25,
+        "confidence": 0.74
+      },
+      "priority": 60
+    },
+    {
+      "id": "2027-01-01:rank_overtake:HRV:GBR",
+      "date": "2027-01-01",
+      "type": "rank_overtake",
+      "params": {
+        "country": "HRV",
+        "other": "GBR",
+        "rank": 27,
+        "confidence": 0.74
+      },
+      "priority": 60
+    },
+    {
+      "id": "2027-01-01:rank_overtake:SVK:GBR",
+      "date": "2027-01-01",
+      "type": "rank_overtake",
+      "params": {
+        "country": "SVK",
+        "other": "GBR",
+        "rank": 28,
+        "confidence": 0.74
+      },
+      "priority": 60
+    },
+    {
+      "id": "2027-01-01:score_jump:AFG",
+      "date": "2027-01-01",
+      "type": "score_jump",
+      "params": {
+        "country": "AFG",
+        "delta": -0.21,
+        "score": 3.4,
+        "prevScore": 3.6,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    },
+    {
+      "id": "2027-01-01:score_jump:BEL",
+      "date": "2027-01-01",
+      "type": "score_jump",
+      "params": {
+        "country": "BEL",
+        "delta": -0.17,
+        "score": 8.4,
+        "prevScore": 8.5,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    },
+    {
+      "id": "2027-01-01:score_jump:PER",
+      "date": "2027-01-01",
+      "type": "score_jump",
+      "params": {
+        "country": "PER",
+        "delta": -0.17,
+        "score": 6.7,
+        "prevScore": 6.9,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    },
+    {
+      "id": "2027-01-01:score_jump:SWZ",
+      "date": "2027-01-01",
+      "type": "score_jump",
+      "params": {
+        "country": "SWZ",
+        "delta": -0.16,
+        "score": 6.4,
+        "prevScore": 6.6,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    },
+    {
+      "id": "2027-01-01:score_jump:UZB",
+      "date": "2027-01-01",
+      "type": "score_jump",
+      "params": {
+        "country": "UZB",
+        "delta": -0.15,
+        "score": 7,
+        "prevScore": 7.1,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    }
+  ]
+}
