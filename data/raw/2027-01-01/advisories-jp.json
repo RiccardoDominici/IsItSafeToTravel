@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T11:49:06.675Z",
+  "fetchedAt": "2027-01-01T13:47:39.031Z",
   "totalMappings": 206,
   "matchedCount": 205,
   "countriesWithData": 203,
@@ -744,9 +744,19 @@
       "iso3": "NIU",
       "level": 1
     },
+    "001": {
+      "japaneseName": "インド",
+      "iso3": "IND",
+      "level": 2
+    },
     "004": {
       "japaneseName": "カンボジア",
       "iso3": "KHM",
+      "level": 2
+    },
+    "002": {
+      "japaneseName": "インドネシア",
+      "iso3": "IDN",
       "level": 2
     },
     "035": {
@@ -754,34 +764,9 @@
       "iso3": "PRK",
       "level": 4
     },
-    "002": {
-      "japaneseName": "インドネシア",
-      "iso3": "IDN",
-      "level": 2
-    },
     "005": {
       "japaneseName": "シンガポール",
       "iso3": "SGP",
-      "level": 1
-    },
-    "001": {
-      "japaneseName": "インド",
-      "iso3": "IND",
-      "level": 2
-    },
-    "006": {
-      "japaneseName": "スリランカ",
-      "iso3": "LKA",
-      "level": 2
-    },
-    "007": {
-      "japaneseName": "タイ",
-      "iso3": "THA",
-      "level": 3
-    },
-    "003": {
-      "japaneseName": "大韓民国（韓国）",
-      "iso3": "KOR",
       "level": 1
     },
     "008": {
@@ -789,14 +774,29 @@
       "iso3": "TWN",
       "level": 1
     },
-    "012": {
-      "japaneseName": "バングラデシュ",
-      "iso3": "BGD",
+    "006": {
+      "japaneseName": "スリランカ",
+      "iso3": "LKA",
       "level": 2
+    },
+    "003": {
+      "japaneseName": "大韓民国（韓国）",
+      "iso3": "KOR",
+      "level": 1
+    },
+    "007": {
+      "japaneseName": "タイ",
+      "iso3": "THA",
+      "level": 3
     },
     "009": {
       "japaneseName": "中華人民共和国（中国）",
       "iso3": "CHN",
+      "level": 2
+    },
+    "010": {
+      "japaneseName": "ネパール",
+      "iso3": "NPL",
       "level": 2
     },
     "011": {
@@ -804,19 +804,19 @@
       "iso3": "PAK",
       "level": 3
     },
-    "010": {
-      "japaneseName": "ネパール",
-      "iso3": "NPL",
-      "level": 2
-    },
-    "013": {
-      "japaneseName": "フィリピン",
-      "iso3": "PHL",
+    "012": {
+      "japaneseName": "バングラデシュ",
+      "iso3": "BGD",
       "level": 2
     },
     "039": {
       "japaneseName": "ブータン",
       "iso3": "BTN",
+      "level": 2
+    },
+    "013": {
+      "japaneseName": "フィリピン",
+      "iso3": "PHL",
       "level": 2
     },
     "014": {
@@ -839,9 +839,9 @@
       "iso3": "MAC",
       "level": 1
     },
-    "017": {
-      "japaneseName": "マレーシア",
-      "iso3": "MYS",
+    "018": {
+      "japaneseName": "ミャンマー",
+      "iso3": "MMR",
       "level": 2
     },
     "024": {
@@ -849,9 +849,9 @@
       "iso3": "MDV",
       "level": 1
     },
-    "018": {
-      "japaneseName": "ミャンマー",
-      "iso3": "MMR",
+    "017": {
+      "japaneseName": "マレーシア",
+      "iso3": "MYS",
       "level": 2
     },
     "019": {
@@ -904,19 +904,9 @@
       "iso3": "FJI",
       "level": 2
     },
-    "045": {
-      "japaneseName": "イラク",
-      "iso3": "IRQ",
-      "level": 4
-    },
     "041": {
       "japaneseName": "アフガニスタン",
       "iso3": "AFG",
-      "level": 4
-    },
-    "046": {
-      "japaneseName": "イラン",
-      "iso3": "IRN",
       "level": 4
     },
     "042": {
@@ -929,24 +919,24 @@
       "iso3": "YEM",
       "level": 4
     },
-    "050": {
-      "japaneseName": "サウジアラビア",
-      "iso3": "SAU",
-      "level": 3
+    "045": {
+      "japaneseName": "イラク",
+      "iso3": "IRQ",
+      "level": 4
     },
     "044": {
       "japaneseName": "イスラエル",
       "iso3": "ISR",
       "level": 3
     },
+    "046": {
+      "japaneseName": "イラン",
+      "iso3": "IRN",
+      "level": 4
+    },
     "047": {
       "japaneseName": "オマーン",
       "iso3": "OMN",
-      "level": 3
-    },
-    "048": {
-      "japaneseName": "カタール",
-      "iso3": "QAT",
       "level": 3
     },
     "049": {
@@ -954,49 +944,59 @@
       "iso3": "KWT",
       "level": 3
     },
-    "051": {
-      "japaneseName": "シリア",
-      "iso3": "SYR",
-      "level": 4
+    "048": {
+      "japaneseName": "カタール",
+      "iso3": "QAT",
+      "level": 3
     },
     "052": {
       "japaneseName": "トルコ",
       "iso3": "TUR",
       "level": 2
     },
-    "053": {
-      "japaneseName": "バーレーン",
-      "iso3": "BHR",
+    "050": {
+      "japaneseName": "サウジアラビア",
+      "iso3": "SAU",
       "level": 3
+    },
+    "051": {
+      "japaneseName": "シリア",
+      "iso3": "SYR",
+      "level": 4
     },
     "054": {
       "japaneseName": "ヨルダン",
       "iso3": "JOR",
       "level": 3
     },
-    "055": {
-      "japaneseName": "レバノン",
-      "iso3": "LBN",
-      "level": 4
+    "053": {
+      "japaneseName": "バーレーン",
+      "iso3": "BHR",
+      "level": 3
+    },
+    "094": {
+      "japaneseName": "エジプト",
+      "iso3": "EGY",
+      "level": 2
     },
     "091": {
       "japaneseName": "アルジェリア",
       "iso3": "DZA",
       "level": 2
     },
-    "092": {
-      "japaneseName": "アンゴラ",
-      "iso3": "AGO",
-      "level": 2
+    "055": {
+      "japaneseName": "レバノン",
+      "iso3": "LBN",
+      "level": 4
     },
     "093": {
       "japaneseName": "ウガンダ",
       "iso3": "UGA",
       "level": 2
     },
-    "094": {
-      "japaneseName": "エジプト",
-      "iso3": "EGY",
+    "092": {
+      "japaneseName": "アンゴラ",
+      "iso3": "AGO",
       "level": 2
     },
     "095": {
@@ -1009,14 +1009,14 @@
       "iso3": "GHA",
       "level": 2
     },
-    "097": {
-      "japaneseName": "ガボン",
-      "iso3": "GAB",
-      "level": 2
-    },
     "098": {
       "japaneseName": "カメルーン",
       "iso3": "CMR",
+      "level": 2
+    },
+    "097": {
+      "japaneseName": "ガボン",
+      "iso3": "GAB",
       "level": 2
     },
     "099": {

@@ -1,6 +1,6 @@
 {
   "source": "advisories",
-  "fetchedAt": "2027-01-01T11:48:58.835Z",
+  "fetchedAt": "2027-01-01T13:47:27.120Z",
   "indicators": [
     {
       "countryIso3": "CUB",
@@ -1480,16 +1480,9 @@
       "source": "advisories_us"
     },
     {
-      "countryIso3": "SVK",
+      "countryIso3": "PSE",
       "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "BGD",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
+      "value": 3,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -1497,6 +1490,20 @@
       "countryIso3": "MOZ",
       "indicatorName": "advisory_level_uk",
       "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "KEN",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MDV",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -1515,84 +1522,14 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MDV",
+      "countryIso3": "SVK",
       "indicatorName": "advisory_level_uk",
       "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "LKA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "MNG",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "AZE",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "JPN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "JOR",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "KEN",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "UGA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ZAF",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "PER",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
       "countryIso3": "LBN",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ETH",
       "indicatorName": "advisory_level_uk",
       "value": 3,
       "year": 2027,
@@ -1606,9 +1543,9 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "ISR",
+      "countryIso3": "PER",
       "indicatorName": "advisory_level_uk",
-      "value": 3,
+      "value": 2,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -1616,13 +1553,6 @@
       "countryIso3": "SRB",
       "indicatorName": "advisory_level_uk",
       "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "IRQ",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -1635,6 +1565,132 @@
     },
     {
       "countryIso3": "AUS",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "GEO",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "OMN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "COL",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "LKA",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ISR",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "JOR",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "DNK",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "UGA",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MNG",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ZAF",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "JPN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "AZE",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BEL",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ETH",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BGD",
+      "indicatorName": "advisory_level_uk",
+      "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "IRQ",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ITA",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "AUT",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -1655,34 +1711,6 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "GEO",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "OMN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "CHE",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "EST",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
       "countryIso3": "ESP",
       "indicatorName": "advisory_level_uk",
       "value": 1,
@@ -1697,34 +1725,6 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "DNK",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "HRV",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "COL",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "CZE",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
       "countryIso3": "FRA",
       "indicatorName": "advisory_level_uk",
       "value": 1,
@@ -1732,63 +1732,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BGR",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SVN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "PSE",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ITA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "HUN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "GRC",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ISL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "LUX",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "MLT",
+      "countryIso3": "EST",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -1802,6 +1746,62 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "CHE",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MLT",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "LUX",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "HRV",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CZE",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "SVN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ISL",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BGR",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "FIN",
       "indicatorName": "advisory_level_uk",
       "value": 1,
@@ -1809,273 +1809,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "LIE",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "LVA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "NLD",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "PRT",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "LTU",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "POL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "GTM",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
       "countryIso3": "PRY",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "NGA",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ECU",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "PAN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SAU",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TCD",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "GMB",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "IDN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "YEM",
-      "indicatorName": "advisory_level_uk",
-      "value": 4,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "KOR",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "VNM",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "GHA",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SHN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "NPL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "EGY",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "AUT",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "CHN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "CHL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "BEL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "UKR",
-      "indicatorName": "advisory_level_uk",
-      "value": 4,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "CAF",
-      "indicatorName": "advisory_level_uk",
-      "value": 4,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "FJI",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SLB",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "VUT",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TON",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "WSM",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "KIR",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "PLW",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "MHL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "BOL",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TUV",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TTO",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2089,7 +1823,14 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BLZ",
+      "countryIso3": "NLD",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "HUN",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2103,6 +1844,188 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "LIE",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "VNM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "PRT",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "GRC",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "GMB",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "SHN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "LTU",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "EGY",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CHL",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "PAN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "POL",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "LVA",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "SAU",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "GTM",
+      "indicatorName": "advisory_level_uk",
+      "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ECU",
+      "indicatorName": "advisory_level_uk",
+      "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "NGA",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MHL",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "FSM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "YEM",
+      "indicatorName": "advisory_level_uk",
+      "value": 4,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "WSM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "PLW",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "KOR",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "TCD",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "GHA",
+      "indicatorName": "advisory_level_uk",
+      "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BOL",
+      "indicatorName": "advisory_level_uk",
+      "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "IDN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "SXM",
       "indicatorName": "advisory_level_uk",
       "value": 1,
@@ -2110,14 +2033,21 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BES",
+      "countryIso3": "NPL",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "SMR",
+      "countryIso3": "BLZ",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "SLB",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2131,6 +2061,20 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "UKR",
+      "indicatorName": "advisory_level_uk",
+      "value": 4,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "VUT",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "MKD",
       "indicatorName": "advisory_level_uk",
       "value": 1,
@@ -2138,30 +2082,30 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MCO",
+      "countryIso3": "CHN",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "RUS",
+      "countryIso3": "CAF",
       "indicatorName": "advisory_level_uk",
       "value": 4,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BIH",
+      "countryIso3": "KIR",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BLR",
+      "countryIso3": "FJI",
       "indicatorName": "advisory_level_uk",
-      "value": 4,
+      "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -2173,14 +2117,14 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "ALB",
+      "countryIso3": "TUV",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MWI",
+      "countryIso3": "TON",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2194,6 +2138,13 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "MUS",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "COM",
       "indicatorName": "advisory_level_uk",
       "value": 1,
@@ -2201,7 +2152,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MUS",
+      "countryIso3": "TTO",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2222,21 +2173,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "LAO",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
       "countryIso3": "MYS",
-      "indicatorName": "advisory_level_uk",
-      "value": 2,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "KHM",
       "indicatorName": "advisory_level_uk",
       "value": 2,
       "year": 2027,
@@ -2250,9 +2187,30 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "TUR",
+      "countryIso3": "SMR",
       "indicatorName": "advisory_level_uk",
-      "value": 3,
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "RUS",
+      "indicatorName": "advisory_level_uk",
+      "value": 4,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BES",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ALB",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -2271,13 +2229,6 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "KWT",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
       "countryIso3": "IRN",
       "indicatorName": "advisory_level_uk",
       "value": 4,
@@ -2285,63 +2236,56 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BHR",
+      "countryIso3": "MNE",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BRA",
+      "countryIso3": "BIH",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MDA",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "LAO",
       "indicatorName": "advisory_level_uk",
       "value": 2,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "VEN",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TWN",
+      "countryIso3": "MWI",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "AFG",
+      "countryIso3": "BLR",
       "indicatorName": "advisory_level_uk",
       "value": 4,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "LBR",
+      "countryIso3": "MDG",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "ERI",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "CIV",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SWZ",
+      "countryIso3": "MCO",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2355,42 +2299,21 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "FSM",
+      "countryIso3": "SWZ",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "CMR",
+      "countryIso3": "KHM",
       "indicatorName": "advisory_level_uk",
-      "value": 3,
+      "value": 2,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "NIC",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "BWA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SLV",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "BEN",
+      "countryIso3": "TUR",
       "indicatorName": "advisory_level_uk",
       "value": 3,
       "year": 2027,
@@ -2404,7 +2327,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "TGO",
+      "countryIso3": "BEN",
       "indicatorName": "advisory_level_uk",
       "value": 3,
       "year": 2027,
@@ -2418,6 +2341,34 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "VEN",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "KWT",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "TZA",
+      "indicatorName": "advisory_level_uk",
+      "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BHR",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "COG",
       "indicatorName": "advisory_level_uk",
       "value": 3,
@@ -2425,9 +2376,9 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BFA",
+      "countryIso3": "TWN",
       "indicatorName": "advisory_level_uk",
-      "value": 4,
+      "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -2439,21 +2390,28 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "IND",
+      "countryIso3": "AFG",
+      "indicatorName": "advisory_level_uk",
+      "value": 4,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CMR",
       "indicatorName": "advisory_level_uk",
       "value": 3,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MDA",
+      "countryIso3": "BRA",
       "indicatorName": "advisory_level_uk",
-      "value": 3,
+      "value": 2,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MNE",
+      "countryIso3": "LBR",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2467,7 +2425,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MTQ",
+      "countryIso3": "REU",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2481,14 +2439,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "REU",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TKM",
+      "countryIso3": "BWA",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2509,6 +2460,20 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "ERI",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "NCL",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "DZA",
       "indicatorName": "advisory_level_uk",
       "value": 3,
@@ -2516,7 +2481,35 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "SLV",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "MYT",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CIV",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "TGO",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "NIC",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2530,6 +2523,13 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "ARM",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "UZB",
       "indicatorName": "advisory_level_uk",
       "value": 1,
@@ -2537,49 +2537,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "WLF",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TLS",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TJK",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "PCN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SGP",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "PRK",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "MMR",
+      "countryIso3": "IND",
       "indicatorName": "advisory_level_uk",
       "value": 3,
       "year": 2027,
@@ -2593,16 +2551,16 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "TZA",
+      "countryIso3": "NZL",
       "indicatorName": "advisory_level_uk",
-      "value": 2,
+      "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MDG",
+      "countryIso3": "BFA",
       "indicatorName": "advisory_level_uk",
-      "value": 1,
+      "value": 4,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -2614,21 +2572,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "ESH",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
       "countryIso3": "AIA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ATG",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2649,21 +2593,14 @@
       "source": "advisories_uk"
     },
     {
+      "countryIso3": "MTQ",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
       "countryIso3": "BRB",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "KGZ",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "CAN",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2677,7 +2614,161 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "CYM",
+      "countryIso3": "TKM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MRT",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CUW",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "TJK",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "PCN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "WLF",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "GRD",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ESH",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "HTI",
+      "indicatorName": "advisory_level_uk",
+      "value": 4,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "JAM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "SGP",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "TLS",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "LCA",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MAF",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MMR",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ATG",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "PRK",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ARG",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "ATA",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "FLK",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "KGZ",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "GUF",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "PYF",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2691,7 +2782,28 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "CUW",
+      "countryIso3": "SGS",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CAN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CYM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MSR",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2705,14 +2817,14 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "HTI",
+      "countryIso3": "URY",
       "indicatorName": "advisory_level_uk",
-      "value": 4,
+      "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "GRD",
+      "countryIso3": "SUR",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2733,70 +2845,14 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "MSR",
+      "countryIso3": "BRN",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "LCA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "MRT",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "BLM",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "MAF",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SPM",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TCA",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "NCL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ARG",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ATA",
+      "countryIso3": "IOT",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2810,21 +2866,49 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "GUF",
+      "countryIso3": "GAB",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "ARM",
+      "countryIso3": "TCA",
       "indicatorName": "advisory_level_uk",
-      "value": 3,
+      "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "FLK",
+      "countryIso3": "GIN",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "SPM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BLM",
+      "indicatorName": "advisory_level_uk",
+      "value": 1,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "MLI",
+      "indicatorName": "advisory_level_uk",
+      "value": 4,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "HKG",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2838,51 +2922,23 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "PYF",
+      "countryIso3": "RWA",
+      "indicatorName": "advisory_level_uk",
+      "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "STP",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "HKG",
+      "countryIso3": "GNQ",
       "indicatorName": "advisory_level_uk",
       "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SGS",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "NZL",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SUR",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "URY",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "BDI",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -2890,6 +2946,13 @@
       "countryIso3": "AGO",
       "indicatorName": "advisory_level_uk",
       "value": 2,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "BDI",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -2915,14 +2978,21 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "GNQ",
+      "countryIso3": "TUN",
+      "indicatorName": "advisory_level_uk",
+      "value": 3,
+      "year": 2027,
+      "source": "advisories_uk"
+    },
+    {
+      "countryIso3": "CPV",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "CPV",
+      "countryIso3": "ZWE",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2936,28 +3006,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "BRN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
       "countryIso3": "BTN",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "IOT",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "GAB",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,
@@ -2971,16 +3020,9 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "GIN",
+      "countryIso3": "SLE",
       "indicatorName": "advisory_level_uk",
       "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "MLI",
-      "indicatorName": "advisory_level_uk",
-      "value": 4,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -2999,23 +3041,9 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "RWA",
+      "countryIso3": "SDN",
       "indicatorName": "advisory_level_uk",
-      "value": 2,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "STP",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ZMB",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
+      "value": 4,
       "year": 2027,
       "source": "advisories_uk"
     },
@@ -3027,35 +3055,7 @@
       "source": "advisories_uk"
     },
     {
-      "countryIso3": "SDN",
-      "indicatorName": "advisory_level_uk",
-      "value": 4,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "TUN",
-      "indicatorName": "advisory_level_uk",
-      "value": 3,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "ZWE",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "JAM",
-      "indicatorName": "advisory_level_uk",
-      "value": 1,
-      "year": 2027,
-      "source": "advisories_uk"
-    },
-    {
-      "countryIso3": "SLE",
+      "countryIso3": "ZMB",
       "indicatorName": "advisory_level_uk",
       "value": 1,
       "year": 2027,

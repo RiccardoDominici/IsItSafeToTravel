@@ -5816,6 +5816,22 @@
       "updatedAt": "2026-12-07T16:27:43Z"
     }
   },
+  "USA": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/usa",
+      "updatedAt": "2026-11-20T19:57:12Z"
+    },
+    "ca": {
+      "level": 1,
+      "text": "Exercise normal security precautions",
+      "source": "Government of Canada",
+      "url": "https://travel.gc.ca/destinations/united-states",
+      "updatedAt": "2026-12-02"
+    }
+  },
   "SMR": {
     "uk": {
       "level": 1,
@@ -5846,22 +5862,6 @@
       "source": "Government of Canada",
       "url": "https://travel.gc.ca/destinations/monaco",
       "updatedAt": "2026-11-13"
-    }
-  },
-  "USA": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/usa",
-      "updatedAt": "2026-11-20T19:57:12Z"
-    },
-    "ca": {
-      "level": 1,
-      "text": "Exercise normal security precautions",
-      "source": "Government of Canada",
-      "url": "https://travel.gc.ca/destinations/united-states",
-      "updatedAt": "2026-12-02"
     }
   },
   "REU": {
@@ -5912,15 +5912,6 @@
       "updatedAt": "2026-10-13"
     }
   },
-  "WLF": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/wallis-and-futuna",
-      "updatedAt": "2025-12-10T13:02:12Z"
-    }
-  },
   "PCN": {
     "uk": {
       "level": 1,
@@ -5928,6 +5919,15 @@
       "source": "UK FCDO",
       "url": "https://www.gov.uk/foreign-travel-advice/pitcairn-island",
       "updatedAt": "2025-03-27T16:14:53Z"
+    }
+  },
+  "WLF": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/wallis-and-futuna",
+      "updatedAt": "2025-12-10T13:02:12Z"
     }
   },
   "ESH": {
@@ -5955,22 +5955,6 @@
       "updatedAt": "2026-12-01"
     }
   },
-  "SPM": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/st-pierre-and-miquelon",
-      "updatedAt": "2025-12-10T12:39:48Z"
-    },
-    "ca": {
-      "level": 1,
-      "text": "Exercise normal security precautions",
-      "source": "Government of Canada",
-      "url": "https://travel.gc.ca/destinations/saint-pierre-et-miquelon",
-      "updatedAt": "2026-12-01"
-    }
-  },
   "FLK": {
     "uk": {
       "level": 1,
@@ -5994,6 +5978,31 @@
       "source": "UK FCDO",
       "url": "https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands",
       "updatedAt": "2025-09-24T10:48:52Z"
+    }
+  },
+  "IOT": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory",
+      "updatedAt": "2024-04-08T11:56:22Z"
+    }
+  },
+  "SPM": {
+    "uk": {
+      "level": 1,
+      "text": "No advice against travel",
+      "source": "UK FCDO",
+      "url": "https://www.gov.uk/foreign-travel-advice/st-pierre-and-miquelon",
+      "updatedAt": "2025-12-10T12:39:48Z"
+    },
+    "ca": {
+      "level": 1,
+      "text": "Exercise normal security precautions",
+      "source": "Government of Canada",
+      "url": "https://travel.gc.ca/destinations/saint-pierre-et-miquelon",
+      "updatedAt": "2026-12-01"
     }
   },
   "TKL": {
@@ -6054,15 +6063,6 @@
       "text": "Exercise normal safety precautions",
       "source": "Australian Government",
       "url": "https://www.smartraveller.gov.au/destinations/pacific/niue"
-    }
-  },
-  "IOT": {
-    "uk": {
-      "level": 1,
-      "text": "No advice against travel",
-      "source": "UK FCDO",
-      "url": "https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory",
-      "updatedAt": "2024-04-08T11:56:22Z"
     }
   },
   "ASM": {
