@@ -292,7 +292,12 @@ jobs:
           # worldbank 190 -> 107 with formula v10.1: a source is listed only when it supplies a
           # scored value (scoring/coverage.ts), so the World Bank now counts the 119 places with a
           # homicide rate from 2021 or later, not the 215 with any World Bank row.
-          for pair in gpi:145 inform:170 vdem:155 worldbank:107 ucdp:175; do
+          # worldbank 107 -> 95 on 2027-01-01 (runs 53084552662, 53113223893, 53130054663): the
+          # year change moved the 5-year cut-off to 2022 and the 13 places whose newest homicide
+          # rate is from 2021 dropped out by design (119 -> 106; LIE fell to 3 sources and went
+          # grey). 95 is ~90% of 106. This floor steps down every January unless the World Bank
+          # publishes newer years: on 2028-01-01 the 24 places at 2022 go the same way.
+          for pair in gpi:145 inform:170 vdem:155 worldbank:95 ucdp:175; do
             src="${pair%%:*}"; min="${pair##*:}"
             have=$(jq "[.countries[] | select(any(.sources[]?; .name==\"${src}\"))] | length" "$SNAP")
             if [ "$have" -lt "$min" ]; then fail "${src} covers ${have} countries < ${min} (scoring source missing from the scores)"; fi
