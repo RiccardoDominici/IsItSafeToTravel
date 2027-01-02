@@ -1,0 +1,183 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T04:03:56.899Z",
+  "events": [
+    {
+      "id": "2027-01-02:severe_advisory:ARE:us",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "ARE",
+        "issuer": "us",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:BHR:us",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "BHR",
+        "issuer": "us",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:JOR:us",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "JOR",
+        "issuer": "us",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:KWT:us",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "KWT",
+        "issuer": "us",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:OMN:us",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "OMN",
+        "issuer": "us",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:QAT:us",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "QAT",
+        "issuer": "us",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:SAU:us",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "SAU",
+        "issuer": "us",
+        "level": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:ARE:uk",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "ARE",
+        "issuer": "uk",
+        "level": 3
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:BHR:uk",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "BHR",
+        "issuer": "uk",
+        "level": 3
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:KWT:uk",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "KWT",
+        "issuer": "uk",
+        "level": 3
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:severe_advisory:QAT:uk",
+      "date": "2027-01-02",
+      "type": "severe_advisory",
+      "params": {
+        "country": "QAT",
+        "issuer": "uk",
+        "level": 3
+      },
+      "priority": 100
+    },
+    {
+      "id": "2027-01-02:band_change:ARE",
+      "date": "2027-01-02",
+      "type": "band_change",
+      "params": {
+        "country": "ARE",
+        "fromBand": "good",
+        "toBand": "moderate",
+        "score": 6.9,
+        "direction": "down",
+        "confidence": 0.76
+      },
+      "priority": 70
+    },
+    {
+      "id": "2027-01-02:score_jump:ARE",
+      "date": "2027-01-02",
+      "type": "score_jump",
+      "params": {
+        "country": "ARE",
+        "delta": -0.26,
+        "score": 6.9,
+        "prevScore": 7.2,
+        "direction": "down",
+        "confidence": 0.76
+      },
+      "priority": 50
+    },
+    {
+      "id": "2027-01-02:score_jump:QAT",
+      "date": "2027-01-02",
+      "type": "score_jump",
+      "params": {
+        "country": "QAT",
+        "delta": -0.25,
+        "score": 7.1,
+        "prevScore": 7.3,
+        "direction": "down",
+        "confidence": 0.76
+      },
+      "priority": 50
+    },
+    {
+      "id": "2027-01-02:score_jump:KWT",
+      "date": "2027-01-02",
+      "type": "score_jump",
+      "params": {
+        "country": "KWT",
+        "delta": -0.24,
+        "score": 6.3,
+        "prevScore": 6.5,
+        "direction": "down",
+        "confidence": 0.74
+      },
+      "priority": 50
+    }
+  ]
+}
